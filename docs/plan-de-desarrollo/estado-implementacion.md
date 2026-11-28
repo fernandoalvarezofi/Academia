@@ -30,9 +30,9 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 |---|---|
 | Panel del estudiante con cursos, avance y retomar | 🟡 |
 | Mis solicitudes | 🟡 |
-| Cursos y módulos, clases y materiales (vista de lección, video Bunny, descarga firmada) | ⬜ |
+| Cursos y módulos, clases y materiales (vista de lección, video Bunny, descarga firmada) | 🟡 (falta cargar credenciales de Bunny en Vercel) |
 | Evaluaciones (cuestionarios, intentos, tiempo límite, corrección automática) | ✅ verificado en staging con 30 casos de permisos y flujo |
-| Seguimiento del progreso por lección | 🟡 (base y función listas; falta la vista de lección) |
+| Seguimiento del progreso por lección | 🟡 |
 | Certificados con código único y validación pública | ✅ |
 | Historial académico | ⬜ |
 | Mensajería alumno-docente y aviso por correo | ⬜ |
@@ -44,15 +44,15 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 | Panel con indicadores reales | 🟡 |
 | Solicitudes: aprobar y rechazar con motivo | 🟡 |
 | Programas: alta, edición y publicación | 🟡 |
-| Usuarios: rol docente, activar y desactivar, inscripción manual | ⬜ |
-| Cursos: módulos, lecciones, materiales y asignación de docentes | ⬜ |
+| Usuarios: rol docente, activar y desactivar, inscripción manual | 🟡 |
+| Cursos: módulos, lecciones, materiales, evaluaciones y asignación de docentes | 🟡 |
 | Áreas, docentes públicos, autoridades, convenios y publicaciones | ⬜ |
 | Reportes por alumno y por curso, auditoría | ⬜ |
 
 ## Orden de trabajo acordado
 
-1. Usuarios y cursos en la administración (habilita a los docentes).
-2. Vista de lección para el alumno con progreso y materiales.
+1. ~~Usuarios y cursos en la administración.~~ Hecho.
+2. ~~Vista de lección para el alumno con progreso y materiales.~~ Hecho.
 3. ~~Evaluaciones y certificados con validación pública.~~ Hecho.
 4. Contenido institucional en la administración.
 5. Mensajería, correos, historial y reportes.
