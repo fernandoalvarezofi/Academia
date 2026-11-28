@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import type { Route } from 'next'
 import { requireRole } from '@/shared/auth/session'
 import { getAdminIndicators } from '@/modules/reports/services'
 import { getTeacherCourses } from '@/modules/courses/services'
@@ -27,9 +29,14 @@ export default async function AdminDashboardPage() {
         ) : (
           <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
             {courses.map((course) => (
-              <li key={course.id} className="flex items-center justify-between gap-4 px-5 py-4">
-                <span className="text-body text-fg">{course.title}</span>
-                <span className="text-caption text-fg-muted">{statusLabel[course.status]}</span>
+              <li key={course.id}>
+                <Link
+                  href={`/admin/cursos/${course.id}` as Route}
+                  className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-raised"
+                >
+                  <span className="text-body text-fg">{course.title}</span>
+                  <span className="text-caption text-fg-muted">{statusLabel[course.status]}</span>
+                </Link>
               </li>
             ))}
           </ul>

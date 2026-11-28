@@ -10,8 +10,11 @@ export function createSupabasePublicClient() {
   })
 }
 
+export function publicAssetsBaseUrl(): string {
+  return `${getSupabasePublicEnv().url}/storage/v1/object/public/public-assets`
+}
+
 export function publicAssetUrl(path: string | null): string | null {
   if (!path) return null
-  const env = getSupabasePublicEnv()
-  return `${env.url}/storage/v1/object/public/public-assets/${path.split('/').map(encodeURIComponent).join('/')}`
+  return `${publicAssetsBaseUrl()}/${path.split('/').map(encodeURIComponent).join('/')}`
 }
