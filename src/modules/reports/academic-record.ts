@@ -44,7 +44,10 @@ export async function getAcademicRecord(studentId: string): Promise<AcademicReco
       .select('program_id, status, enrolled_at, completed_at, programs ( title, type )')
       .eq('student_id', studentId)
       .order('enrolled_at', { ascending: false }),
-    supabase.from('certificates').select('course_id, code, course_hours').eq('student_id', studentId),
+    supabase
+      .from('certificates')
+      .select('course_id, code, course_hours')
+      .eq('student_id', studentId),
   ])
   if (enrollments.error || programEnrollments.error || certificates.error) {
     throw new Error('No se pudo cargar el historial académico.')
@@ -53,9 +56,23 @@ export async function getAcademicRecord(studentId: string): Promise<AcademicReco
   const courseIds = (enrollments.data ?? []).map((row) => row.course_id)
   const [lessons, progress, quizzes, attempts] = courseIds.length
     ? await Promise.all([
-        supabase.from('lessons').select('id, course_id').in('course_id', courseIds).eq('status', 'published'),
-        supabase.from('lesson_progress').select('lesson_id, course_id').eq('student_id', studentId).in('course_id', courseIds).not('completed_at', 'is', null),
-        supabase.from('quizzes').select('id, course_id, title').in('course_id', courseIds).eq('status', 'published').order('created_at'),
+        supabase
+          .from('lessons')
+          .select('id, course_id')
+          .in('course_id', courseIds)
+          .eq('status', 'published'),
+        supabase
+          .from('lesson_progress')
+          .select('lesson_id, course_id')
+          .eq('student_id', studentId)
+          .in('course_id', courseIds)
+          .not('completed_at', 'is', null),
+        supabase
+          .from('quizzes')
+          .select('id, course_id, title')
+          .in('course_id', courseIds)
+          .eq('status', 'published')
+          .order('created_at'),
         supabase.from('quiz_attempts').select('quiz_id, score, passed').eq('student_id', studentId),
       ])
     : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }]
@@ -70,13 +87,18 @@ export async function getAcademicRecord(studentId: string): Promise<AcademicReco
     status: row.status,
     enrolledAt: row.enrolled_at,
     completedAt: row.completed_at,
-    lessonsPublished: (lessons.data ?? []).filter((lesson) => lesson.course_id === row.course_id).length,
-    lessonsCompleted: (progress.data ?? []).filter((item) => item.course_id === row.course_id && publishedLessons.has(item.lesson_id)).length,
+    lessonsPublished: (lessons.data ?? []).filter((lesson) => lesson.course_id === row.course_id)
+      .length,
+    lessonsCompleted: (progress.data ?? []).filter(
+      (item) => item.course_id === row.course_id && publishedLessons.has(item.lesson_id),
+    ).length,
     quizzes: (quizzes.data ?? [])
       .filter((quiz) => quiz.course_id === row.course_id)
       .map((quiz) => {
         const own = (attempts.data ?? []).filter((attempt) => attempt.quiz_id === quiz.id)
-        const scores = own.map((attempt) => attempt.score).filter((score): score is number => score !== null)
+        const scores = own
+          .map((attempt) => attempt.score)
+          .filter((score): score is number => score !== null)
         return {
           title: quiz.title,
           attempts: own.length,
@@ -102,7 +124,10 @@ export async function getAcademicRecord(studentId: string): Promise<AcademicReco
     totals: {
       coursesCompleted: courses.filter((course) => course.completedAt).length,
       certificates: certificates.data?.length ?? 0,
-      certifiedHours: (certificates.data ?? []).reduce((sum, row) => sum + Number(row.course_hours ?? 0), 0),
+      certifiedHours: (certificates.data ?? []).reduce(
+        (sum, row) => sum + Number(row.course_hours ?? 0),
+        0,
+      ),
     },
   }
 }

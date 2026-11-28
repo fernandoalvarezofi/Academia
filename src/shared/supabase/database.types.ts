@@ -687,6 +687,84 @@ export type Database = {
           },
         ]
       }
+      message_threads: {
+        Row: {
+          course_id: string
+          created_at: string
+          id: string
+          last_message_at: string
+          student_id: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          student_id: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_threads_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_threads_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          author_id: string
+          body: string
+          created_at: string
+          id: string
+          thread_id: string
+        }
+        Insert: {
+          author_id: string
+          body: string
+          created_at?: string
+          id?: string
+          thread_id: string
+        }
+        Update: {
+          author_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "message_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           author_name: string
@@ -1189,6 +1267,39 @@ export type Database = {
         }
         Relationships: []
       }
+      thread_reads: {
+        Row: {
+          last_read_at: string
+          thread_id: string
+          user_id: string
+        }
+        Insert: {
+          last_read_at?: string
+          thread_id: string
+          user_id: string
+        }
+        Update: {
+          last_read_at?: string
+          thread_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "thread_reads_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "message_threads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "thread_reads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_profiles: {
         Row: {
           bio: string | null
@@ -1279,7 +1390,9 @@ export type Database = {
         Returns: undefined
       }
       assert_admin_aal2: { Args: never; Returns: undefined }
+      can_access_thread: { Args: { p_thread_id: string }; Returns: boolean }
       can_manage_course: { Args: { p_course_id: string }; Returns: boolean }
+      can_post_in_thread: { Args: { p_thread_id: string }; Returns: boolean }
       can_view_course_content: {
         Args: { p_course_id: string }
         Returns: boolean
@@ -1321,6 +1434,8 @@ export type Database = {
         Returns: undefined
       }
       quiz_course_id: { Args: { p_quiz_id: string }; Returns: string }
+      mark_thread_read: { Args: { p_thread_id: string }; Returns: undefined }
+      post_message: { Args: { p_body: string; p_thread_id: string }; Returns: string }
       record_lesson_progress: {
         Args: { p_completed?: boolean; p_lesson_id: string }
         Returns: undefined
@@ -1337,10 +1452,12 @@ export type Database = {
         }
         Returns: undefined
       }
+      start_course_thread: { Args: { p_course_id: string }; Returns: string }
       start_quiz_attempt: { Args: { p_quiz_id: string }; Returns: string }
       storage_course_id: { Args: { p_name: string }; Returns: string }
       submit_quiz_attempt: { Args: { p_attempt_id: string }; Returns: Json }
       teaches_in_program: { Args: { p_program_id: string }; Returns: boolean }
+      unread_thread_ids: { Args: never; Returns: string[] }
       validate_certificate: { Args: { p_code: string }; Returns: Json }
       write_audit: {
         Args: {

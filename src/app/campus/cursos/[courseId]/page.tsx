@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { requireRole } from '@/shared/auth/session'
 import { getCourseView } from '@/modules/progress/lessons'
 import { listStudentQuizzes } from '@/modules/assessments/services'
+import { startCourseThreadAction } from '@/modules/messaging/actions'
 import { EmptyState } from '@/shared/ui/empty-state'
 
 export const metadata: Metadata = { title: 'Curso' }
@@ -26,7 +27,18 @@ export default async function CampusCoursePage({ params }: Props) {
     <div className="flex flex-col gap-6">
       <header>
         <Link href="/campus" className="text-body-sm text-link hover:text-link-hover">← Mi panel</Link>
-        <h1 className="mt-2 text-h1-mobile sm:text-h1">{course.title}</h1>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <h1 className="text-h1-mobile sm:text-h1">{course.title}</h1>
+          <form action={startCourseThreadAction}>
+            <input type="hidden" name="courseId" value={course.id} />
+            <button
+              type="submit"
+              className="inline-flex min-h-11 items-center rounded-full px-5 text-label text-fg ring-1 ring-line ring-inset hover:bg-raised"
+            >
+              Consultar al equipo docente
+            </button>
+          </form>
+        </div>
       </header>
       {course.modules.length === 0 ? (
         <EmptyState title="El contenido se está preparando" description="Cuando el docente publique las lecciones, las vas a ver acá." />

@@ -34,7 +34,9 @@ export default async function EditCoursePage({ params }: Props) {
   const isAdmin = session.profile.role === 'admin'
   const [quizzes, [teacherOptions, programOptions]] = await Promise.all([
     listCourseQuizzes(id),
-    isAdmin ? Promise.all([listTeacherOptions(), listProgramOptions()]) : Promise.resolve([[], []] as const),
+    isAdmin
+      ? Promise.all([listTeacherOptions(), listProgramOptions()])
+      : Promise.resolve([[], []] as const),
   ])
 
   return (
@@ -162,8 +164,8 @@ export default async function EditCoursePage({ params }: Props) {
             Evaluaciones
           </h2>
           <p className="mt-1 text-body-sm text-fg-secondary">
-            El certificado se emite al aprobar todas las evaluaciones publicadas. Si el curso no tiene evaluaciones, al completar
-            todas las lecciones.
+            El certificado se emite al aprobar todas las evaluaciones publicadas. Si el curso no
+            tiene evaluaciones, al completar todas las lecciones.
           </p>
         </div>
         {quizzes.length > 0 ? (

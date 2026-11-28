@@ -3,9 +3,11 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import type { Route } from 'next'
+import { after } from 'next/server'
 import { z } from 'zod'
 import { assertRole } from '@/shared/auth/session'
 import { createSupabaseServerClient } from '@/shared/supabase/server'
+import { findOwnCertificate, notifyCertificateIssued } from '@/modules/certificates/notifications'
 
 const quizIds = z.object({ courseId: z.uuid(), quizId: z.uuid() })
 
@@ -40,10 +42,15 @@ export async function saveAnswerAction(input: z.infer<typeof answerSchema>): Pro
 export async function submitQuizAttemptAction(formData: FormData): Promise<void> {
   const { courseId, quizId } = quizIds.parse(Object.fromEntries(formData))
   const attemptId = z.uuid().parse(formData.get('attemptId'))
-  await assertRole(['student'])
+  const session = await assertRole(['student'])
+  const before = await findOwnCertificate(courseId, session.profile.id)
   const supabase = await createSupabaseServerClient()
   const { error } = await supabase.rpc('submit_quiz_attempt', { p_attempt_id: attemptId })
   if (error) throw new Error('No se pudo entregar la evaluación. Volvé a intentarlo.')
+  if (!before) {
+    const issued = await findOwnCertificate(courseId, session.profile.id)
+    if (issued) after(() => notifyCertificateIssued(session.profile.email, issued))
+  }
   revalidatePath(quizPath(courseId, quizId))
   revalidatePath(`/campus/cursos/${courseId}`)
   revalidatePath('/campus')

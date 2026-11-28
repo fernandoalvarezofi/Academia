@@ -5,7 +5,7 @@ import { BrandName } from '@/modules/site/components/brand-name'
 import { SignOutButton } from '@/modules/auth/components/sign-out-button'
 import { WorkspaceNavLink } from './workspace-nav-link'
 
-export type WorkspaceNavItem = { href: Route; label: string }
+export type WorkspaceNavItem = { href: Route; label: string; badge?: number }
 
 type WorkspaceShellProps = {
   areaLabel: string
@@ -38,7 +38,7 @@ export function WorkspaceShell({ areaLabel, userName, roleLabel, navigation, chi
           <ul className="flex gap-1 overflow-x-auto">
             {navigation.map((item, index) => (
               <li key={item.href}>
-                <WorkspaceNavLink href={item.href} label={item.label} exact={index === 0} />
+                <WorkspaceNavLink href={item.href} label={item.label} badge={item.badge} exact={index === 0} />
               </li>
             ))}
           </ul>

@@ -7,8 +7,10 @@ import type { AcademicRecord } from '../academic-record'
 const dateFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium' })
 
 function courseState(course: AcademicRecord['courses'][number]) {
-  if (course.status === 'cancelled') return { label: 'Baja', tone: 'bg-status-neutral-bg text-status-neutral-fg' }
-  if (course.completedAt) return { label: 'Aprobado', tone: 'bg-status-success-bg text-status-success-fg' }
+  if (course.status === 'cancelled')
+    return { label: 'Baja', tone: 'bg-status-neutral-bg text-status-neutral-fg' }
+  if (course.completedAt)
+    return { label: 'Aprobado', tone: 'bg-status-success-bg text-status-success-fg' }
   return { label: 'En curso', tone: 'bg-status-info-bg text-status-info-fg' }
 }
 
@@ -41,14 +43,20 @@ export function AcademicRecordView({ record }: { record: AcademicRecord }) {
 
       {record.programs.length > 0 ? (
         <section aria-labelledby="programas-historial" className="flex flex-col gap-3">
-          <h2 id="programas-historial" className="text-h3">Programas</h2>
+          <h2 id="programas-historial" className="text-h3">
+            Programas
+          </h2>
           <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
             {record.programs.map((program) => (
-              <li key={program.programId} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-body-sm">
+              <li
+                key={program.programId}
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-body-sm"
+              >
                 <span>
                   <span className="text-body text-fg">{program.title}</span>
                   <span className="block text-caption text-fg-muted">
-                    {programTypeLabels[program.type].singular} · inscripción {dateFormat.format(new Date(program.enrolledAt))}
+                    {programTypeLabels[program.type].singular} · inscripción{' '}
+                    {dateFormat.format(new Date(program.enrolledAt))}
                   </span>
                 </span>
                 <span className="text-fg-secondary">
@@ -66,27 +74,39 @@ export function AcademicRecordView({ record }: { record: AcademicRecord }) {
 
       {record.courses.length > 0 ? (
         <section aria-labelledby="cursos-historial" className="flex flex-col gap-3">
-          <h2 id="cursos-historial" className="text-h3">Cursos</h2>
+          <h2 id="cursos-historial" className="text-h3">
+            Cursos
+          </h2>
           <ul className="flex flex-col gap-3">
             {record.courses.map((course) => {
               const state = courseState(course)
-              const percent = course.lessonsPublished ? Math.round((course.lessonsCompleted / course.lessonsPublished) * 100) : 0
+              const percent = course.lessonsPublished
+                ? Math.round((course.lessonsCompleted / course.lessonsPublished) * 100)
+                : 0
               return (
-                <li key={course.courseId} className="flex break-inside-avoid flex-col gap-3 rounded-lg border border-line bg-surface p-5">
+                <li
+                  key={course.courseId}
+                  className="flex break-inside-avoid flex-col gap-3 rounded-lg border border-line bg-surface p-5"
+                >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="text-h4 text-fg">{course.title}</p>
                       <p className="text-caption text-fg-muted">
                         Inscripción {dateFormat.format(new Date(course.enrolledAt))}
-                        {course.completedAt ? ` · aprobado el ${dateFormat.format(new Date(course.completedAt))}` : ''}
+                        {course.completedAt
+                          ? ` · aprobado el ${dateFormat.format(new Date(course.completedAt))}`
+                          : ''}
                         {course.hours ? ` · ${course.hours} h` : ''}
                       </p>
                     </div>
-                    <span className={`rounded-full px-2.5 py-0.5 text-caption ${state.tone}`}>{state.label}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-caption ${state.tone}`}>
+                      {state.label}
+                    </span>
                   </div>
                   {course.status === 'active' ? (
                     <p className="text-body-sm text-fg-secondary">
-                      Lecciones: {course.lessonsCompleted} de {course.lessonsPublished} ({percent} %)
+                      Lecciones: {course.lessonsCompleted} de {course.lessonsPublished} ({percent}{' '}
+                      %)
                     </p>
                   ) : null}
                   {course.quizzes.length > 0 ? (
@@ -94,10 +114,18 @@ export function AcademicRecordView({ record }: { record: AcademicRecord }) {
                       <caption className="sr-only">Evaluaciones de {course.title}</caption>
                       <thead className="text-caption text-fg-muted">
                         <tr>
-                          <th scope="col" className="py-1 font-normal">Evaluación</th>
-                          <th scope="col" className="py-1 font-normal">Intentos</th>
-                          <th scope="col" className="py-1 font-normal">Mejor nota</th>
-                          <th scope="col" className="py-1 font-normal">Estado</th>
+                          <th scope="col" className="py-1 font-normal">
+                            Evaluación
+                          </th>
+                          <th scope="col" className="py-1 font-normal">
+                            Intentos
+                          </th>
+                          <th scope="col" className="py-1 font-normal">
+                            Mejor nota
+                          </th>
+                          <th scope="col" className="py-1 font-normal">
+                            Estado
+                          </th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-line">
@@ -105,9 +133,17 @@ export function AcademicRecordView({ record }: { record: AcademicRecord }) {
                           <tr key={quiz.title}>
                             <td className="py-1.5 text-fg">{quiz.title}</td>
                             <td className="py-1.5 text-fg-secondary">{quiz.attempts}</td>
-                            <td className="py-1.5 text-fg-secondary">{quiz.bestScore === null ? '—' : `${quiz.bestScore} %`}</td>
-                            <td className={`py-1.5 ${quiz.passed ? 'text-status-success-fg' : 'text-fg-muted'}`}>
-                              {quiz.passed ? 'Aprobada' : quiz.attempts ? 'No aprobada' : 'Pendiente'}
+                            <td className="py-1.5 text-fg-secondary">
+                              {quiz.bestScore === null ? '—' : `${quiz.bestScore} %`}
+                            </td>
+                            <td
+                              className={`py-1.5 ${quiz.passed ? 'text-status-success-fg' : 'text-fg-muted'}`}
+                            >
+                              {quiz.passed
+                                ? 'Aprobada'
+                                : quiz.attempts
+                                  ? 'No aprobada'
+                                  : 'Pendiente'}
                             </td>
                           </tr>
                         ))}
