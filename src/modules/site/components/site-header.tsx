@@ -30,17 +30,16 @@ export function SiteHeader({ navigation }: { navigation: NavigationItem[] }) {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <ButtonLink
-            href={enrollmentLink.href}
-            variant="secondary"
-            size="md"
-            className="hidden md:inline-flex"
-          >
-            {enrollmentLink.label}
-          </ButtonLink>
-          <ButtonLink href={signInLink.href} variant="primary" size="md" className="hidden sm:inline-flex">
-            {signInLink.label}
-          </ButtonLink>
+          <div className="hidden md:block">
+            <ButtonLink href={enrollmentLink.href} variant="secondary" size="md">
+              {enrollmentLink.label}
+            </ButtonLink>
+          </div>
+          <div className="hidden sm:block">
+            <ButtonLink href={signInLink.href} variant="primary" size="md">
+              {signInLink.label}
+            </ButtonLink>
+          </div>
           <SiteMobileMenu items={[...navigation, enrollmentLink, signInLink]} />
         </div>
       </Container>

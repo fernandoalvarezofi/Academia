@@ -16,7 +16,7 @@ export function SiteFooter({ columns }: { columns: NavigationColumn[] }) {
           </p>
           <p className="mt-3 max-w-sm text-body-sm text-fg-secondary">{institution.description}</p>
         </div>
-        <div className="grid grid-cols-2 gap-6 md:col-span-8 lg:col-span-6 lg:col-start-7">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:col-span-12 lg:col-span-7 lg:col-start-6">
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
               <h2 className="font-mono text-overline text-fg-muted uppercase">{column.title}</h2>
