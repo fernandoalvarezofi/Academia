@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+
+supabase/.temp/
+supabase/.branches/
+
+.claude/settings.local.json

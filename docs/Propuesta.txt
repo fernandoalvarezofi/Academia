@@ -1,0 +1,455 @@
+PROPUESTA TÉCNICA Y FUNCIONAL
+
+Plataforma integral
+de formación en
+ciberseguridad
+
+Sitio público, campus del alumno, gestión académica y entorno
+de prácticas técnicas, en una única plataforma web segura y
+preparada para crecer.
+
+DOCUMENTO                    VERSIÓN  FECHA
+
+Alcance técnico y funcional  1.1      Noviembre de 2026
+PROPUESTA TÉCNICA Y FUNCIONAL     PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+01 Resumen ejecutivo
+
+Proponemos desarrollar una plataforma web propia para la academia, que reúna en un solo lugar
+la oferta formativa, el aprendizaje de los alumnos, la gestión académica y, en una etapa posterior,
+laboratorios prácticos de ciberseguridad.
+
+La plataforma toma como referencia las buenas prácticas de experiencia de usuario de los principales
+entornos de educación online, con una identidad visual propia y funciones pensadas específicamente para la
+formación técnica. Para llegar rápido a producción, el desarrollo se organiza en fases: una primera versión con
+lo necesario para dictar cursos de punta a punta, una segunda fase con gestión avanzada, comunidad y
+analítica, y finalmente los laboratorios, que requieren un diseño de infraestructura propio.
+
+QUÉ SE CONSTRUYE                  CÓMO SE CONSTRUYE                CON QUÉ SE CONSTRUYE
+
+Cuatro entornos                   Por fases, empezando por         Tecnología web moderna
+integrados                        lo esencial
+                                                                   Next.js, TypeScript y PostgreSQL,
+Sitio público y catálogo, campus  La primera versión pone la       con seguridad aplicada desde la
+del alumno, administración        academia en marcha; el resto se  base de datos hasta el
+académica y entorno práctico      suma según el uso real (sección  despliegue.
+de ciberseguridad.                04).
+
+Plazo y condiciones. La primera versión se entrega en aproximadamente 4 semanas desde la aprobación del
+alcance (sección 05). El presupuesto, la forma de pago y el mantenimiento se acuerdan por separado.
+
+02 Objetivos del proyecto
+
+El objetivo general es contar con una plataforma centralizada para publicar programas de formación, gestionar
+alumnos y docentes, distribuir contenidos en distintos formatos, evaluar conocimientos, hacer seguimiento del
+aprendizaje y ofrecer experiencias prácticas de ciberseguridad.
+
+Objetivos específicos
+
+    Brindar un entorno de aprendizaje accesible desde computadoras, tablets y celulares.
+    Centralizar la administración de alumnos, docentes, cursos, contenidos y actividades académicas.
+    Publicar clases en video y materiales complementarios: PDF, documentos, presentaciones, audio e
+    imágenes.
+    Medir el progreso individual y grupal mediante indicadores y reportes.
+    Incorporar evaluaciones, actividades prácticas y emisión de certificados verificables.
+    Dejar la plataforma preparada para sumar laboratorios virtuales y desafíos técnicos.
+    Sostener una arquitectura segura, coherente con la especialidad de la institución, y preparada para crecer.
+
+Versión 1.1 · Noviembre de 2026                                                                          2
+PROPUESTA TÉCNICA Y FUNCIONAL                 PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+03 Componentes de la plataforma
+
+La solución se organiza en cuatro entornos integrados, que comparten usuarios y datos pero tienen funciones
+y permisos diferenciados.
+
+Entorno                          Descripción
+
+Sitio público y catálogo         Presentación institucional, oferta formativa, catálogo de cursos,
+                                 programas, instructores y páginas informativas.
+
+Campus del alumno                Espacio personal de aprendizaje: clases, materiales, evaluaciones,
+                                 progreso, certificados y mensajería con los docentes.
+
+Administración académica         Gestión de usuarios, docentes, cursos, contenidos, cohortes,
+                                 evaluaciones, reportes y configuración.
+
+Entorno práctico de              Desafíos, ejercicios controlados, CTF y laboratorios aislados. Se
+ciberseguridad                   implementa en la Fase 3, con diseño técnico propio.
+
+04 Alcance funcional
+
+El alcance se organiza en fases. La Fase 1 · Primera versión incluye lo necesario para que la academia dicte
+cursos online de punta a punta. La Fase 2 suma las funciones de gestión avanzada, comunidad y analítica, y se
+cotiza aparte según las prioridades que surjan del uso real. Los laboratorios conforman la Fase 3.
+
+La tabla detalla, módulo por módulo, qué incluye la primera versión y qué se incorpora después. Todo lo que no
+figura en la columna de la primera versión no forma parte de ella.
+
+Módulo               Fase 1 · Primera versión                             Fase 2 · Se suma después
+
+Sitio público y      Página principal de la academia, catálogo de cursos  Rutas de aprendizaje y programas
+catálogo             con búsqueda y filtros, ficha de cada curso,         que agrupan varios cursos, sección de
+                     instructores, preguntas frecuentes y contacto.       novedades.
+                     Diseño adaptable a celulares y estructura preparada
+                     para buscadores.
+
+Campus del alumno    Panel con sus cursos y su progreso, navegación por   Marcadores, favoritos y notas
+                     módulos y lecciones, reproducción de videos,         personales, actividades pendientes y
+Video y clases en    materiales descargables, avance por lección y        avisos en el panel.
+vivo                 retomar desde donde dejó, acceso a cuestionarios y
+                     certificados.                                        Calendario de clases y control de
+                                                                          asistencia.
+                     Videos de las clases grabadas alojados en Bunny
+                     Stream, con calidad adaptable y protegidos para que
+                     no se compartan fuera del campus. Enlace a la clase
+                     en vivo de Zoom o Meet dentro del curso y
+                     publicación posterior de la grabación como lección.
+
+Versión 1.1 · Noviembre de 2026                                                                                  3
+PROPUESTA TÉCNICA Y FUNCIONAL      PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+Cursos y materiales  Creación y edición de cursos con módulos y             Duplicar cursos, circuito de revisión
+                     lecciones, carga de videos, PDF, presentaciones,       antes de publicar, biblioteca de
+                     imágenes y enlaces, estados de borrador y              recursos con categorías y etiquetas.
+                     publicado, acceso restringido a alumnos inscriptos.
+
+Alumnos              Alta y edición de alumnos, inscripción manual a        Grupos y cohortes, inscripción
+                     cursos, activación y desactivación, consulta del       masiva, historial académico completo,
+                     progreso de cada alumno.                               filtros avanzados.
+
+Docentes             Perfil del docente y asignación a cursos; el docente   Corrección de entregas, devoluciones
+                     gestiona el contenido de los cursos que tiene          y avisos del docente a sus alumnos.
+                     asignados y responde las consultas de sus alumnos.
+
+Evaluaciones         Cuestionarios de opción múltiple y verdadero/falso     Preguntas abiertas con corrección
+                     con corrección automática, cantidad de intentos,       manual, entregas de archivos, banco
+                     tiempo límite y nota mínima de aprobación.             de preguntas y evaluaciones
+                                                                            aleatorias.
+
+Certificados         Un modelo de certificado con la identidad de la        Varios modelos, anulación y
+                     academia, emisión automática al aprobar el curso,      reemisión, historial de certificados.
+                     código único y página pública de validación.
+
+Mensajería interna   Consultas privadas entre alumnos y docentes dentro     Chat en tiempo real, adjuntos en los
+                     de la plataforma, vinculadas a cada curso: el alumno   mensajes, mensajes grupales a un
+                     escribe desde el curso o la lección, el docente        curso o cohorte, consultas asignadas
+                     responde desde su panel y ambos reciben aviso por      a tutores.
+                     correo cuando hay un mensaje nuevo. Historial de
+                     conversaciones y bandeja de mensajes sin leer. El
+                     administrador puede escribir a cualquier usuario.
+
+Comunicación         Correos automáticos de registro, recuperación de       Avisos generales y por curso,
+                     contraseña, inscripción a un curso y certificado       notificaciones dentro de la
+                     emitido.                                               plataforma, foros de consulta,
+                                                                            encuestas.
+
+Reportes             Progreso por alumno y por curso; cantidad de           Alertas de inactividad, reportes de
+                     alumnos inscriptos y que completaron cada curso.       rendimiento y participación,
+                                                                            exportación a Excel.
+
+Perfiles y           Tres perfiles: administrador, docente y alumno. Panel  Perfiles de coordinador y tutor,
+administración       de administración con indicadores generales y          permisos configurables, plantillas y
+                     registro de acciones administrativas.                  parámetros académicos.
+
+Gamificación         No incluida.                                           Insignias, puntos, niveles, rankings y
+                                                                            desafíos optativos.
+
+Versión 1.1 · Noviembre de 2026                                                                                     4
+PROPUESTA TÉCNICA Y FUNCIONAL    PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+Laboratorios prácticos de ciberseguridad FASE 3
+
+    Catálogo de ejercicios y desafíos por temática y dificultad.
+    Actividades tipo CTF (Capture The Flag) con validación automática de resultados.
+    Terminales y entornos virtuales temporales por alumno, que se crean al iniciar la práctica y se destruyen al
+    finalizarla.
+    Registro de sesiones, resultados y progreso, integrado al campus.
+    Infraestructura separada de la plataforma principal, con límites de recursos, tiempo y conectividad.
+
+     Por qué en una fase propia. Los laboratorios ejecutan sistemas vulnerables a pedido de los alumnos. Su costo
+     y su diseño dependen del tipo de prácticas, la cantidad de alumnos simultáneos y la duración de cada sesión,
+     por lo que se definen con un relevamiento técnico y un presupuesto de infraestructura propios, sin demorar el
+     lanzamiento de la plataforma. Los desafíos CTF que no requieren máquinas virtuales pueden adelantarse a la
+     Fase 2.
+
+05 Plan por fases
+
+Dividir el proyecto en fases permite poner la plataforma en uso con alumnos reales lo antes posible, decidir las
+fases siguientes con datos concretos y distribuir la inversión en el tiempo.
+
+FASE 1                           FASE 2                            FASE 3
+
+Primera versión                  Consolidación                     Laboratorios
+
+La academia dicta cursos online  Gestión avanzada, comunidad y     Entorno práctico especializado,
+de punta a punta.                analítica, según el uso real.     con diseño técnico propio.
+
+    Sitio público y catálogo         Grupos, cohortes y más            Relevamiento de prácticas
+    Campus del alumno                perfiles                          Arquitectura de entornos
+    Cursos, materiales y video       Entregas y corrección manual      aislados
+    Cuestionarios                    Avisos, foros y encuestas         Terminales y máquinas
+    Certificados verificables        Reportes avanzados                temporales
+    Mensajería con docentes          Gamificación                      CTF con infraestructura
+    Administración básica de         Desafíos CTF sin máquinas         Monitoreo de consumo y
+    alumnos y docentes               virtuales                         costos
+
+Versión 1.1 · Noviembre de 2026                                                                                     5
+PROPUESTA TÉCNICA Y FUNCIONAL                         PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+Etapas de trabajo de la primera versión · 4 semanas aproximadamente
+
+Etapa               Foco                              Resultado
+                                                      Alcance y diseños aprobados por la academia.
+1 · Análisis y      Confirmación del alcance, flujos
+diseño              principales y diseño de las       Entorno de pruebas con acceso por perfil.
+                    pantallas clave.                  Recorrido completo del alumno en un curso.
+Semana 1
+                    Aplicación, base de datos,        Ciclo cerrado desde la inscripción hasta el
+2 · Base técnica    autenticación y perfiles.         certificado.
+                                                      Plataforma en producción.
+Semanas 1 y 2       Carga de cursos, materiales y
+                    video; campus del alumno y
+3 · Cursos y        progreso.
+campus
+                    Cuestionarios, aprobación y
+Semanas 2 y 3       emisión de certificados.
+
+4 · Evaluaciones y  Pruebas, revisión de seguridad y
+certificados        permisos, ajustes finales y
+                    publicación.
+Semana 3
+
+5 · Pruebas y
+lanzamiento
+
+Semana 4
+
+El plazo de aproximadamente 4 semanas corre desde la aprobación del alcance y supone que la academia entrega a
+tiempo su identidad de marca, un curso de prueba con sus materiales y las aprobaciones de cada etapa (sección 11). Las
+Fases 2 y 3 se planifican y cotizan al cierre de la fase anterior. Los pedidos que no figuran en la primera versión se registran
+y se incorporan en la fase siguiente o como adicional aprobado.
+
+06 Metodología de trabajo
+
+    Entregas parciales: al cierre de cada etapa la institución revisa el avance en un entorno de pruebas,
+    separado de producción, y lo aprueba antes de continuar.
+    Seguimiento periódico: reuniones breves de avance y un canal directo para consultas y validaciones.
+    Gestión de cambios: los pedidos que exceden el alcance aprobado se registran, se estiman y se incorporan
+    solo con aprobación de la institución, para cuidar plazos y presupuesto.
+    Criterio de aceptación: cada módulo se considera entregado cuando cumple los recorridos definidos en la
+    etapa de análisis y supera las pruebas funcionales acordadas.
+
+Versión 1.1 · Noviembre de 2026                                                                                                   6
+PROPUESTA TÉCNICA Y FUNCIONAL                           PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+07 Perfiles de usuario y permisos
+
+Cada perfil accede únicamente a las funciones e información necesarias para su tarea. Los permisos se validan
+tanto en la aplicación como en la base de datos. La primera versión incluye los perfiles de administrador,
+docente y alumno; en ella, el superadministrador y el administrador académico se unifican en un solo perfil.
+
+Perfil                           Funciones principales
+
+Superadministrador               Configuración global, usuarios, roles, permisos, parámetros y auditoría.
+
+Administrador académico          Alumnos, docentes, cursos, contenidos, grupos, evaluaciones, certificados
+                                 y reportes.
+
+Coordinador FASE 2               Seguimiento de grupos, calendario, actividad docente y operación
+                                 académica.
+
+Docente / instructor             Cursos asignados, clases, materiales, evaluaciones, entregas y
+                                 devoluciones.
+
+Tutor / asistente FASE 2         Acompañamiento, consultas y seguimiento limitado de alumnos o grupos
+                                 asignados.
+
+Alumno                           Su campus, cursos habilitados, materiales, actividades, progreso y
+                                 certificados propios.
+
+Versión 1.1 · Noviembre de 2026                                                                             7
+PROPUESTA TÉCNICA Y FUNCIONAL                     PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+08 Arquitectura y tecnologías
+
+Se propone una arquitectura web modular, basada en tecnologías de uso extendido, con buena
+documentación y una comunidad amplia, lo que facilita el mantenimiento y la incorporación futura de otros
+desarrolladores.
+
+Componente     Tecnología                    Uso
+
+Aplicación     Next.js, React y TypeScript   Sitio público, campus, administración y lógica de
+                                             negocio.
+
+Interfaz       Tailwind CSS y componentes    Sistema visual consistente, adaptable y accesible.
+               propios
+
+Base de datos  PostgreSQL (Supabase)         Usuarios, cursos, inscripciones, progreso y actividad
+                                             académica.
+
+Autenticación  Supabase Auth                 Registro, inicio de sesión, recuperación de cuenta y
+                                             doble factor.
+
+Archivos       Supabase Storage              Documentos, PDF, imágenes y materiales, con
+                                             acceso privado.
+
+Video          Bunny Stream                  Alojamiento y reproducción de clases grabadas, con
+                                             calidad adaptable y enlaces firmados.
+
+Hosting        Vercel                        Publicación y despliegue de la aplicación, con
+                                             entornos de prueba y producción.
+
+Código         Git y GitHub                  Control de versiones y trazabilidad de cambios.
+
+Laboratorios   Contenedores o máquinas       Entornos temporales por alumno, separados de la
+               virtuales en infraestructura  plataforma principal. Se define en la Fase 3.
+               aislada
+
+La aplicación se implementa inicialmente como un sistema modular único. Este enfoque evita complejidad
+innecesaria en el arranque y permite separar servicios específicos, como los laboratorios, cuando el volumen o
+los requerimientos lo justifiquen. Para el video se eligió Bunny Stream por su relación entre costo y
+prestaciones para una academia en etapa de crecimiento: cobra por almacenamiento y consumo real, sin
+mínimos elevados.
+
+Versión 1.1 · Noviembre de 2026                                                                            8
+PROPUESTA TÉCNICA Y FUNCIONAL    PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+09 Seguridad y protección de datos
+
+Para una institución de ciberseguridad, la plataforma también es una carta de presentación. La seguridad se
+trabaja como un requisito del producto desde el diseño y no como un agregado final, tomando como
+referencia el OWASP Top 10.
+
+Acceso e identidad
+
+    Control de acceso por perfiles, validado en el servidor y en la base de datos mediante políticas a nivel de
+    fila.
+    Doble factor de autenticación obligatorio para perfiles administrativos y opcional para alumnos.
+    Límite de intentos y protección contra automatización en registro e inicio de sesión.
+
+Datos y contenidos
+
+    Cifrado de la información en tránsito y en reposo.
+    Materiales y videos restringidos servidos mediante enlaces firmados y temporales.
+    Credenciales y claves de integración resguardadas en variables de entorno, fuera del código.
+    Tratamiento de datos personales conforme a la Ley 25.326 de Protección de Datos Personales.
+
+Operación
+
+    Registro de acciones administrativas para trazabilidad.
+    Copias de seguridad automáticas y prueba de restauración antes del lanzamiento.
+    Revisión de seguridad y de permisos por perfil como paso previo a producción.
+    Monitoreo de errores y disponibilidad de la aplicación.
+    En laboratorios: aislamiento de red respecto de la plataforma, límites de recursos y tiempo, y sin salida libre
+    a internet.
+
+10 Entregables
+
+    Aplicación web con sitio público, campus del alumno y panel de administración.
+    Sistema de autenticación, perfiles, roles y permisos.
+    Módulos académicos correspondientes a la fase contratada, según el detalle de la sección 04.
+    Base de datos y almacenamiento configurados.
+    Entornos de prueba y de producción.
+    Repositorio de código fuente con historial de versiones.
+    Documentación técnica de instalación, configuración y operación, y guía de uso para administradores y
+    docentes.
+    Pruebas funcionales de los recorridos principales y corrección de los defectos detectados.
+    Despliegue en producción y acompañamiento en la puesta en marcha.
+
+Versión 1.1 · Noviembre de 2026                                                                            9
+PROPUESTA TÉCNICA Y FUNCIONAL    PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+11 Responsabilidades de la institución
+
+Para cumplir los plazos acordados, el proyecto necesita de la institución:
+
+    Un referente con capacidad de decisión para validar entregas y responder consultas.
+    Identidad de marca: logotipo, colores, tipografías y lineamientos, o la decisión de desarrollarla como servicio
+    adicional.
+    Contenidos académicos: cursos, videos, textos, evaluaciones y materiales, con al menos un curso de prueba
+    completo durante la primera semana.
+    Creación de las cuentas de servicios externos (dominio, hosting, streaming, correo) a nombre de la
+    institución, para que la titularidad de la infraestructura sea siempre propia.
+    Aprobación de cada etapa dentro de los plazos acordados en el cronograma.
+
+12 Fuera del alcance de esta propuesta
+
+Los siguientes puntos no están incluidos y, de requerirse, se cotizan por separado:
+
+Concepto                         Detalle
+Pagos y comercialización
+                                 Pasarelas de pago, checkout, suscripciones, facturación y reembolsos. El
+                                 modelo comercial aún no está definido.
+
+Costos de servicios de terceros  Planes de hosting, streaming, correo, dominios y almacenamiento, que
+                                 abona la institución directamente a cada proveedor.
+
+Infraestructura de laboratorios  Servidores, máquinas virtuales, licencias y consumo de recursos de la
+                                 Fase 3.
+
+Transmisión de clases en vivo    La plataforma no transmite clases en vivo ni incluye calendario o control
+                                 de asistencia. Las clases sincrónicas se dictan por Zoom o Meet, con el
+                                 enlace publicado en el campus, y la grabación se sube después como
+                                 lección.
+
+Aplicaciones móviles nativas     La plataforma funciona en celulares desde el navegador; no se desarrollan
+                                 apps para tiendas.
+
+Producción de contenido          Cursos, videos, manuales, ejercicios y material pedagógico.
+
+Acreditaciones externas          La plataforma emite certificados propios; el reconocimiento oficial
+                                 depende de acuerdos institucionales.
+
+Versión 1.1 · Noviembre de 2026                                                                             10
+PROPUESTA TÉCNICA Y FUNCIONAL                             PLATAFORMA DE FORMACIÓN EN CIBERSEGURIDAD
+
+13 Definiciones necesarias para cerrar el alcance
+
+Estas respuestas permiten ajustar el alcance, elegir los servicios adecuados y preparar un presupuesto y un
+cronograma precisos.
+
+Tema                             Qué necesitamos definir
+
+Identidad institucional          Nombre, logotipo, colores, tipografías y lineamientos de marca.
+
+Modelo académico                 Cursos libres, programas por cohortes, carreras, formación institucional o
+                                 una combinación.
+
+Modalidad de acceso              Inscripción gestionada, acceso institucional o venta individual futura.
+
+Volumen de usuarios              Alumnos registrados estimados al lanzamiento y a 12 meses; usuarios
+                                 simultáneos en horarios pico.
+
+Volumen de video                 Horas de video al lanzamiento y crecimiento esperado.
+
+Certificados                     Criterios de aprobación, carga horaria, asistencia y datos a validar.
+
+Clases en vivo                   Frecuencia de clases sincrónicas y herramienta de videoconferencia que
+                                 usa la academia (Zoom, Meet u otra).
+
+Laboratorios                     Tipos de prácticas, tecnologías, alumnos simultáneos, duración de sesión
+                                 y presupuesto de infraestructura.
+
+Condiciones comerciales          Garantía posterior al lanzamiento, soporte y mantenimiento, y titularidad
+                                 del código fuente.
+
+14 Próximos pasos
+
+  1 Reunión de validación. Repasamos juntos esta propuesta, la priorización por fases y las dudas que
+        surjan.
+
+  2 Definiciones pendientes. La institución responde los puntos de la sección 13.
+
+  3 Confirmación comercial. Acordamos presupuesto, forma de pago y mantenimiento de la primera
+        versión.
+
+  4 Inicio del proyecto. Con la aprobación, comenzamos la primera versión, con entrega en
+        aproximadamente 4 semanas.
+
+La propuesta contempla una plataforma educativa integral, que centraliza la gestión académica,
+ofrece una experiencia de formación online profesional y crece hacia la práctica especializada
+en ciberseguridad.
+
+Versión 1.1 · Noviembre de 2026                                                                              11
+
