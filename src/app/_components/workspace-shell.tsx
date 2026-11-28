@@ -3,6 +3,7 @@ import type { Route } from 'next'
 import type { ReactNode } from 'react'
 import { BrandName } from '@/modules/site/components/brand-name'
 import { SignOutButton } from '@/modules/auth/components/sign-out-button'
+import { WorkspaceNavLink } from './workspace-nav-link'
 
 export type WorkspaceNavItem = { href: Route; label: string }
 
@@ -17,7 +18,7 @@ type WorkspaceShellProps = {
 export function WorkspaceShell({ areaLabel, userName, roleLabel, navigation, children }: WorkspaceShellProps) {
   return (
     <div data-theme="light" className="min-h-dvh bg-canvas text-fg">
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-line bg-surface print:hidden">
         <div className="mx-auto flex min-h-16 w-full max-w-admin flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-4">
             <Link href="/" aria-label="Ir al sitio público">
@@ -35,20 +36,15 @@ export function WorkspaceShell({ areaLabel, userName, roleLabel, navigation, chi
         </div>
         <nav aria-label={`Navegación de ${areaLabel}`} className="mx-auto w-full max-w-admin px-4 sm:px-6">
           <ul className="flex gap-1 overflow-x-auto">
-            {navigation.map((item) => (
+            {navigation.map((item, index) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 text-label text-fg-secondary hover:text-fg aria-[current=page]:border-action aria-[current=page]:text-fg"
-                >
-                  {item.label}
-                </Link>
+                <WorkspaceNavLink href={item.href} label={item.label} exact={index === 0} />
               </li>
             ))}
           </ul>
         </nav>
       </header>
-      <main id="contenido" className="mx-auto w-full max-w-admin px-4 py-8 sm:px-6 sm:py-10">
+      <main id="contenido" className="mx-auto w-full max-w-admin px-4 py-8 sm:px-6 sm:py-10 print:p-0">
         {children}
       </main>
     </div>

@@ -18,7 +18,17 @@ type ImageFieldProps = {
   error?: string
 }
 
-export function ImageField({ name, label, folder, altName, defaultPath, defaultAlt, previewUrl, publicBaseUrl, error }: ImageFieldProps) {
+export function ImageField({
+  name,
+  label,
+  folder,
+  altName,
+  defaultPath,
+  defaultAlt,
+  previewUrl,
+  publicBaseUrl,
+  error,
+}: ImageFieldProps) {
   const [path, setPath] = useState(defaultPath ?? '')
   const [preview, setPreview] = useState(previewUrl ?? null)
   const [message, setMessage] = useState<string | null>(null)
@@ -48,7 +58,11 @@ export function ImageField({ name, label, folder, altName, defaultPath, defaultA
       <div className="flex flex-wrap items-center gap-4">
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element -- vista previa de una imagen recién subida a Storage
-          <img src={preview} alt="" className="size-20 rounded-md border border-line object-cover" />
+          <img
+            src={preview}
+            alt=""
+            className="size-20 rounded-md border border-line object-cover"
+          />
         ) : (
           <div className="flex size-20 items-center justify-center rounded-md border border-dashed border-line-strong text-caption text-fg-muted">
             Sin imagen

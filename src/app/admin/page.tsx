@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
     return (
       <div className="flex flex-col gap-8">
         <header>
-          <p className="font-mono text-overline uppercase text-fg-muted">Docente</p>
+          <p className="font-mono text-overline text-fg-muted uppercase">Docente</p>
           <h1 className="mt-2 text-h1-mobile sm:text-h1">Mis cursos</h1>
         </header>
         {courses.length === 0 ? (
@@ -56,7 +56,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <header>
-        <p className="font-mono text-overline uppercase text-fg-muted">Administración</p>
+        <p className="font-mono text-overline text-fg-muted uppercase">Administración</p>
         <h1 className="mt-2 text-h1-mobile sm:text-h1">Panel general</h1>
       </header>
       <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

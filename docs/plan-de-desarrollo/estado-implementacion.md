@@ -34,7 +34,7 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 | Evaluaciones (cuestionarios, intentos, tiempo límite, corrección automática) | ✅ verificado en staging con 30 casos de permisos y flujo |
 | Seguimiento del progreso por lección | 🟡 |
 | Certificados con código único y validación pública | ✅ |
-| Historial académico | ⬜ |
+| Historial académico | ✅ (campus y ficha del alumno en administración, imprimible) |
 | Mensajería alumno-docente y aviso por correo | ⬜ |
 
 ## Administración académica
@@ -47,7 +47,7 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 | Usuarios: rol docente, activar y desactivar, inscripción manual | 🟡 |
 | Cursos: módulos, lecciones, materiales, evaluaciones y asignación de docentes | 🟡 |
 | Áreas, docentes públicos, autoridades, convenios y publicaciones | ✅ |
-| Reportes por alumno y por curso, auditoría | ⬜ |
+| Reportes por alumno y por curso, auditoría | ✅ (exportación CSV por curso) |
 
 ## Orden de trabajo acordado
 

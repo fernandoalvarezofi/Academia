@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import type { Route } from 'next'
 import { requireRole } from '@/shared/auth/session'
 import { listUsers } from '@/modules/users/admin'
 import { setUserActiveAction, setUserRoleAction } from '@/modules/users/actions'
@@ -46,7 +48,9 @@ export default async function AdminUsersPage({ searchParams }: Props) {
                 return (
                   <tr key={user.id}>
                     <td className="px-4 py-3">
-                      <p className="text-fg">{user.full_name}</p>
+                      <Link href={`/admin/usuarios/${user.id}` as Route} className="text-fg hover:text-link">
+                        {user.full_name}
+                      </Link>
                       <p className="text-caption text-fg-muted">{user.email}</p>
                     </td>
                     <td className="px-4 py-3">

@@ -19,7 +19,13 @@ type ContentFormProps = {
   publicBaseUrl: string
 }
 
-export function ContentForm({ action, fields, hiddenId, submitLabel, publicBaseUrl }: ContentFormProps) {
+export function ContentForm({
+  action,
+  fields,
+  hiddenId,
+  submitLabel,
+  publicBaseUrl,
+}: ContentFormProps) {
   const [state, formAction] = useActionState(action, initialFormState)
   const errorFor = (name: string) => state.fieldErrors?.[name]
 
@@ -48,7 +54,9 @@ export function ContentForm({ action, fields, hiddenId, submitLabel, publicBaseU
           case 'textarea':
             return (
               <div key={field.name} className="flex flex-col gap-1.5">
-                <label htmlFor={id} className="text-label text-fg">{field.label}</label>
+                <label htmlFor={id} className="text-label text-fg">
+                  {field.label}
+                </label>
                 <textarea
                   id={id}
                   name={field.name}
@@ -60,25 +68,47 @@ export function ContentForm({ action, fields, hiddenId, submitLabel, publicBaseU
                   aria-describedby={field.hint ? `${id}-hint` : undefined}
                   className={`${control} py-2`}
                 />
-                {field.hint ? <p id={`${id}-hint`} className="text-body-sm text-fg-muted">{field.hint}</p> : null}
+                {field.hint ? (
+                  <p id={`${id}-hint`} className="text-body-sm text-fg-muted">
+                    {field.hint}
+                  </p>
+                ) : null}
                 {error ? <p className="text-body-sm text-status-danger-fg">{error}</p> : null}
               </div>
             )
           case 'date':
             return (
               <div key={field.name} className="flex flex-col gap-1.5">
-                <label htmlFor={id} className="text-label text-fg">{field.label}</label>
-                <input id={id} type="date" name={field.name} defaultValue={field.defaultValue} aria-invalid={error ? true : undefined} className={control} />
+                <label htmlFor={id} className="text-label text-fg">
+                  {field.label}
+                </label>
+                <input
+                  id={id}
+                  type="date"
+                  name={field.name}
+                  defaultValue={field.defaultValue}
+                  aria-invalid={error ? true : undefined}
+                  className={control}
+                />
                 {error ? <p className="text-body-sm text-status-danger-fg">{error}</p> : null}
               </div>
             )
           case 'select':
             return (
               <div key={field.name} className="flex flex-col gap-1.5">
-                <label htmlFor={id} className="text-label text-fg">{field.label}</label>
-                <select id={id} name={field.name} defaultValue={field.defaultValue} className={control}>
+                <label htmlFor={id} className="text-label text-fg">
+                  {field.label}
+                </label>
+                <select
+                  id={id}
+                  name={field.name}
+                  defaultValue={field.defaultValue}
+                  className={control}
+                >
                   {field.options.map((option) => (
-                    <option key={option.value} value={option.value}>{option.label}</option>
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -86,10 +116,17 @@ export function ContentForm({ action, fields, hiddenId, submitLabel, publicBaseU
           case 'checkbox':
             return (
               <label key={field.name} className="flex items-start gap-3 text-body text-fg">
-                <input type="checkbox" name={field.name} defaultChecked={field.defaultChecked} className="mt-1 size-4 accent-action" />
+                <input
+                  type="checkbox"
+                  name={field.name}
+                  defaultChecked={field.defaultChecked}
+                  className="mt-1 size-4 accent-action"
+                />
                 <span>
                   {field.label}
-                  {field.hint ? <span className="block text-body-sm text-fg-muted">{field.hint}</span> : null}
+                  {field.hint ? (
+                    <span className="block text-body-sm text-fg-muted">{field.hint}</span>
+                  ) : null}
                 </span>
               </label>
             )
@@ -110,7 +147,9 @@ export function ContentForm({ action, fields, hiddenId, submitLabel, publicBaseU
             )
         }
       })}
-      <SubmitButton pendingLabel="Guardando…" className="self-start">{submitLabel}</SubmitButton>
+      <SubmitButton pendingLabel="Guardando…" className="self-start">
+        {submitLabel}
+      </SubmitButton>
     </form>
   )
 }

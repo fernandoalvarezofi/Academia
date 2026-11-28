@@ -39,7 +39,15 @@ export default async function EditCoursePage({ params }: Props) {
 
   return (
     <div className="flex flex-col gap-10">
-      <h1 className="text-h1-mobile sm:text-h1">{outline.course.title}</h1>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-h1-mobile sm:text-h1">{outline.course.title}</h1>
+        <Link
+          href={`/admin/cursos/${id}/alumnos` as Route}
+          className="inline-flex min-h-11 items-center rounded-full px-5 text-label text-fg ring-1 ring-line ring-inset hover:bg-raised"
+        >
+          Alumnos y avance
+        </Link>
+      </header>
 
       <section aria-labelledby="datos" className="flex flex-col gap-4">
         <h2 id="datos" className="text-h3">

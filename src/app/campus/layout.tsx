@@ -12,6 +12,7 @@ export default async function CampusLayout({ children }: { children: ReactNode }
       roleLabel="Alumno"
       navigation={[
         { href: '/campus', label: 'Mi panel' },
+        { href: '/campus/historial', label: 'Historial' },
         { href: '/campus/certificados', label: 'Mis certificados' },
         { href: '/campus/solicitudes', label: 'Mis solicitudes' },
       ]}
