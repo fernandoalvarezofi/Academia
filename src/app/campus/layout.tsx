@@ -1,0 +1,18 @@
+import type { ReactNode } from 'react'
+import { requireRole } from '@/shared/auth/session'
+import { WorkspaceShell } from '@/app/_components/workspace-shell'
+
+export default async function CampusLayout({ children }: { children: ReactNode }) {
+  const session = await requireRole(['student'], '/campus')
+
+  return (
+    <WorkspaceShell
+      areaLabel="Campus"
+      userName={session.profile.fullName}
+      roleLabel="Alumno"
+      navigation={[{ href: '/campus', label: 'Mi panel' }]}
+    >
+      {children}
+    </WorkspaceShell>
+  )
+}
