@@ -11,6 +11,7 @@ import {
   setLessonStatusAction,
 } from '@/modules/courses/actions'
 import { CourseForm } from '@/modules/courses/components/course-form'
+import { MaterialUploader } from '@/modules/courses/components/material-uploader'
 
 export const metadata: Metadata = { title: 'Editar curso' }
 
@@ -76,6 +77,9 @@ export default async function EditCoursePage({ params }: Props) {
                       {lesson.status === 'published' ? 'Despublicar' : 'Publicar'}
                     </button>
                   </form>
+                  <div className="w-full">
+                    <MaterialUploader courseId={id} lessonId={lesson.id} />
+                  </div>
                 </li>
               ))}
             </ul>

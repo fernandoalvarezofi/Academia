@@ -27,12 +27,18 @@ export default async function LessonPage({ params }: Props) {
   await supabase.rpc('record_lesson_progress', { p_lesson_id: lessonId, p_completed: false })
 
   const { lesson } = view
-  const paragraphs = (lesson.description ?? '').split(/\n{2,}/).map((text) => text.trim()).filter(Boolean)
+  const paragraphs = (lesson.description ?? '')
+    .split(/\n{2,}/)
+    .map((text) => text.trim())
+    .filter(Boolean)
 
   return (
     <article className="mx-auto flex w-full max-w-lesson flex-col gap-6">
       <header>
-        <Link href={`/campus/cursos/${courseId}` as Route} className="text-body-sm text-link hover:text-link-hover">
+        <Link
+          href={`/campus/cursos/${courseId}` as Route}
+          className="text-body-sm text-link hover:text-link-hover"
+        >
           ← {view.courseTitle}
         </Link>
         <h1 className="mt-2 text-h1-mobile sm:text-h1">{lesson.title}</h1>
@@ -61,7 +67,9 @@ export default async function LessonPage({ params }: Props) {
         <div className="rounded-lg border border-line bg-surface p-5">
           <p className="text-h4">Clase en vivo</p>
           {lesson.scheduled_at ? (
-            <p className="mt-1 text-body-sm text-fg-secondary">{scheduleFormat.format(new Date(lesson.scheduled_at))}</p>
+            <p className="mt-1 text-body-sm text-fg-secondary">
+              {scheduleFormat.format(new Date(lesson.scheduled_at))}
+            </p>
           ) : null}
           <a
             href={lesson.external_url}
@@ -84,13 +92,23 @@ export default async function LessonPage({ params }: Props) {
 
       {view.materials.length > 0 ? (
         <section aria-labelledby="materiales" className="flex flex-col gap-3">
-          <h2 id="materiales" className="text-h3">Materiales</h2>
+          <h2 id="materiales" className="text-h3">
+            Materiales
+          </h2>
           <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
             {view.materials.map((material) => (
-              <li key={material.id} className="flex items-center justify-between gap-4 px-5 py-3 text-body-sm">
+              <li
+                key={material.id}
+                className="flex items-center justify-between gap-4 px-5 py-3 text-body-sm"
+              >
                 <span>{material.title}</span>
                 {material.href ? (
-                  <a href={material.href} target="_blank" rel="noopener noreferrer" className="text-link hover:text-link-hover">
+                  <a
+                    href={material.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link hover:text-link-hover"
+                  >
                     Abrir
                   </a>
                 ) : (

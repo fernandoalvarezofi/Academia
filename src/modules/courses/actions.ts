@@ -130,3 +130,38 @@ export async function linkProgramAction(formData: FormData): Promise<void> {
   await supabase.from('program_courses').insert({ program_id: programId, course_id: courseId, position: count ?? 0 })
   refresh(courseId)
 }
+
+const materialSchema = z.object({
+  lessonId: z.uuid(),
+  title: z.string().trim().min(1).max(200),
+  kind: z.enum(['file', 'link']),
+  storagePath: z.string().max(500).optional(),
+  mimeType: z.string().max(120).optional(),
+  sizeBytes: z.coerce.number().int().nonnegative().optional(),
+  url: z.string().trim().max(1000).optional(),
+})
+
+export async function addMaterialAction(formData: FormData): Promise<{ ok: boolean }> {
+  const { courseId, supabase } = await managedCourse(formData)
+  const parsed = materialSchema.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) return { ok: false }
+  const { lessonId, title, kind, storagePath, mimeType, sizeBytes, url } = parsed.data
+
+  if (kind === 'file' && !storagePath?.startsWith(`courses/${courseId}/${lessonId}/`)) return { ok: false }
+  if (kind === 'link' && !url?.startsWith('https://')) return { ok: false }
+
+  const { count } = await supabase.from('lesson_materials').select('id', { count: 'exact', head: true }).eq('lesson_id', lessonId)
+  const { error } = await supabase.from('lesson_materials').insert({
+    lesson_id: lessonId,
+    course_id: courseId,
+    kind,
+    title,
+    position: count ?? 0,
+    storage_path: kind === 'file' ? storagePath : null,
+    mime_type: kind === 'file' ? (mimeType ?? null) : null,
+    size_bytes: kind === 'file' ? (sizeBytes ?? null) : null,
+    url: kind === 'link' ? url : null,
+  })
+  refresh(courseId)
+  return { ok: !error }
+}
