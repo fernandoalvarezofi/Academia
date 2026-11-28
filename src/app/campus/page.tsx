@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { requireRole } from '@/shared/auth/session'
 import { getStudentDashboard } from '@/modules/progress/services'
+import Link from 'next/link'
+import type { Route } from 'next'
 import { EmptyState } from '@/shared/ui/empty-state'
 
 export const metadata: Metadata = { title: 'Mi panel' }
@@ -45,7 +47,9 @@ export default async function CampusDashboardPage() {
             {courses.map((course) => (
               <li key={course.courseId} className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5">
                 <div>
-                  <p className="text-h4 text-fg">{course.title}</p>
+                  <Link href={`/campus/cursos/${course.courseId}` as Route} className="text-h4 text-fg hover:text-link">
+                    {course.title}
+                  </Link>
                   {course.summary ? <p className="mt-1 text-body-sm text-fg-secondary">{course.summary}</p> : null}
                 </div>
                 <div>
