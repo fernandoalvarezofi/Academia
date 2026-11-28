@@ -44,8 +44,38 @@ Breakpoints: **M** mobile < 768 px · **T** tablet 768–1023 px · **D** deskto
 - Ritmo: secciones separadas por espacio y por alternancia `canvas` / `inverse`, no por tarjetas.
 - Pie en banda `inverse` (componente 45) con enlace a "Validar un certificado".
 - Estructura para buscadores (Propuesta §04): un `h1` por página, títulos y descripciones por página, URL legibles, datos estructurados (`Course`, `FAQPage`, `BreadcrumbList`, `Person` para instructores) y mapa del sitio. Implementación técnica de `frontend`.
+- **Actualización (portal ampliado):** la navegación de esta sección queda reemplazada por §2.2 y la jerarquía de P-01 por `home.md`. P-03 queda subsumida por P-10 (los cursos sin programa se listan en "Cursos y seminarios"); P-04 se mantiene como ficha de curso, enlazada desde la ficha de programa P-11; P-05 queda reemplazada por P-12 (ver §2.3).
+
+### 2.2 Navegación principal del portal ampliado
+
+**Encabezado (componente 18)**, de izquierda a derecha:
+
+| Posición | Elemento | Tipo | Contenido |
+|---|---|---|---|
+| Izquierda | "Cliclex" en texto (DV-01) | Enlace a la home | — |
+| Centro | Programas | Botón de menú (disclosure) | Panel de dos listas: **Oferta** (Programas académicos · Diplomaturas y especializaciones · Cursos y seminarios, RF-PRO-03) y **Áreas** (áreas visibles, RF-ARE-02) |
+| Centro | Institución | Botón de menú (disclosure) | Sobre Cliclex · Autoridades académicas · Cuerpo docente · Convenios y certificaciones |
+| Centro | Noticias e investigaciones | Enlace | P-15 |
+| Centro | Contacto | Enlace | P-08 |
+| Derecha | Ingresar | Botón secundario `md` | A-01. Con sesión: "Ir al campus" o "Ir a administración" según el rol |
+| Derecha | Inscripciones | Botón primario `md` | P-17. Si no hay inscripciones abiertas, la página sigue existiendo con su estado vacío |
+
+Reglas:
+- Solo se muestran ítems y opciones de menú con contenido publicado (tipos y áreas sin programas, páginas institucionales sin contenido aprobado y noticias vacías se ocultan).
+- Menús: `button` con `aria-expanded` y `aria-controls`, se abren con clic, Enter o Espacio (no solo con hover), Escape cierra y devuelve el foco, clic fuera cierra. Panel `canvas` con `shadow-popover`, `radius-lg`; Programas en dos columnas de 240 px con títulos `overline`.
+- Sección actual: `aria-current="page"` en el enlace o en el ítem del menú, e indicador inferior de 2 px `brand-600` en el disparador del grupo.
+- Sobre la cabecera petróleo de la home, el encabezado usa texto blanco y foco cian; en el resto de las páginas, `canvas` (ver `home.md` H-00).
+- T y M (< 1024 px): botón "Menú" que abre un panel a pantalla completa con los grupos como acordeones (`h3`), enlaces directos debajo, y al pie "Ingresar" e "Inscripciones" a ancho completo. Foco atrapado y Escape cierra.
+- Migas de pan (componente 20) en todas las páginas internas de segundo nivel o más del portal: fichas de programa, perfiles de docente, detalle de noticia. Esto amplía la regla del componente 20 (ver consultas de §8).
+- Pie: columnas de `home.md` H-08 en todas las páginas públicas.
+
+- Preguntas frecuentes (RF-INS-01) se accede desde el pie y desde el panel móvil, como enlace directo.
+
+Rutas sugeridas (las define `architect`/`frontend`): `/programas`, `/programas/diplomaturas-y-especializaciones`, `/programas/cursos-y-seminarios`, `/areas/{slug}`, `/programas/{slug}`, `/cursos/{slug}`, `/docentes`, `/docentes/{slug}`, `/autoridades`, `/convenios-y-certificaciones`, `/noticias`, `/noticias/{slug}`, `/inscripciones`, `/registro`.
 
 ### P-01 Página principal
+
+> Reemplazada por `home.md`. Lo que sigue queda como antecedente.
 
 **Objetivo**: presentar la academia y llevar al catálogo.
 
@@ -139,6 +169,181 @@ Breakpoints: **M** mobile < 768 px · **T** tablet 768–1023 px · **D** deskto
 - Error de servicio: "No se pudo validar en este momento. Intentá de nuevo."
 - Límite de intentos (si `backend-security` lo aplica): mensaje con tiempo de espera.
 - Layout: columna centrada de 560 px en todos los tamaños.
+
+### 2.3 Portal ampliado (pantallas nuevas)
+
+> **Alcance:** incorporado a la Fase 1 por ADR 0008 (requisitos en `docs/requisitos/ampliacion-fase-1.md`: RF-PRO, RF-ARE, RF-INS, RF-PUB, RF-SOL, RF-REG, RF-HIS; alternativas provisionales DP-18 a DP-22). Si los requisitos difieren de este documento, prevalecen ellos.
+
+Patrones comunes a las páginas institucionales:
+- Encabezado de página público: migas (si aplica), `overline`, `h1`, introducción `body-lg` en 56ch. Padding superior 64 px (M 48).
+- Contenido real provisto por la institución. Página sin contenido aprobado: no se publica ni se enlaza (`sistema-de-diseno.md` §12).
+- Personas: solo datos que la institución confirme y que cada persona autorice a publicar (Ley 25.326). Foto real o iniciales.
+
+#### P-10 Programas académicos (listado)
+
+**Objetivo**: encontrar un programa por tipo o área. Subsume P-03 (catálogo de cursos). Una misma plantilla sirve a las tres secciones de RF-PRO-03.
+
+**Jerarquía**
+1. Migas, `h1` según la sección ("Programas académicos", "Diplomaturas y especializaciones", "Cursos y seminarios") e introducción breve.
+2. Navegación segmentada entre las tres secciones (enlaces con `aria-current`, estilo de pestañas, componente 21). Cada una es una URL propia con título y meta descripción (RF-CAT-09).
+3. Buscador (componente 12) y filtros (componente 13): Tipo (dentro de la sección: por ejemplo, Diplomatura / Especialización), Área, Estado de inscripción (Abierta / Cerrada), Modalidad (solo si el dato existe en al menos un programa). Los filtros se combinan con la búsqueda (RF-ARE-02).
+   - En "Cursos y seminarios" se listan también los cursos publicados sin programa (DP-18), con tarjeta de curso (componente 40) que enlaza a P-04.
+4. Cantidad de resultados ("8 programas", `aria-live`).
+5. Grilla de tarjetas (componente 40, variante programa): portada 16:9, `overline` con tipo y área ("DIPLOMATURA · PROTECCIÓN DE DATOS PERSONALES"), título `h4`, resumen de una línea, metadatos en Roboto Mono `caption` (duración · inicio · modalidad, solo los cargados), badge de inscripción (componente 30: "Inscripción abierta" éxito / "Inscripción cerrada" neutro).
+6. Paginación (componente 17) a partir de 12 resultados.
+
+**Layout**: D filtros en columna de 240 px y grilla de 3 columnas (2 en `lg`); T segmentado con desplazamiento horizontal, botón "Filtros (n)" con panel lateral y grilla de 2; M una columna, segmentado desplazable y botón de filtros fijo bajo el buscador.
+
+**Estados**
+- Carga: skeleton de 6 tarjetas; el segmentado y el `h1` se renderizan en el servidor.
+- Vacío sin programas publicados en la sección: estado vacío "Todavía no hay {diplomaturas ni especializaciones} publicadas." con enlace a "Programas académicos" (o a Contacto si no hay ninguno). La página existe siempre (RF-PRO-03).
+- Vacío por filtros: "No hay programas que coincidan con los filtros." y "Limpiar filtros".
+- Error: alerta en línea "No se pudo cargar la oferta académica. Reintentar".
+
+#### P-10b Página de área
+
+**Objetivo**: ver la oferta de un área temática (RF-ARE-02).
+
+**Jerarquía**: migas (Programas / Áreas / {área}); encabezado compacto con el bloque de área (componente 47) a 4 columnas en D junto al `h1` con el nombre y la descripción del área (si existe); luego la grilla de P-10 con programas y cursos publicados del área, filtros de tipo y estado de inscripción.
+
+**Layout**: D encabezado 4 + 8; T y M encabezado apilado, bloque a 16:9.
+
+**Estados**: área sin oferta publicada: estado vacío "Todavía no hay programas publicados en esta área." con enlace a Programas académicos. Área oculta o inexistente: 404. Carga y error como P-10.
+
+#### P-11 Ficha de programa
+
+**Objetivo**: entender el programa y solicitar la inscripción (RF-PRO-04). La ficha de curso P-04 se mantiene y usa el mismo bloque de acción.
+
+**Jerarquía**
+1. Migas (Programas / {sección} / {programa}), `overline` con tipo y áreas, `h1`, resumen `body-lg`.
+2. Columna lateral (D) o bloque bajo el resumen (T, M): `dl` con tipo, áreas, cantidad de cursos y, si el modelo los incluye (DP-18), duración, carga horaria, modalidad y requisitos; estado de inscripción (badge). Solo filas con dato. Sin precios ni aranceles. **Bloque de acción** según la sesión:
+   - Visitante, inscripción abierta: "Solicitar inscripción" (primario `lg`) que lleva a A-01 con enlace a A-02 y ruta de retorno a esta ficha (RF-SOL-01).
+   - Alumno con correo verificado, inscripción abierta: "Solicitar inscripción" abre el diálogo de solicitud (P-17b).
+   - Alumno con correo sin verificar: alerta informativa "Verificá tu correo para solicitar la inscripción." con "Reenviar enlace".
+   - Solicitud pendiente: badge "Solicitud pendiente" y enlace "Ver mis solicitudes" (C-10).
+   - Ya inscripto: "Ir al campus" (primario).
+   - Inscripción cerrada: badge "Inscripción cerrada" y enlace "Consultar" a Contacto. Sin botón que no haga nada.
+3. Navegación interna por anclas, fija bajo el encabezado en D y T (componente 21 en variante de anclas): Presentación · Plan de estudios · Docentes · Certificación · Admisión. Solo anclas con contenido; en M se omite.
+4. Presentación: descripción, objetivos y destinatarios (columna de 720 px, `h2` por bloque).
+5. Plan de estudios: lista ordenada de los cursos publicados del programa (RF-PRO-01, RF-PRO-04): número en `overline`, nombre `h3` con enlace a la ficha de curso P-04, resumen de una línea y duración si existe. Sin contenido restringido.
+6. Docentes de esos cursos: avatar 64 px, nombre `h4` con enlace a P-06, especialidad y cursos que dicta en el programa en `caption`.
+7. Certificación: qué certificado emite Cliclex, con enlace a "Validar un certificado". Si el programa tiene aval o convenio, se nombra con su alcance real y enlace a P-14. **No se usa la palabra "oficial" ni "acreditado" salvo que la institución documente ese reconocimiento** (Propuesta §12, "Acreditaciones externas").
+8. Admisión: requisitos y documentación, como lista.
+9. Preguntas frecuentes del programa (si existen).
+10. Repetición de la acción al final de la página (T y M).
+
+**Layout**: D 8 + 4 columnas con lateral fijo al desplazar; T y M una columna.
+
+**Estados**
+- Renderizado en servidor; skeleton solo en bloques cargados aparte.
+- Programa inexistente o en borrador: 404.
+- Bloques opcionales sin datos: no se muestran.
+- Datos estructurados `Course` (o `EducationalOccupationalProgram` si `frontend` lo valida) y `BreadcrumbList`.
+
+#### P-12 Cuerpo docente (reemplaza P-05) y P-06 Perfil docente
+
+- P-12: `h1` "Cuerpo docente", filtro opcional por área (solo si hay más de 12 docentes). Grilla sin tarjetas: avatar de 96 px, nombre `h4`, especialidad `body-sm` `fg-secondary`, áreas en `caption`. 2 columnas en M, 3 en T, 4 en D. Orden alfabético por apellido. Vacío: la página no se publica. Carga: skeleton de 8 personas.
+- P-06 (ampliado): avatar 128 px, nombre `h1`, especialidad, biografía en columna editorial; además, formación (lista), programas en los que participa con su rol ("Coordinación", "Docente") como lista con enlaces. Sin redes salvo que estén cargadas. Inexistente o no publicado: 404.
+
+#### P-13 Autoridades académicas
+
+**Objetivo**: mostrar quién conduce la institución.
+
+**Jerarquía**: `h1` "Autoridades académicas", introducción opcional. Lista ordenada por jerarquía que defina la institución:
+- Primer nivel (dirección general): fila destacada a ancho completo con foto 160 px (o iniciales), cargo en `overline`, nombre `h2`, reseña `body` de hasta 3 líneas y enlace "Ver perfil" si también es docente.
+- Resto: lista en dos columnas (D) con separadores `line`; foto 96 px, cargo en `overline`, nombre `h3`, reseña breve.
+- Agrupación opcional con `h2` por órgano (por ejemplo, "Dirección", "Coordinación académica") si la institución la provee.
+
+**Layout**: D dos columnas a partir del segundo nivel; T y M una columna.
+
+**Estados**: página estática. Sin contenido confirmado, no se publica. Cargos vacantes no se muestran. Los nombres relevados en fuentes públicas no se publican hasta su confirmación (`relevamiento-cliclex.md`).
+
+#### P-14 Convenios y certificaciones
+
+**Objetivo**: mostrar alianzas reales y explicar qué certifica Cliclex.
+
+**Jerarquía**
+1. `h1` "Convenios y certificaciones", introducción.
+2. `h2` "Convenios": grilla de celdas compartiendo líneas de 1 px `line` (retícula tipo tabla, no tarjetas separadas). Cada celda: logo de la institución socia (solo con autorización de uso; si no, el nombre en `h4`), nombre, tipo de convenio (`overline`), descripción breve de alcance, año de firma o vigencia si existe, y enlace "Ver noticia" a P-16 si hay una publicación asociada o enlace externo al sitio de la institución socia (ícono de salida, `rel="noopener noreferrer"`). Filtro por tipo solo si hay más de 12.
+3. `h2` "Certificaciones": texto editorial sobre los certificados que emite Cliclex (propios, con código verificable) y bloque destacado con enlace a P-09 "Validar un certificado". Avales externos solo con documentación y con su alcance literal.
+4. Aviso `caption` al pie de la sección de convenios: "Los convenios no implican acreditación oficial de los programas salvo que se indique expresamente." (texto a validar).
+
+**Layout**: celdas 4 columnas en D, 3 en T, 2 en M (en M, sin descripción visible: se muestra en un acordeón por celda si supera 2 líneas).
+
+**Estados**: estático o con datos administrados (**[Consulta]**). Sin convenios confirmados, se muestra solo la sección de certificaciones. Sin ninguna de las dos, no se publica.
+
+#### P-15 Noticias e investigaciones (listado)
+
+**Jerarquía**
+1. `h1` "Noticias e investigaciones".
+2. Filtro por tipo como navegación segmentada: Todas · Noticias · Investigaciones (URL). Buscador solo con más de 20 publicaciones. Filtro por área opcional.
+3. Publicación destacada (la más reciente o la marcada como destacada): imagen 16:9 a 7 columnas, a la derecha `overline` con tipo y fecha, `h2` como enlace, resumen `body-lg`, autores en investigaciones.
+4. Lista editorial del resto: filas separadas por `line`; fecha en Roboto Mono `caption` (`<time>`), badge de tipo, título `h3` como enlace, resumen de 2 líneas, autores (investigaciones), miniatura 4:3 a la derecha si existe.
+5. Paginación (componente 17), 12 por página.
+
+**Layout**: D destacada en 7 + 5; T destacada apilada y lista con miniatura; M lista sin miniaturas salvo la destacada.
+
+**Estados**
+- Carga: skeleton de destacada y 5 filas.
+- Vacío total: la página no se enlaza; si se accede por URL, estado vacío "Todavía no hay publicaciones."
+- Vacío por filtro: "No hay {investigaciones} publicadas." y enlace a "Todas".
+- Error: alerta en línea con "Reintentar".
+
+#### P-16 Detalle de noticia o investigación
+
+**Jerarquía**
+1. Migas (Noticias e investigaciones / {título abreviado}), `overline` con tipo y fecha, `h1`, bajada `body-lg`.
+2. Autores: avatar 32 px y nombre (enlace a P-06 si es docente); en noticias, autor opcional.
+3. Imagen principal con epígrafe y crédito (`caption`) si existen.
+4. Cuerpo en columna de 720 px con estilos editoriales: `h2`, `h3`, listas, citas (borde izquierdo 2 px `brand-600`), tablas, figuras con epígrafe, bloques de código en `code` sobre `bg-sunken`, enlaces subrayados.
+5. Investigaciones, bloque lateral en D (o al inicio en T y M) con `dl`: autores, fecha de publicación, área, publicación o revista y DOI o enlace externo (si el modelo los incluye). Sin adjuntos descargables en Fase 1 (DP-21).
+6. "Copiar enlace" (terciario) con toast "Enlace copiado". Sin botones de redes sociales de terceros.
+7. "Publicaciones relacionadas": hasta 3 de la misma área o tipo, con el formato de lista de P-15.
+
+**Layout**: D 8 + 4 (lateral solo en investigaciones; en noticias el cuerpo va centrado en 720 px); T y M una columna.
+
+**Estados**: servidor; inexistente o no publicada: 404. Datos estructurados `NewsArticle` o `ScholarlyArticle` y `BreadcrumbList`. Sin imagen: el encabezado se compone solo con texto (no se usa portada tipográfica).
+
+#### P-17 Inscripciones (solicitud, sin pagos)
+
+**Objetivo**: explicar el proceso y mostrar las ofertas con inscripción abierta (RF-SOL-02). La solicitud se envía desde la ficha, con cuenta de alumno y correo verificado (RF-SOL-01, DP-19). No inscribe automáticamente ni cobra (Propuesta §12).
+
+**Jerarquía**
+1. Migas, `h1` "Inscripciones" e introducción.
+2. Proceso en pasos numerados (`ol`, `overline` "PASO 1"…): creá tu cuenta y verificá tu correo · elegí un programa o curso con inscripción abierta y enviá la solicitud · la administración la revisa · si se aprueba, recibís un correo y el programa aparece en tu campus. Texto a validar por la institución; sin plazos no definidos.
+3. Ofertas con inscripción abierta: lista (no grilla) con tipo en `overline`, nombre `h3` con enlace a la ficha, áreas y la acción del bloque de acción de P-11 según la sesión. Ordenada por tipo y nombre.
+4. Columna informativa: "¿Ya tenés cuenta? Ingresá" / "Creá tu cuenta", contacto institucional validado y enlace a Preguntas frecuentes.
+
+**Layout**: D 8 columnas (pasos y ofertas) + 4 (columna informativa); T y M una columna, columna informativa al final.
+
+**Estados**
+- Carga: skeleton de 4 filas de ofertas.
+- Sin ofertas abiertas: estado vacío "En este momento no hay inscripciones abiertas." con enlaces a Programas académicos y Contacto. Los pasos se siguen mostrando.
+- Error: alerta en línea con "Reintentar".
+
+#### P-17b Diálogo de solicitud de inscripción
+
+Diálogo (componente 25, chico) abierto desde el bloque de acción de P-11, P-04 o P-17 por un alumno con correo verificado.
+- Título `h3` "Solicitar inscripción a {oferta}". `dl` de solo lectura con nombre y correo de la cuenta (sin campos adicionales hasta que la institución los defina, DP-19) y enlace "Editar mis datos" a C-08.
+- Texto: "La administración revisará tu solicitud. Te avisamos por correo cuando se decida." Sin precios.
+- Acciones: "Enviar solicitud" (primario) y "Cancelar".
+- Envío: botón en carga, doble envío bloqueado.
+- Éxito: cierra, toast "Solicitud enviada" y el bloque de acción pasa a "Solicitud pendiente".
+- Rechazos del servidor como alerta dentro del diálogo: "Ya tenés una solicitud pendiente para esta oferta.", "Ya estás inscripto en esta oferta." (con "Ir al campus"), "Las inscripciones de esta oferta se cerraron.", límite de solicitudes con tiempo de espera, error genérico "No pudimos enviar la solicitud. Intentá de nuevo."
+
+#### A-02 Registro público de alumnos (actualización)
+
+Alta de cuenta de alumno por autoservicio (confirmado por el director; RF-REG-01 a RF-REG-04).
+
+- Layout de autenticación de §3. Campos (DP-20): nombre, apellido, correo, contraseña con requisitos visibles (componente 5) y aceptación de la política de privacidad (checkbox obligatorio con enlace). Control antiautomatización del proveedor que se defina, validado en servidor.
+- Texto bajo el `h1`: "Crear una cuenta no te inscribe en un programa. Después de verificar tu correo, podés solicitar la inscripción." (a validar).
+- Si se llegó desde una ficha, la ruta de retorno se conserva durante registro, verificación e ingreso.
+- Éxito, exista o no el correo (RF-REG-01): pantalla "Revisá tu correo" con el correo ingresado y "Reenviar enlace" (con límite y respuesta uniforme).
+- Errores: validación en línea con resumen de errores; control antiautomatización inválido: "No pudimos verificar que no seas un robot. Intentá de nuevo."; límite de registros: mensaje con tiempo de espera.
+- Enlace de verificación vencido o usado: pantalla "Este enlace ya no es válido" con "Pedir un enlace nuevo".
+- Ingreso con correo sin verificar: A-01 muestra alerta "Verificá tu correo para ingresar." con "Reenviar enlace" (RF-REG-02).
+- Tras verificar e ingresar: C-01 en estado vacío con "Ver programas" e "Inscripciones".
+- A-01 muestra "¿No tenés cuenta? Creá una".
 
 ---
 
@@ -251,6 +456,46 @@ Componente 42. `h1` "Mensajes", filtro "Sin leer / Todos", botón "Nueva consult
 
 Secciones con `h2` y separadores: Datos personales (nombre, correo; edición según reglas de `backend-security`), Contraseña, Verificación en dos pasos (opcional para alumnos: estado y "Activar" / "Desactivar"). Éxito con toast por sección; errores en línea.
 
+### C-09 Historial académico (portal ampliado)
+
+> Ver nota de alcance de §2.3: el "historial académico completo" figura en Fase 2 en la Propuesta §04.
+
+**Navegación**: ítem "Historial académico" en la barra lateral del campus (lista completa en C-10).
+
+**Objetivo**: ver en un solo lugar todo lo cursado, su resultado y sus certificados.
+
+**Jerarquía**
+1. Encabezado de página (componente 44): `h1` "Historial académico", descripción breve.
+2. Resumen con indicadores numéricos reales (componente 41): En curso · Aprobados · Certificados emitidos. Cero real como "0".
+3. Filtro por estado (En curso / Aprobados / Acceso finalizado / Todos) y por tipo si hay más de uno.
+4. Tabla (componente 15), orden por fecha de inscripción descendente. Los programas se muestran como fila de grupo con sus cursos anidados; los cursos sin programa, como filas sueltas. Columnas: nombre (enlace a C-03 si el acceso está vigente), tipo, fecha de inscripción, estado (badge), progreso (cursos: barra con porcentaje; programas: "3 de 5 cursos aprobados", RF-PRO-06), fecha de aprobación, certificado (código en `code` y "Ver", o "—").
+5. Detalle expandible por curso (`button` con `aria-expanded`): cada cuestionario con la nota que cuenta (DP-17), nota mínima, intentos usados y resultado (Aprobado / No aprobado).
+
+**Estados de la fila** (componente 30, DP-22): En curso (información), Aprobado (éxito), Acceso finalizado (neutro: inscripción desactivada o curso despublicado; se conserva según DP-16 y RF-HIS-03 y no enlaza al contenido).
+
+**Layout**: D y T tabla completa (en T, columnas fecha de finalización y tipo pasan al detalle); M cada inscripción como fila apilada con nombre, badge, progreso y "Ver detalle".
+
+**Estados**
+- Carga: skeleton de indicadores y 5 filas.
+- Vacío: "Todavía no tenés actividad académica registrada. Cuando te inscriban en un programa, vas a verlo acá." con "Ver programas".
+- Error: alerta en línea con "Reintentar".
+- Sin exportación ni constancia descargable (DP-22).
+- Vista del administrador: la misma tabla, en solo lectura, como sección "Historial académico" de AD-06 (RF-HIS-02).
+
+### C-10 Mis solicitudes (RF-SOL-05)
+
+**Navegación**: ítem "Solicitudes" en la barra lateral del campus, después de Historial académico, con badge numérico de pendientes. Lista final: Inicio · Mis cursos · Historial académico · Solicitudes · Certificados · Mensajes. C-01 muestra además los programas inscriptos con "{n} de {m} cursos aprobados" (RF-PRO-06) y, si hay solicitudes pendientes, una línea "Tenés {n} solicitudes pendientes" con enlace a C-10.
+
+**Jerarquía**: `h1` "Mis solicitudes"; lista con separadores (no tabla en M): oferta (tipo en `overline`, nombre con enlace a la ficha pública), fecha de envío, estado (badge), y según el estado:
+- Pendiente: "Cancelar solicitud" (peligro secundario) con diálogo de confirmación (DP-19).
+- Aprobada: fecha de decisión y "Ir al curso" o "Ir al programa".
+- Rechazada: fecha de decisión, motivo si se registró (`body-sm` en bloque `bg-sunken`) y "Volver a solicitar" que abre la ficha (DP-19 permite nueva solicitud).
+- Cancelada: fecha.
+
+**Layout**: D y T tabla (componente 15) con las mismas columnas; M lista apilada.
+
+**Estados**: carga con skeleton de 4 filas; vacío "No enviaste solicitudes de inscripción." con "Ver inscripciones abiertas"; error en línea con "Reintentar"; cancelación con toast "Solicitud cancelada"; si la solicitud se decidió mientras tanto, alerta "Esta solicitud ya fue {aprobada|rechazada}." y la fila se actualiza.
+
 ---
 
 ## 5. Administración académica
@@ -260,10 +505,12 @@ Secciones con `h2` y separadores: Datos personales (nombre, correo; edición seg
 - Barra lateral con grupos. Densidad alta, fondo `subtle`, contenido fluido hasta 1440 px, tablas como componente principal.
 - **Administrador** (Propuesta §07: unifica superadministrador y administrador académico):
   - General: Panel
-  - Académico: Cursos · Inscripciones
+  - Académico: Programas · Cursos · Áreas · Inscripciones · Solicitudes (con badge de pendientes)
+  - Portal: Publicaciones · Autoridades · Convenios · Certificaciones
   - Personas: Alumnos · Docentes · Administradores
   - Comunicación: Mensajes
   - Seguimiento: Reportes · Registro de acciones
+  - El grupo Portal y los ítems Programas, Áreas y Solicitudes son exclusivos del administrador (RF-PRO-02, RF-ARE-01, RF-INS-06, RF-SOL-03).
 - **Docente** (acceso limitado a sus cursos, Propuesta §04 "Docentes"): Panel · Mis cursos · Consultas · Mi perfil público. No ve usuarios, reportes globales ni registro de acciones. **[Consulta]** si el docente opera dentro de este mismo entorno con navegación reducida (propuesta de diseño) o en un "panel docente" separado.
 - Indicador de entorno: la barra superior muestra "Administración" en `overline` para que nunca se confunda con el campus.
 - Mobile: usable para consultas y acciones puntuales (revisar consultas, activar o desactivar usuarios); la edición de cursos se optimiza para T y D, pero funciona en M con formulario en una columna.
@@ -332,6 +579,81 @@ Tabla de solo lectura: fecha y hora (`tabular-nums`, zona horaria indicada), usu
 
 Formulario: foto (con recorte cuadrado), nombre visible, especialidad, biografía, publicación del perfil (**[Consulta]** quién la decide). Vista previa de cómo se ve en P-06.
 
+### 5.2 Administración del portal ampliado
+
+Solo administrador. El docente no ve estos ítems y el servidor deniega el acceso por URL con la vista 403 (la RLS es el control real).
+
+#### Patrón común: listado y editor de contenido
+
+**Listado**
+- Encabezado de página (componente 44) con `h1`, cantidad total y acción primaria "Crear {entidad}".
+- Barra de filtros sobre la tabla: buscador por nombre o título, filtro de estado y los filtros propios de cada entidad. Filtros reflejados en la URL; "Limpiar filtros" cuando hay alguno activo.
+- Tabla densa (componente 15): `body-sm`, filas de 44 px, encabezado `bg-sunken` fijo al desplazar, columnas ordenables donde se indique, paginación en servidor de 20 filas (componente 17). Primera columna con enlace al editor. Última columna: menú de acciones de la fila (componente 24) con Editar, Publicar/Despublicar o Mostrar/Ocultar y, si se define, Eliminar (con confirmación).
+- Estados: skeleton de 8 filas; vacío primer uso "Todavía no hay {entidades}. Crear {entidad}"; vacío por filtros "No hay resultados para estos filtros. Limpiar filtros"; error en línea con "Reintentar".
+- M: la tabla pasa a lista apilada (título, badge de estado, fecha y menú de acciones).
+
+**Editor**
+- Página propia (no diálogo). Migas ({listado} / {nombre} o "Nuevo"). D columna principal de 720 px y lateral fijo de 280 px con: badge de estado, "Guardar" (primario), "Publicar" o "Despublicar" (secundario, con confirmación), "Ver en el portal" (solo si está publicado, abre en otra pestaña) y la última modificación (autor y fecha). T y M: barra superior fija con estado y acciones principales.
+- Formulario (componente 14) en secciones con `h2`. Campos obligatorios marcados; ayudas bajo cada campo.
+- Texto con formato: editor con barra mínima (negrita, cursiva, enlace, listas, `h2`/`h3`, cita). El contenido se sanea en servidor (RF-INS-06); la vista previa muestra el resultado saneado. El editor de texto concreto lo propone `architect` (dependencia a aprobar).
+- Imagen: carga (componente 35) con tipo y tamaño aceptados visibles, `alt` obligatorio, vista previa con la proporción del portal y "Quitar imagen".
+- Estados de publicación (componente 30): Borrador (advertencia) / Publicado (éxito); para autoridades y áreas, Oculta (neutro) / Visible (éxito).
+- Guardar: botón en carga, toast "Cambios guardados"; validación en línea con resumen de errores arriba; cambios sin guardar con confirmación al salir.
+- Publicar con requisitos incompletos: alerta en línea con la lista de lo que falta y enlaces a cada campo; el servidor es quien rechaza.
+- Toda acción de estado queda en el registro de acciones (AD-10); el editor no lo muestra salvo la última modificación.
+- Orden manual (áreas, autoridades, cursos de un programa): botones "Subir" / "Bajar" por fila con anuncio `aria-live` de la nueva posición ("Movido a la posición 3 de 6"); arrastre solo como alternativa adicional.
+
+#### AD-12 Programas (listado y editor)
+
+- **Listado**: filtros por tipo (Diplomatura, Especialización, Curso, Seminario), área, estado (Borrador / Publicado) e inscripción (Abierta / Cerrada). Columnas: nombre, tipo, áreas, cursos (cantidad; publicados sobre total), estado, inscripción, inscriptos, última modificación. Orden por nombre o modificación.
+- **Editor** (pestañas como rutas, componente 21): Datos · Cursos · Inscripción.
+  - Datos: nombre, tipo (select obligatorio con los cuatro valores), áreas (combobox múltiple, componente 8, al menos una), resumen, descripción (texto con formato), portada, y los campos adicionales que se confirmen en DP-18.
+  - Cursos: lista ordenada de cursos del programa (nombre, estado del curso, docentes) con "Agregar curso" (combobox de cursos existentes; un curso puede estar en varios programas), "Quitar" y "Subir" / "Bajar". Los cursos en borrador se marcan con badge y la ayuda "No se muestra en el portal hasta publicarse". Con inscriptos, agregar un curso muestra la alerta "Los alumnos ya inscriptos no se inscriben automáticamente en este curso." (DP-18).
+  - Inscripción: switch "Inscripciones abiertas" (componente 11) con confirmación al cerrar si hay solicitudes pendientes ("Hay {n} solicitudes pendientes; siguen pendientes hasta que se decidan"). Tabla de inscriptos al programa con progreso "{n} de {m} cursos aprobados" e "Inscribir alumno" (panel lateral, RF-PRO-05).
+- Despublicar con inscriptos: confirmación que indica que las inscripciones se conservan (DP-18).
+- AD-03 Editor de curso suma el mismo switch "Inscripciones abiertas" en una pestaña "Inscripción" y el campo de áreas en Datos.
+
+#### AD-13 Áreas
+
+- Listado único sin paginación (pocas filas): orden manual, nombre, programas y cursos asociados (cantidades), estado (Visible / Oculta), acciones.
+- Alta y edición en panel lateral (componente 27): nombre, descripción opcional, visibilidad. Sin imagen (el bloque de área usa la retícula).
+- Ocultar un área con oferta asociada: confirmación "El área deja de mostrarse y de filtrar en el portal. Las ofertas no se modifican."
+- Vacío: "Todavía no hay áreas. Crear área". Las áreas relevadas no se precargan (DP-23).
+
+#### AD-14 Publicaciones (noticias e investigaciones)
+
+- **Listado**: filtros por tipo (Noticia / Investigación), estado y área. Columnas: título, tipo, estado, fecha de publicación (o "—" en borrador), última modificación. Orden por fecha de publicación descendente.
+- **Editor**: título, tipo (radio), resumen (con contador; se usa como meta descripción), cuerpo (texto con formato), imagen destacada con `alt` y crédito opcional, áreas opcionales, URL legible editable con vista previa de la ruta. Autores y metadatos de investigación solo si el modelo los incluye (DP-21). Al publicar se fija la fecha de publicación y se muestra en el lateral.
+- Vista previa: abre la plantilla P-16 con el contenido saneado y un aviso fijo "Vista previa: no publicada".
+
+#### AD-15 Autoridades
+
+- **Listado**: orden manual, foto (avatar 32 px), nombre, cargo, estado (Visible / Oculta), acciones. Sin paginación salvo más de 50.
+- **Editor** (página propia): nombre, cargo, foto con recorte cuadrado, reseña (texto breve con contador), perfil docente vinculado opcional (combobox) para mostrar "Ver perfil". Ayuda visible: "Cargá solo datos provistos por la institución y autorizados por la persona." No se muestran ni piden correo ni teléfono (RF-INS-02).
+
+#### AD-16 Convenios
+
+- **Listado**: filtros por estado y por confirmación institucional. Columnas: contraparte, alcance (una línea), reconocimiento oficial (Sí / No), confirmación (badge "Confirmado por la institución" / "Sin confirmar"), estado, última modificación.
+- **Editor**: institución contraparte, alcance real (texto con formato), logo con autorización de uso (checkbox "La institución autorizó el uso del logo"; sin marcar, el logo no se publica y el portal muestra el nombre), enlace externo opcional, publicación relacionada opcional (combobox de AD-14), checkbox obligatorio para publicar "Confirmado por la institución".
+  - Switch "Describe reconocimiento oficial, aval o acreditación". Al activarlo aparece el campo obligatorio "Referencia al acuerdo institucional" con ayuda que cita la Propuesta §12. Publicar sin esa referencia: alerta en línea y rechazo del servidor (RF-INS-03).
+- Publicar sin confirmación: el botón "Publicar" queda activo y al usarlo la alerta explica el requisito.
+
+#### AD-17 Certificaciones (texto institucional)
+
+- Página única de edición: texto con formato de la sección "Certificaciones" de P-14 (RF-INS-04), con vista previa. Alerta informativa fija: "Los certificados son propios de Cliclex. No menciones reconocimiento oficial salvo los convenios publicados que lo respalden."
+- Estado Borrador / Publicado como el patrón común. Sin texto publicado, la sección pública no se muestra.
+
+#### AD-18 Solicitudes de inscripción
+
+- **Listado** (RF-SOL-03): pestañas como filtro de estado con contadores reales: Pendientes (por defecto) · Aprobadas · Rechazadas · Canceladas · Todas. Filtros adicionales: oferta (combobox de programas y cursos), tipo de oferta, rango de fechas. Columnas: alumno (nombre y correo), origen de la cuenta (badge), oferta (tipo en `overline` y nombre), fecha de envío, estado, decidida por y fecha (en decididas), acciones. Orden por fecha de envío ascendente en Pendientes (primero las más antiguas) y descendente en el resto.
+- Acciones por fila en Pendientes: "Aprobar" y "Rechazar" directos (componente 48) y enlace al detalle. Sin selección múltiple ni decisiones masivas en Fase 1.
+- **Detalle** (página propia o panel lateral de 400 px desde el listado): datos de la cuenta (nombre, correo, origen, correo verificado, fecha de alta), oferta con enlace al editor, inscripciones existentes del alumno en cursos de esa oferta, historial de solicitudes previas del alumno a la misma oferta (con motivo de rechazo si lo hubo), y la barra de decisión (componente 48).
+- Aprobación de un programa: el diálogo lista los cursos que se inscriben y los ya inscriptos que se omiten (RF-PRO-05). Éxito: toast "Solicitud aprobada. Se envió el correo de inscripción." solo si el servidor confirma el envío; si el correo falla, alerta de advertencia "La inscripción se registró, pero no se pudo enviar el correo."
+- Rechazo: motivo opcional incluido en el correo (DP-19).
+- Oferta con inscripciones cerradas: las pendientes se pueden seguir decidiendo; alerta informativa en el detalle.
+- Estados del listado: skeleton; vacío en Pendientes "No hay solicitudes pendientes."; vacío total "Todavía no se recibieron solicitudes."; error en línea.
+- AD-01 suma el indicador "Solicitudes pendientes" con enlace a este listado (DP-19: aviso por contador, sin correo). AD-05 Alumnos suma la columna y el filtro "Origen" (Registro público / Alta por administración, RF-REG-04).
+
 ---
 
 ## 6. Vistas de sistema (todos los entornos)
@@ -356,7 +678,7 @@ Diseño: columna centrada de 560 px dentro del layout del entorno (con su navega
 - Lineamientos para cuando se diseñe:
   - Mismo sistema de diseño; layout propio de foco de pantalla completa (consigna a la izquierda, área de trabajo a la derecha en D).
   - Indicador permanente de entorno aislado y del tiempo restante de la sesión (reutiliza el temporizador, componente 34).
-  - Terminal con superficie `inverse`, tipografía Mono, contraste verificado sobre `ink-950`.
+  - Terminal con superficie `inverse`, tipografía Mono, contraste verificado sobre `petrol-900`.
   - Estados propios a especificar: aprovisionando entorno, listo, sesión por vencer, destruido, error de infraestructura, cupo agotado.
   - Catálogo de desafíos con filtros por temática y dificultad (componentes 13 y 40) y validación de resultados tipo CTF.
 - El enlace desde el campus se agregará cuando exista el servicio.
@@ -384,3 +706,12 @@ Para `architect` / `backend-security`:
 14. Entorno del docente: dentro de administración con navegación reducida o panel separado.
 15. C-05: guardado de respuestas en curso y comportamiento ante pérdida de conexión.
 16. AD-04: edición de cuestionarios con intentos ya registrados.
+
+Portal ampliado (§2.2, §2.3 y C-09):
+
+Resueltas: alcance (ADR 0008), relación programa-curso (DP-18 provisional), registro público = autoservicio (director), proceso de solicitud (DP-19 provisional), pantallas de administración (§5.2), exportación del historial (DP-22: sin exportación), adjuntos de investigaciones (DP-21: sin adjuntos), migas y variantes nuevas (`componentes.md`).
+
+Pendientes:
+17. Editor de texto con formato para AD-12, AD-14, AD-16 y AD-17: dependencia a proponer por `architect`.
+18. Campos adicionales de la ficha de programa (duración, carga horaria, modalidad, requisitos) y metadatos de investigaciones (autores, DOI): DP-18 y DP-21.
+19. Eliminación de programas, publicaciones, autoridades y convenios: los requisitos solo prevén publicar, despublicar u ocultar; hasta definirlo, el menú de acciones no ofrece "Eliminar".

@@ -126,7 +126,7 @@ Además:
   - Eliminar archivos, módulos o funcionalidades.
   - Reescribir el historial de git o hacer force push.
   - Modificar datos en entornos compartidos o de producción.
-- Los cambios de esquema se hacen siempre mediante migraciones versionadas en `supabase/migrations/`; nunca editando la base a mano. Las redacta `backend-security`; las aplica el coordinador, solo con autorización del usuario.
+- Los cambios de esquema se hacen siempre mediante migraciones versionadas en `supabase/migrations/`; nunca editando la base a mano. Las redacta `backend-security`. En el proyecto de **prueba** las aplica `release-manager` cuando el director las aprueba (autorización general del usuario del 28/11/2026). En producción, solo con autorización explícita del usuario para cada caso.
 - **No modificar funcionalidades existentes sin analizar antes sus dependencias:** identificar quién usa el código afectado (componentes, rutas, políticas RLS, tipos, pruebas) y explicar el impacto antes de cambiarlo.
 - No instalar dependencias, herramientas ni plugins sin autorización.
 
@@ -176,7 +176,15 @@ Además:
 | `backend-security` | PostgreSQL, Supabase Auth/Storage, RLS, capa de datos y autorización, enlaces firmados, auditoría y revisión de seguridad | `supabase/`, capa de datos y autorización en `src/` |
 | `frontend` | Páginas, componentes propios, navegación, estados, SEO técnico y rendimiento | `src/` (excepto la capa de datos y autorización) |
 | `qa-auditor` | Riesgos, criterios de aceptación, pruebas, permisos, integridad, regresiones y veredicto independiente | `tests/`, `docs/qa/` |
-| Director | Integración, plan maestro, revisión en navegador, aplicación de migraciones autorizadas | `docs/PLAN-MAESTRO.md`, `docs/plan-de-desarrollo/` |
+| `release-manager` | Publicación: verificación previa, commit y push a `main` (despliegue automático en Vercel), migraciones en la base de prueba y control del despliegue | Historial de git y base de prueba |
+| Director | Integración, plan maestro, revisión en navegador, aprobación de lo que se publica | `docs/PLAN-MAESTRO.md`, `docs/plan-de-desarrollo/` |
+
+### Publicación continua
+
+- Repositorio `fernandoalvarezofi/Academia` (rama `main`), conectado al proyecto de Vercel `academia-cliclex`: cada push a `main` despliega.
+- Base de prueba: Supabase `academia-cliclex-staging` (`uxdlqeknreyxaptpzqdf`, `sa-east-1`). No hay base de producción todavía.
+- Todo trabajo aprobado por el director (y por QA cuando corresponde) lo publica `release-manager`, con verificación previa. El usuario autorizó la publicación continua y los commits el 28/11/2026.
+- Lo publicado es un entorno de prueba: los datos institucionales relevados no se cargan como reales sin confirmación de la institución.
 
 ### Protocolo de asignación
 

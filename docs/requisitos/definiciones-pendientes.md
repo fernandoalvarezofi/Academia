@@ -149,25 +149,60 @@ Ver `ampliacion-fase-1.md`.
 
 ### DP-18 Programas académicos
 - Pendiente: si "curso" y "seminario" son programas de un solo curso o un atributo del curso; si un curso puede integrar varios programas; si los cursos sin programa siguen en el catálogo y en "Cursos y seminarios"; campos de la ficha (duración, carga horaria, modalidad, requisitos, título); cuántas áreas temáticas por oferta; efecto de agregar cursos a un programa con inscriptos; despublicar un programa con inscriptos; regla de programa completado; si existe certificado de programa.
-- Provisional (NO aprobada): curso y seminario son programas que pueden agrupar uno o más cursos; un curso puede integrar varios programas; los cursos sin programa siguen en el catálogo; una o más áreas por oferta; los cursos agregados después no inscriben automáticamente; despublicar conserva inscripciones; programa completado = todos sus cursos aprobados; sin certificado de programa.
+- Provisional (adoptada como provisional por ADR 0008): curso y seminario son programas que pueden agrupar uno o más cursos; un curso puede integrar varios programas; los cursos sin programa siguen en el catálogo; una o más áreas por oferta; los cursos agregados después no inscriben automáticamente; despublicar conserva inscripciones; programa completado = todos sus cursos aprobados; sin certificado de programa.
 
 ### DP-19 Solicitudes de inscripción
 - Pendiente: quién aprueba (solo ADM o también DOC del curso); si se exige cuenta; datos del formulario; motivo de rechazo; nueva solicitud tras rechazo; cancelación por el alumno; fechas de apertura y cierre; cupos; aviso al ADM de solicitudes nuevas; si se muestra información de aranceles.
-- Provisional (NO aprobada): aprueba solo ADM; se exige cuenta con correo verificado; formulario sin campos adicionales a los de la cuenta hasta que la institución los defina; motivo de rechazo opcional, incluido en el correo; nueva solicitud permitida tras rechazo; el alumno puede cancelar una pendiente; apertura y cierre manuales sin fechas ni cupos; aviso al ADM como contador en el panel, sin correo; sin información de aranceles.
+- Provisional (adoptada como provisional por ADR 0008): aprueba solo ADM; se exige cuenta con correo verificado; formulario sin campos adicionales a los de la cuenta hasta que la institución los defina; motivo de rechazo opcional, incluido en el correo; nueva solicitud permitida tras rechazo; el alumno puede cancelar una pendiente; apertura y cierre manuales sin fechas ni cupos; aviso al ADM como contador en el panel, sin correo; sin información de aranceles.
 
 ### DP-20 Registro público
 - Pendiente: datos obligatorios del registro (relación con datos del certificado, DP-06); proveedor de captcha (ADR 0007); vencimiento del enlace de verificación; tratamiento de cuentas nunca verificadas.
-- Provisional (NO aprobada): nombre, apellido, correo, contraseña y aceptación de la política de privacidad; vencimiento según configuración de Supabase Auth; cuentas no verificadas se conservan sin acceso.
+- Provisional (adoptada como provisional por ADR 0008): nombre, apellido, correo, contraseña y aceptación de la política de privacidad; vencimiento según configuración de Supabase Auth; cuentas no verificadas se conservan sin acceso.
 
 ### DP-21 Contenido institucional y publicaciones
 - Pendiente: campos de autoridades (foto, reseña) y convenios (logo, vigencia, documento); si DOC escribe publicaciones; autores, imagen, adjuntos y etiquetas de publicaciones; texto de certificaciones; almacenamiento público de imágenes institucionales frente al acceso privado de Propuesta §08 (decisión de `architect`).
-- Provisional (NO aprobada): autoridad con nombre, cargo, foto y reseña; convenio con contraparte, alcance, logo y confirmación institucional; solo ADM publica; publicación con imagen destacada, sin adjuntos ni etiquetas; imágenes institucionales en almacenamiento de lectura pública separado de los materiales de cursos.
+- Provisional (adoptada como provisional por ADR 0008): autoridad con nombre, cargo, foto y reseña; convenio con contraparte, alcance, logo y confirmación institucional; solo ADM publica; publicación con imagen destacada, sin adjuntos ni etiquetas; imágenes institucionales en almacenamiento de lectura pública separado de los materiales de cursos.
 
 ### DP-22 Historial académico
 - Pendiente: estados de curso y programa (inscripto, en curso, aprobado, completado); si DOC ve más que sus cursos; exportación o constancia descargable.
-- Provisional (NO aprobada): estados "en curso" y "aprobado" por curso (DP-06) y por programa (DP-18); DOC solo sus cursos; sin exportación.
+- Provisional (adoptada como provisional por ADR 0008): estados "en curso" y "aprobado" por curso (DP-06) y por programa (DP-18); DOC solo sus cursos; sin exportación.
 
 ### DP-23 Confirmación institucional de datos relevados de Cliclex
 - Pendiente: confirmación por Laboratorio Cliclex ONG de los datos de `docs/plan-de-desarrollo/relevamiento-cliclex.md`: los seis ejes como áreas temáticas, cada alianza y su alcance real, la Diplomatura Iberoamericana en Ciberdelincuencia y Nuevas Tecnologías y su ficha, autoridades (nombres y cargos), noticias a migrar, y logotipo en formato vectorial (relacionado con DP-01).
 - Bloquea: no para desarrollo (seeds identificados como prueba); sí para publicar en producción.
 - Provisional (NO aprobada): ninguna carga como dato real; solo seeds de desarrollo identificados como tales (CLAUDE.md §8).
+
+## Preguntas de `architect` (ADR 0009, `docs/arquitectura/modelo-de-datos.md`)
+
+| ID | Tema | Bloquea | Estado |
+|---|---|---|---|
+| DP-24 | Curso o programa en varias áreas temáticas | Sí (esquema) | Conflicto entre DP-18 adoptada y el modelo |
+| DP-25 | Inscripción automática al agregar un curso a un programa | Sí (función de alta) | Conflicto entre DP-18 adoptada y el modelo |
+| DP-26 | Cancelación de inscripciones a programas y a cursos | Sí (estados) | Ajusta DP-16 |
+| DP-27 | Motivo y correo de rechazo; cancelación de solicitud por el alumno | No | Cubierto por DP-19 adoptada; requiere columna y estado |
+| DP-28 | Nota global del curso | No | Nueva |
+| DP-29 | Consentimiento Ley 25.326 en el registro | No (desarrollo) / Sí (producción) | Cubierto por DP-20 adoptada; textos según DP-15 |
+
+### DP-24 Curso o programa en varias áreas temáticas
+- Pendiente: la alternativa adoptada de DP-18 admite una o más áreas por oferta (RF-ARE-01); el modelo define un área principal opcional (`subject_area_id`) y deja N-M a confirmar.
+- Provisional (NO aprobada): se mantiene lo adoptado en ADR 0008 (una o más áreas por curso y por programa), lo que requiere las tablas N-M que el modelo ya prevé como ampliación aditiva. Si el director prefiere un área única en Fase 1, debe dejarlo registrado como cambio de DP-18.
+
+### DP-25 Inscripción automática al agregar un curso a un programa
+- Pendiente: la alternativa adoptada de DP-18 dice que los cursos agregados después no inscriben automáticamente; el modelo propone crear en la misma transacción las inscripciones faltantes de los inscriptos al programa.
+- Provisional (NO aprobada): se mantiene lo adoptado en ADR 0008, sin inscripción automática. ADM puede inscribir manualmente a los alumnos del programa al curso nuevo (RF-ALU-03, con la función de alta idempotente). Quitar un curso del programa no cancela inscripciones (coincide con el modelo).
+
+### DP-26 Cancelación de inscripciones a programas y a cursos
+- Pendiente: DP-16 adoptada dice "sin baja de inscripción en Fase 1"; el modelo prevé el estado `cancelled` en inscripciones a cursos y a programas, para revertir errores sin borrar historial. Tampoco se define si cancelar la inscripción a un programa cancela las de sus cursos.
+- Provisional (NO aprobada): solo ADM cancela una inscripción (curso o programa) para corregir errores, con registro en RF-ADM-05 y conservación de progreso, intentos y certificados; el alumno no se da de baja; cancelar un programa no cancela las inscripciones a sus cursos; la entrada cancelada figura en el historial como "baja" (RF-HIS-01). Despublicar un programa conserva las inscripciones (DP-18).
+
+### DP-27 Motivo y correo de rechazo; cancelación de solicitud
+- Pendiente: el modelo marca motivo y correo de rechazo como fuera de la ampliación. Están incluidos: RF-SOL-06 (correo de rechazo) y DP-19 adoptada (motivo opcional incluido en el correo; el alumno puede cancelar una solicitud pendiente). El modelo no tiene columna de motivo ni estado de solicitud cancelada.
+- Provisional (NO aprobada): se mantiene lo adoptado. Requiere `review_note` nulable y un estado de solicitud cancelada por el alumno (cambios aditivos, a cargo de `architect` y `backend-security`).
+
+### DP-28 Nota global del curso
+- Pendiente: DP-06 aprueba el curso por cuestionarios, sin promedio; ni la propuesta ni la ampliación definen una nota final del curso para el historial o el certificado.
+- Provisional (NO aprobada): sin nota global; el historial muestra la nota que cuenta de cada cuestionario (DP-17) y el estado del curso; el certificado no muestra nota.
+
+### DP-29 Consentimiento Ley 25.326 en el registro
+- Pendiente: el modelo lo deja condicionado a los textos legales; RF-REG-01 y DP-20 adoptada ya exigen aceptar la política de privacidad y guardar la fecha.
+- Provisional (NO aprobada): casilla obligatoria de aceptación con fecha guardada (`privacy_accepted_at`) desde Fase 1. En desarrollo enlaza a un texto identificado como provisional; el registro público no se habilita en producción sin el texto legal de la institución (DP-15).

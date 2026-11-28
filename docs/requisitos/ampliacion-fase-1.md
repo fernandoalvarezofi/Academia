@@ -1,6 +1,6 @@
 # Ampliación del alcance de Fase 1
 
-Origen: ampliación autorizada explícitamente por el responsable del proyecto el 28/11/2026 ("Ampliación 28/11/2026"). Complementa `requisitos-fase-1.md`; no modifica sus requisitos. Convenciones, perfiles (ANON, ALU, DOC, ADM) y RNF de `requisitos-fase-1.md` se aplican igual. Referencias: `roles-y-permisos.md` (sección 5), `definiciones-pendientes.md` (DP-18 a DP-23), `discrepancias.md` (D-17 a D-19).
+Origen: ampliación autorizada explícitamente por el responsable del proyecto el 28/11/2026 ("Ampliación 28/11/2026"). Complementa `requisitos-fase-1.md`; no modifica sus requisitos. Convenciones, perfiles (ANON, ALU, DOC, ADM) y RNF de `requisitos-fase-1.md` se aplican igual. Referencias: `roles-y-permisos.md` (sección 5), `definiciones-pendientes.md` (DP-18 a DP-29), `discrepancias.md` (D-17 a D-19). Incorporados a Fase 1 por ADR 0008.
 
 Regla aplicada: lo contemplado se mantiene; lo parcial se completa; lo no contemplado se agrega. Ningún punto se difiere a fases posteriores. Pagos y comercialización siguen excluidos (Propuesta §12).
 

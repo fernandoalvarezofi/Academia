@@ -81,7 +81,7 @@ src/
   shared/
     ui/                             Componentes propios reutilizables (sistema de diseño)
     auth/                           getCurrentUser, requireRole, requireAal2 (server-only)
-    supabase/                       Clientes: server, browser, admin (server-only)
+    supabase/                       Clientes: server, browser, admin (server-only); database.types.ts generado con Supabase CLI, nunca editado a mano
     integrations/
       bunny/                        API de Bunny Stream y firma de tokens
       storage/                      URLs firmadas de Supabase Storage
@@ -89,9 +89,7 @@ src/
     errors/                         Tipos de error y mapeo a mensajes seguros
     config/                         Validación de variables de entorno (server y públicas por separado)
     lib/                            Utilidades puras sin dependencias de dominio
-  types/
-    database.ts                     Generado con Supabase CLI; nunca editado a mano
-  middleware.ts | proxy.ts          Refresco de sesión de Supabase (nombre según versión de Next.js)
+  proxy.ts                          Refresco de sesión de Supabase (Next.js 16 renombró middleware a proxy)
 supabase/
   config.toml
   migrations/                       Migraciones versionadas (incluyen RLS, funciones y triggers)
@@ -128,7 +126,8 @@ public/                             Assets estáticos
 - Un módulo puede usar los `services/` de otro módulo, nunca su `data/` ni sus componentes internos. Ejemplo: `certificates` consulta a `progress` y `assessments` a través de sus servicios.
 - `shared/` no importa de `modules/`.
 - Sin dependencias circulares entre módulos. Flujo esperado: `subject-areas` ← `courses` ← `programs` ← `enrollments` ← `progress`/`assessments` ← `certificates` ← `academic-record`; `messaging`, `reports`, `audit` y `site` leen de varios; `institutional` no depende de módulos académicos.
-- Se aplica con la regla `no-restricted-imports` de ESLint (sin dependencias adicionales) y el paquete `server-only` en `services/`, `data/`, `shared/auth`, `shared/supabase` y `shared/integrations`.
+- Dentro de un módulo se importa con rutas relativas; entre módulos, con `@/modules/<módulo>/services|schemas|types`.
+- Se aplica con la regla `no-restricted-imports` de ESLint (`eslint.config.mjs`) (sin dependencias adicionales) y el paquete `server-only` en `services/`, `data/`, `shared/auth`, `shared/supabase` y `shared/integrations`.
 
 ### Responsabilidades por capa
 
@@ -166,7 +165,7 @@ Detalle en ADR 0002.
 
 ### Registro público (ADR 0009; reemplaza DP-03)
 
-1. `/registro`: nombre completo, correo y contraseña, validados con esquema en la acción de servidor. El token del captcha se envía a `supabase.auth.signUp` (`options.captchaToken`); Supabase Auth lo verifica con el secreto del proveedor configurado en el proyecto.
+1. `/registro`: nombre completo, correo, contraseña y aceptación obligatoria de la política de privacidad (DP-29), validados con esquema en la acción de servidor. El token del captcha se envía a `supabase.auth.signUp` (`options.captchaToken`); Supabase Auth lo verifica con el secreto del proveedor configurado en el proyecto.
 2. Supabase Auth crea el usuario con confirmación de correo obligatoria y envía el enlace; el trigger crea `profiles` con rol `student` tomando solo `full_name` de los metadatos.
 3. Respuesta siempre genérica ("si el correo es válido, te enviamos un enlace"), exista o no la cuenta, para no permitir enumeración. Redirige a `/registro/confirmar-correo`.
 4. El enlace llega a `auth/confirm/route.ts`, que intercambia el token (`verifyOtp`) y redirige a `/campus` con una redirección validada contra una lista de rutas internas (sin redirecciones abiertas).
@@ -214,7 +213,7 @@ Detalle en ADR 0002.
 
 ### Correo transaccional
 
-Correos de la aplicación (Propuesta §04): inscripción a un curso (también cuando se aprueba una solicitud o una inscripción a programa: un correo por operación, no por curso), certificado emitido, mensaje nuevo. Correos de rechazo de solicitud y de aviso al admin por solicitud nueva: no aprobados; a confirmar con `product-analyst`. Registro y recuperación los envía Supabase Auth por SMTP.
+Correos de la aplicación (Propuesta §04): inscripción a un curso (también cuando se aprueba una solicitud o una inscripción a programa: un correo por operación, no por curso), certificado emitido, mensaje nuevo. Rechazo de solicitud, con el motivo opcional (`review_note`, DP-27). Aviso al admin por solicitud nueva: no aprobado. Registro y recuperación los envía Supabase Auth por SMTP.
 
 **Proveedor no definido.** Opciones, todas con API HTTP (se puede usar `fetch` sin SDK) y SMTP para Supabase Auth:
 
@@ -253,7 +252,7 @@ Diseño: una función `sendEmail` en `shared/integrations/email` con una sola im
   - Cada tabla nueva se crea en la misma migración que su RLS habilitado y sus políticas.
   - Cambios incompatibles en dos pasos (expandir y contraer): agregar lo nuevo, migrar datos y código, y recién después retirar lo viejo con autorización explícita.
   - Orden de aplicación: local → prueba → producción, con verificación en cada paso.
-  - Tras cada migración se regeneran los tipos (`src/types/database.ts`) y se versionan en el mismo cambio.
+  - Tras cada migración se regeneran los tipos (`npm run db:types` → `src/shared/supabase/database.types.ts`) y se versionan en el mismo cambio.
 - **Ramas:** trabajo en ramas cortas con PR hacia `staging`; `staging` se promueve a `main` cuando la institución aprueba la etapa. El repositorio usa hoy `master` como rama actual y `main` como principal; la estrategia final la confirma el director.
 - **Integración continua** (GitHub Actions, pendiente de aprobación): typecheck, lint, pruebas unitarias, build y, cuando estén, pruebas de RLS contra Supabase local.
 
@@ -319,7 +318,8 @@ Propuesta §04, §08 y §09; instrucciones del director.
 |---|---|---|
 | Modalidad de acceso | Resuelto por ADR 0009 | Registro público con verificación de correo; inscripción por solicitud aprobada por admin o alta manual |
 | Captcha | Habilitación del registro en producción | Proveedor pendiente (Turnstile o hCaptcha); sin él, registro solo en local y prueba |
-| Programas, áreas y contenido institucional | Reglas abiertas | Curso en varias áreas, alta automática al agregar cursos a un programa, motivo y correo de rechazo, nota global del curso, formato enriquecido de publicaciones: a confirmar con `product-analyst` |
+| Programas, áreas, inscripciones y registro | Resuelto por el director (DP-24 a DP-29) | Áreas N-M; inscripción a programa solo a sus cursos vigentes; cancelación de inscripciones por admin; motivo y correo de rechazo y cancelación de solicitud por el alumno; sin nota global; `privacy_accepted_at` obligatorio en autorregistro |
+| Formato enriquecido de publicaciones | Requiere dependencia | Texto plano hasta aprobar una librería de Markdown con saneo |
 | Criterios de aprobación de certificados | Regla de elegibilidad | Todas las lecciones publicadas completadas y todos los cuestionarios del curso aprobados; regla aislada en un servicio |
 | Carga horaria y datos a validar | Campos del certificado y de la página pública | `hours` opcional en el curso; la validación muestra nombre, curso, fecha y código |
 | Volumen de usuarios y de video | Planes de Vercel, Supabase y Bunny | Planes iniciales; revisar antes del lanzamiento |

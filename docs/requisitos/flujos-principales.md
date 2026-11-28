@@ -33,7 +33,7 @@ Actores: ADM, ALU. Entornos: ADMIN, CAM. Ref: Propuesta §04 (Alumnos, Comunicac
 | 4 | ADM | Inscribe al alumno en un curso publicado | Inscripción única; correo de inscripción enviado | RF-ALU-03, RF-COM-03 |
 | 5 | ALU | Abre el campus | El curso aparece en su panel con 0 % de avance | RF-CAM-01 |
 
-Excepciones: correo duplicado (rechazo); inscripción repetida (sin duplicado); intentos fallidos de inicio de sesión (bloqueo temporal, RNF-SEG-03). Variante de registro autónomo: no definida [D-06].
+Excepciones: correo duplicado (rechazo); inscripción repetida (sin duplicado); intentos fallidos de inicio de sesión (bloqueo temporal, RNF-SEG-03). Variante de registro autónomo: definida por la ampliación (ADR 0008), ver F-11.
 
 ## F-03 Cursado completo hasta el certificado
 
@@ -104,7 +104,7 @@ Actor: ANON. Entorno: PUB. Ref: Propuesta §04 (Sitio público).
 3. Abre la ficha de un curso y el perfil de su docente (RF-CAT-05, RF-CAT-06).
 4. Consulta preguntas frecuentes o contacto (RF-CAT-07, RF-CAT-08).
 
-Cómo accede luego al curso depende de la modalidad de acceso [DP-03]; en Fase 1 no hay compra (Propuesta §12).
+Acceso posterior: registro público y solicitud de inscripción aprobada por ADM (F-11), o alta e inscripción por ADM (F-02). En Fase 1 no hay compra (Propuesta §12). Ampliación: el recorrido incluye programas, áreas temáticas y contenido institucional (F-12, F-13).
 
 ## F-09 Desactivación de un alumno
 
@@ -123,3 +123,58 @@ Actor: ADM. Ref: Propuesta §04 (Reportes, Perfiles).
 2. Consulta progreso por curso, inscriptos y completados (RF-REP-02 a RF-REP-04 [D-10]).
 3. Abre el progreso de un alumno (RF-REP-01).
 4. Revisa el registro de acciones administrativas (RF-ADM-05).
+5. (Ampliación) Abre el historial académico de un alumno (RF-HIS-02) y la bandeja de solicitudes pendientes (RF-SOL-03).
+
+---
+
+Flujos de la ampliación (ADR 0008; requisitos en `ampliacion-fase-1.md`).
+
+## F-11 Registro público, solicitud y aprobación
+
+Actores: ANON, ALU, ADM. Entornos: PUB, CAM, ADMIN. Ref: Ampliación 28/11/2026; Propuesta §08, §09, §12.
+
+| # | Actor | Acción | Resultado verificable | Req. |
+|---|---|---|---|---|
+| 1 | ANON | En la ficha de un curso o programa con inscripciones abiertas elige solicitar | Es dirigido a registrarse o iniciar sesión | RF-SOL-01, RF-SOL-02 |
+| 2 | ANON | Se registra, acepta la política de privacidad y supera el control antiautomatización | Cuenta alumno sin verificar; correo de verificación enviado; respuesta uniforme | RF-REG-01, RF-REG-03 [DP-29] |
+| 3 | ALU | Verifica el correo e inicia sesión | Campus con panel e historial vacíos | RF-REG-02, RF-REG-04 |
+| 4 | ALU | Envía la solicitud | Solicitud pendiente visible en "mis solicitudes" | RF-SOL-01, RF-SOL-05 |
+| 5 | ADM | Aprueba la solicitud | Inscripción al curso o al programa y sus cursos; correo de inscripción; acción registrada | RF-SOL-03, RF-PRO-05, RF-COM-03 |
+| 6 | ALU | Abre el campus | Curso o programa en el panel con progreso 0 | RF-CAM-01, RF-PRO-06 |
+
+Excepciones: control antiautomatización inválido o exceso de registros (rechazo); enlace de verificación vencido (no verifica, se pide otro); solicitud duplicada, oferta cerrada o ya inscripto (rechazo); ADM rechaza (sin inscripción, correo de rechazo con motivo opcional, RF-SOL-06 [DP-27]); dos decisiones concurrentes (un único resultado).
+
+## F-12 Preparación y publicación de un programa
+
+Actor: ADM. Entornos: ADMIN, PUB. Ref: Ampliación 28/11/2026.
+
+| # | Actor | Acción | Resultado verificable | Req. |
+|---|---|---|---|---|
+| 1 | ADM | Crea un programa en borrador con tipo y área temática | No visible en el portal | RF-PRO-01, RF-PRO-02, RF-ARE-01 [DP-24] |
+| 2 | ADM | Agrega y ordena cursos | Solo los cursos publicados se mostrarán en la ficha | RF-PRO-02 |
+| 3 | ADM | Publica y abre inscripciones | Visible en su sección por tipo, en su área y en "Inscripciones"; acciones registradas | RF-PRO-03, RF-PRO-04, RF-SOL-02, RF-ARE-02 |
+| 4 | ADM | Agrega un curso con el programa ya en marcha | Sin inscripción automática de los inscriptos; ADM puede inscribirlos manualmente | RF-PRO-05 [DP-25] |
+
+Excepciones: tipo inválido (rechazo); DOC intenta editar el programa (denegación); despublicar con inscriptos conserva las inscripciones [DP-18, DP-26].
+
+## F-13 Contenido institucional y publicaciones
+
+Actores: ADM, ANON. Entornos: ADMIN, PUB. Ref: Ampliación 28/11/2026; Propuesta §12.
+
+| # | Actor | Acción | Resultado verificable | Req. |
+|---|---|---|---|---|
+| 1 | ADM | Carga una autoridad y la marca visible | Aparece en "Autoridades académicas" en el orden definido | RF-INS-02 |
+| 2 | ADM | Intenta publicar un convenio sin confirmación institucional, o con reconocimiento oficial sin referencia al acuerdo | Publicación rechazada | RF-INS-03 |
+| 3 | ADM | Crea una noticia en borrador y la publica | Visible con fecha de publicación; acción registrada | RF-PUB-01 a RF-PUB-03 |
+| 4 | ANON | Recorre convenios y certificaciones, noticias e investigaciones | Solo registros publicados; la página de certificaciones enlaza a la validación pública | RF-INS-04, RF-PUB-03, RF-CER-05 |
+
+Excepciones: DOC o ALU intenta editar contenido institucional (denegación); texto con script (saneado, no se ejecuta); sección sin contenido (estado vacío). Ningún dato relevado de Cliclex se publica sin confirmación [DP-23].
+
+## F-14 Consulta del historial académico
+
+Actor: ALU (y ADM). Entornos: CAM, ADMIN. Ref: Ampliación 28/11/2026.
+
+1. ALU abre "Historial" y ve cursos y programas con estado, fechas, notas por cuestionario y certificados (RF-HIS-01 [DP-22, DP-28]).
+2. Una inscripción cancelada por ADM figura como baja, con su progreso conservado (RF-HIS-03 [DP-26]).
+3. ALU intenta abrir el historial de otro alumno por identificador: denegación (RF-HIS-02).
+4. ADM abre el historial de cualquier alumno desde la administración (RF-HIS-02).

@@ -12,3 +12,14 @@ supabase/.temp/
 supabase/.branches/
 
 .claude/settings.local.json
+
+next-env.d.ts
+*.tsbuildinfo
+build/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+npm-debug.log*
+.DS_Store
+Thumbs.db

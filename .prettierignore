@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+package-lock.json
+next-env.d.ts
+supabase/.temp/
+supabase/.branches/
+src/shared/supabase/database.types.ts
+docs/
+CLAUDE.md
+.claude/
+supabase/config.jsonc

@@ -2,6 +2,8 @@
 
 Fuente: `docs/Propuesta.pdf` v1.1 (noviembre de 2026), citada como "Propuesta §NN". Directivas complementarias: `docs/plan-de-desarrollo/instrucciones-del-director.md`, citadas como "Director". Las directivas no amplían el alcance contractual (Director, encabezado).
 
+Ampliación: ADR 0008 (28/11/2026) incorpora a Fase 1 programas académicos, áreas temáticas, contenido institucional (autoridades, convenios y certificaciones), noticias e investigaciones, solicitudes de inscripción, registro público e historial académico. Requisitos en `ampliacion-fase-1.md`. Las marcas "(Ampliación)" de este documento indican lo trasladado o agregado.
+
 ## 1. Objetivos
 
 ### Objetivo general (Propuesta §02)
@@ -24,8 +26,8 @@ Comparten usuarios y datos; funciones y permisos diferenciados.
 
 | Entorno | Descripción (Propuesta §03) | Fase |
 |---|---|---|
-| Sitio público y catálogo | Presentación institucional, oferta formativa, catálogo, programas, instructores y páginas informativas | Fase 1 (programas en Fase 2, ver D-05) |
-| Campus del alumno | Clases, materiales, evaluaciones, progreso, certificados y mensajería con docentes | Fase 1 |
+| Sitio público y catálogo | Presentación institucional, oferta formativa, catálogo, programas, instructores y páginas informativas | Fase 1, incluidos programas (Ampliación, D-05 resuelta) |
+| Campus del alumno | Clases, materiales, evaluaciones, progreso, certificados y mensajería con docentes | Fase 1, más solicitudes e historial académico (Ampliación) |
 | Administración académica | Usuarios, docentes, cursos, contenidos, cohortes, evaluaciones, reportes y configuración | Fase 1 básica (cohortes y parámetros en Fase 2, ver D-03) |
 | Entorno práctico de ciberseguridad | Desafíos, ejercicios controlados, CTF y laboratorios aislados | Fase 3, con diseño técnico propio |
 
@@ -35,18 +37,18 @@ Regla: "Todo lo que no figura en la columna de la primera versión no forma part
 
 | Módulo | Fase 1 | Fase 2 |
 |---|---|---|
-| Sitio público y catálogo | Página principal, catálogo con búsqueda y filtros, ficha de curso, instructores, preguntas frecuentes, contacto, diseño adaptable, estructura para buscadores | Rutas de aprendizaje y programas que agrupan cursos, sección de novedades |
-| Campus del alumno | Panel con cursos y progreso, navegación por módulos y lecciones, reproducción de videos, materiales descargables, avance por lección, retomar donde dejó, acceso a cuestionarios y certificados | Marcadores, favoritos, notas personales, actividades pendientes, avisos en el panel |
+| Sitio público y catálogo | Página principal, catálogo con búsqueda y filtros, ficha de curso, instructores, preguntas frecuentes, contacto, diseño adaptable, estructura para buscadores. (Ampliación) Programas que agrupan cursos (diplomatura, especialización, curso, seminario) con ficha pública; áreas temáticas; autoridades académicas; convenios y certificaciones; noticias e investigaciones; página de inscripciones | Rutas de aprendizaje |
+| Campus del alumno | Panel con cursos y progreso, navegación por módulos y lecciones, reproducción de videos, materiales descargables, avance por lección, retomar donde dejó, acceso a cuestionarios y certificados. (Ampliación) Programas y su progreso en el panel, estado de solicitudes, historial académico | Marcadores, favoritos, notas personales, actividades pendientes, avisos en el panel |
 | Video y clases en vivo | Videos grabados en Bunny Stream con calidad adaptable y protección; enlace a clase en vivo de Zoom o Meet dentro del curso; publicación posterior de la grabación como lección | Calendario de clases y control de asistencia (ver D-07) |
 | Cursos y materiales | Creación y edición de cursos con módulos y lecciones; carga de videos, PDF, presentaciones, imágenes y enlaces; estados borrador y publicado; acceso restringido a inscriptos | Duplicar cursos, circuito de revisión antes de publicar, biblioteca de recursos con categorías y etiquetas |
-| Alumnos | Alta y edición, inscripción manual, activación y desactivación, consulta de progreso por alumno | Grupos y cohortes, inscripción masiva, historial académico completo, filtros avanzados |
+| Alumnos | Alta y edición, inscripción manual, activación y desactivación, consulta de progreso por alumno. (Ampliación) Registro público con verificación de correo y antiautomatización; solicitudes de inscripción aprobadas o rechazadas por ADM, sin pagos; inscripción a programas; historial académico | Grupos y cohortes, inscripción masiva, filtros avanzados |
 | Docentes | Perfil, asignación a cursos, gestión del contenido de cursos asignados, respuesta a consultas | Corrección de entregas, devoluciones, avisos a sus alumnos |
 | Evaluaciones | Cuestionarios de opción múltiple y verdadero/falso, corrección automática, cantidad de intentos, tiempo límite, nota mínima | Preguntas abiertas con corrección manual, entregas de archivos, banco de preguntas, evaluaciones aleatorias |
 | Certificados | Un modelo con identidad de la academia, emisión automática al aprobar, código único, página pública de validación | Varios modelos, anulación y reemisión, historial de certificados |
 | Mensajería interna | Consultas privadas alumno-docente vinculadas a curso o lección; respuesta desde el panel docente; aviso por correo; historial; bandeja de no leídos; el administrador escribe a cualquier usuario | Chat en tiempo real, adjuntos, mensajes grupales, consultas asignadas a tutores |
-| Comunicación | Correos automáticos: registro, recuperación de contraseña, inscripción, certificado emitido | Avisos generales y por curso, notificaciones internas, foros, encuestas |
+| Comunicación | Correos automáticos: registro, recuperación de contraseña, inscripción, certificado emitido. (Ampliación) Verificación de correo y rechazo de solicitud | Avisos generales y por curso, notificaciones internas, foros, encuestas |
 | Reportes | Progreso por alumno y por curso; inscriptos y que completaron cada curso | Alertas de inactividad, rendimiento y participación, exportación a Excel |
-| Perfiles y administración | Tres perfiles (administrador, docente, alumno); panel de administración con indicadores generales y registro de acciones administrativas | Coordinador y tutor, permisos configurables, plantillas y parámetros académicos |
+| Perfiles y administración | Tres perfiles (administrador, docente, alumno); panel de administración con indicadores generales y registro de acciones administrativas. (Ampliación) Administración de programas, áreas, contenido institucional, publicaciones y solicitudes | Coordinador y tutor, permisos configurables, plantillas y parámetros académicos |
 | Gamificación | No incluida | Insignias, puntos, niveles, rankings, desafíos optativos |
 
 ### Fase 2 (Propuesta §05)

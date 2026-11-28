@@ -26,7 +26,8 @@ quizzes 1─N quiz_attempts 1─N attempt_answers
 profiles(student) + courses 1─0..1 certificates
 conversations 1─N messages ; conversations N─M profiles (conversation_members)
 audit_log N─1 profiles (actor)
-subject_areas 1─N courses ; subject_areas 1─N programs
+subject_areas N─M courses               (course_subject_areas)
+subject_areas N─M programs              (program_subject_areas)
 programs N─M courses                    (program_courses)
 profiles(student) N─M programs          (program_enrollments)
 profiles(student) 1─N enrollment_requests N─1 (courses | programs)
@@ -46,12 +47,14 @@ Un registro por usuario de Supabase Auth.
 | `full_name` | Obligatorio; se usa en certificados |
 | `role` | Enum `user_role`: `admin`, `teacher`, `student` (ADR 0006). Por defecto `student` |
 | `is_active` | Desactivación de alumnos y docentes (Propuesta §04). Un perfil inactivo no accede a ningún entorno |
+| `privacy_accepted_at` | Aceptación de la política de privacidad (Ley 25.326, DP-29). Obligatorio en cuentas autorregistradas; nulable en altas por el administrador |
+| `signup_source` | Enum `signup_source`: `self_registration`, `admin_invite`. Fijado por el trigger; no editable por el usuario |
 | `created_at`, `updated_at` | |
 
 - El perfil se crea por trigger al crear el usuario de Auth, siempre con rol `student`. Solo un `admin` cambia el rol, y el cambio se audita.
 - Origen de la cuenta: registro público (ADR 0009) o alta por el administrador. En el registro público, el trigger toma de `raw_user_meta_data` **solo** `full_name` (validado: obligatorio, longitud máxima, texto plano); cualquier otro dato de metadatos, incluido un `role`, se ignora porque lo controla el cliente.
 - Un usuario con correo sin confirmar no puede iniciar sesión (confirmación obligatoria en Supabase Auth); su perfil existe pero no accede a ningún entorno.
-- Consentimiento de tratamiento de datos (Ley 25.326) en el registro: pendiente de textos legales; si se exige, se agrega `privacy_accepted_at` nulable (no destructivo).
+- `check`: `signup_source = 'self_registration'` exige `privacy_accepted_at` no nulo. El trigger fija la fecha con el reloj del servidor solo si los metadatos del registro traen la aceptación explícita (casilla obligatoria validada también en la acción); sin aceptación, la creación del usuario falla. Las altas por el administrador usan la API de administración y quedan `admin_invite`; el trigger distingue el origen por `raw_app_meta_data` (solo escribible con la clave secreta), nunca por `raw_user_meta_data`; en ausencia del marcador, el origen es `self_registration` y se exige la aceptación (detalle a cargo de `backend-security`). El registro no se habilita en producción sin el texto legal de la institución (DP-15).
 - Índices: `role`, `is_active`; búsqueda por `full_name` y `email` para listados paginados.
 
 ### subject_areas
@@ -67,10 +70,19 @@ Un registro por usuario de Supabase Auth.
 | `position_order` | Orden en la home y en los filtros; `unique` diferible |
 | `is_public` | Visible en el sitio; un área oculta no aparece en filtros ni en la home, pero conserva sus asociaciones |
 
-- Asociación: un área principal por curso (`courses.subject_area_id`) y por programa (`programs.subject_area_id`), ambas nulables. Se elige FK simple en lugar de tablas N-M porque cubre el filtro y la navegación sin uniones adicionales; si un curso debe figurar en varias áreas, se agregan `course_subject_areas` y `program_subject_areas` en dos pasos (expandir y contraer). **A confirmar con `product-analyst`.**
-- Un área con cursos o programas asociados no se elimina (FK `restrict`); se oculta.
+- Asociación N-M (DP-24): un curso o programa puede tener cero, una o varias áreas, mediante `course_subject_areas` y `program_subject_areas`.
+- Un área con cursos o programas asociados no se elimina (FK `restrict` desde las tablas de relación); se oculta.
 - Los nombres de los ejes son datos, no código: se cargan por la administración (o por seed solo en desarrollo, identificados como ficticios). No se publican sin validación de la institución.
 - Índice: (`is_public`, `position_order`).
+
+### course_subject_areas y program_subject_areas
+
+| Atributo | Notas |
+|---|---|
+| PK (`course_id`, `subject_area_id`) / PK (`program_id`, `subject_area_id`) | Sin atributos adicionales |
+
+- Índice en `subject_area_id` en ambas, para el filtro `/cursos?area=` y la página `/areas/[slug]`.
+- FK a `courses` y `programs` con `cascade` (la relación no tiene historial propio; cursos y programas con inscripciones ya están protegidos por `restrict`); FK a `subject_areas` con `restrict`.
 
 ### teacher_profiles
 
@@ -91,7 +103,6 @@ Perfil público del docente (Propuesta §04: instructores en el sitio público).
 | `id`, `slug` | `slug` único |
 | `title`, `summary`, `description` | Texto plano |
 | `cover_path` | Bucket público |
-| `subject_area_id` | FK nulable a `subject_areas` (`restrict`); reemplaza la antigua columna `category` (sin migraciones aplicadas aún, el cambio no es destructivo) |
 | `level` | Filtro del catálogo; valores a definir con `product-analyst` (provisional: texto con lista controlada en la aplicación) |
 | `hours` | Nulable; carga horaria pendiente (Propuesta §13) |
 | `status` | Enum `publication_status`: `draft`, `published` |
@@ -99,7 +110,8 @@ Perfil público del docente (Propuesta §04: instructores en el sitio público).
 | `search_vector` | Columna generada (`tsvector`, configuración `spanish`) sobre título y resumen, para la búsqueda del catálogo |
 | `created_by` | FK a `profiles` |
 
-- Índices: `slug` único, `status`, GIN sobre `search_vector`, `subject_area_id`, `level`.
+- Índices: `slug` único, `status`, GIN sobre `search_vector`, `level`.
+- Áreas temáticas por `course_subject_areas`; reemplaza la antigua columna `category` (sin migraciones aplicadas, el cambio no es destructivo).
 - Un curso con inscripciones no se elimina (FK con `restrict`); se despublica.
 
 ### course_teachers
@@ -156,16 +168,18 @@ Se agrega `unique (id, course_id)` para permitir la FK compuesta desde `lessons`
 | Atributo | Notas |
 |---|---|
 | `id`, `course_id`, `student_id` | `unique (course_id, student_id)` |
-| `status` | Enum `enrollment_status`: `active`, `cancelled` (provisional: permite revertir una inscripción errónea sin borrar historial; confirmar con `product-analyst`) |
+| `status` | Enum `enrollment_status`: `active`, `cancelled` (DP-26) |
 | `enrolled_by` | Admin que inscribió o que aprobó la solicitud |
 | `enrolled_at` | |
+| `cancelled_at`, `cancelled_by` | Obligatorios si `status = 'cancelled'` y nulos si `active` (`check`); `cancelled_by` es el admin que canceló |
 | `completed_at` | Se fija al aprobar el curso, en la misma transacción que emite el certificado; base del reporte de egresados |
 
 - Índices: `student_id`, (`course_id`, `status`), (`course_id`, `completed_at`).
 - La inscripción dispara el correo de inscripción (Propuesta §04 Comunicación) y queda auditada.
 - Sigue siendo la **única unidad de acceso** al contenido: las políticas de lecciones, materiales, cuestionarios, progreso y mensajería no cambian con la incorporación de programas. Una inscripción a programa se materializa en filas de `enrollments` (ver `program_enrollments`).
 - Sin FK a programa: por `unique (course_id, student_id)`, un curso compartido por dos programas del mismo alumno tiene una sola inscripción. La pertenencia a programas se deriva por `program_courses`.
-- Orígenes: alta manual por admin (se mantiene), aprobación de solicitud o inscripción a programa. Todos pasan por la misma función transaccional de alta, que es idempotente (si existe una inscripción `cancelled`, la reactiva; si existe `active`, no hace nada).
+- Orígenes: alta manual por admin (se mantiene), aprobación de solicitud o inscripción a programa. Todos pasan por la misma función transaccional de alta, que es idempotente (si existe una inscripción `cancelled`, la reactiva y limpia `cancelled_*`; si existe `active`, no hace nada). La reactivación queda auditada.
+- Cancelación (DP-26): solo admin con AAL2, mediante función que fija `cancelled_*` y audita `enrollment.cancelled`. No borra progreso, intentos ni certificados. Una inscripción cancelada no da acceso: todas las políticas y funciones de acceso exigen `status = 'active'` (ya lo hacían). El alumno no se da de baja por sí mismo. En el historial figura como "baja".
 
 ### programs
 
@@ -177,13 +191,12 @@ Programas académicos que agrupan cursos (ADR 0009).
 | `type` | Enum `program_type`: `diploma` (diplomatura), `specialization` (especialización), `course` (curso), `seminar` (seminario). Clasificación pública; no cambia reglas de negocio |
 | `title`, `summary`, `description` | Texto plano |
 | `cover_path` | Bucket público |
-| `subject_area_id` | FK nulable a `subject_areas` (`restrict`) |
 | `hours` | Nulable; carga horaria informativa (Propuesta §13) |
 | `status` | `publication_status` |
 | `published_at` | Se fija al publicar |
 | `created_by` | FK a `profiles` |
 
-- Índices: `slug` único, (`status`, `type`), `subject_area_id`.
+- Índices: `slug` único, (`status`, `type`). Áreas temáticas por `program_subject_areas`.
 - Un programa con inscripciones no se elimina (FK `restrict`); se despublica.
 - El tipo `course` designa un programa presentado como "curso" (por ejemplo, un curso compuesto por varios cursos de la plataforma); los cursos sueltos siguen existiendo e inscribiéndose sin programa (DP-02). Si la institución prefiere que todo curso público pertenezca a un programa, es una regla de aplicación, sin cambio de esquema. **A confirmar con `product-analyst`.**
 - Los programas no tienen docentes propios: los docentes se asignan por curso.
@@ -197,7 +210,7 @@ Programas académicos que agrupan cursos (ADR 0009).
 
 - Índice: `course_id`.
 - FK a `courses` con `restrict`: un curso que integra un programa no se elimina.
-- Agregar un curso a un programa con inscripciones activas crea, en la misma transacción, las inscripciones faltantes de esos alumnos (misma función idempotente). Quitarlo no cancela inscripciones existentes. Provisional; **a confirmar con `product-analyst`**.
+- Agregar un curso a un programa **no** inscribe automáticamente a nadie (DP-25); el admin puede inscribir manualmente a los alumnos del programa con la función de alta. Quitar un curso no cancela inscripciones existentes.
 - La ficha pública lista solo cursos publicados del programa.
 
 ### program_enrollments
@@ -207,11 +220,13 @@ Programas académicos que agrupan cursos (ADR 0009).
 | `id`, `program_id`, `student_id` | `unique (program_id, student_id)` |
 | `status` | Reutiliza `enrollment_status` (`active`, `cancelled`) |
 | `enrolled_by`, `enrolled_at` | |
+| `cancelled_at`, `cancelled_by` | Mismo `check` que en `enrollments` (DP-26) |
 | `completed_at` | Se fija cuando todas las inscripciones a cursos del programa tienen `completed_at`; lo actualiza la función de emisión de certificados en la misma transacción |
 
 - Índices: `student_id`, (`program_id`, `status`).
-- Alta mediante función transaccional: inserta la fila y crea o reactiva una inscripción por cada curso del programa (publicado o no; el acceso al contenido sigue condicionado a la publicación del curso y la lección). Audita `program_enrollment.created`.
-- Cancelar una inscripción a programa no cancela las de sus cursos (pueden provenir de otro programa o de un alta individual); el admin las cancela una por una. Provisional.
+- Alta mediante función transaccional: inserta la fila y crea o reactiva una inscripción por cada curso del programa **vigente en ese momento** (DP-25; publicado o no, el acceso al contenido sigue condicionado a la publicación del curso y la lección). Audita `program_enrollment.created`.
+- "Todos los cursos del programa" para `completed_at` se evalúa sobre la composición actual de `program_courses`.
+- Cancelación solo por admin con AAL2 (DP-26), auditada como `program_enrollment.cancelled`. No cancela las inscripciones a sus cursos (pueden provenir de otro programa o de un alta individual); el admin las cancela una por una. Despublicar un programa conserva sus inscripciones.
 - Sin certificado de programa en Fase 1 (no está en la ampliación aprobada); si se pide, se agrega `certificates.program_id` con `check` de exclusión (curso o programa) sin migración destructiva.
 - Se elige una tabla propia en lugar de reutilizar `enrollments` con `program_id` nulable porque el acceso, el progreso y los certificados dependen de `enrollments` por curso; mezclar dos granularidades obligaría a filtrar por tipo en todas las políticas existentes.
 
@@ -223,15 +238,18 @@ Solicitud de inscripción desde el portal, sin pagos (ADR 0009).
 |---|---|
 | `id`, `student_id` | |
 | `course_id`, `program_id` | Ambos nulables; `check` de exactamente uno no nulo |
-| `status` | Enum `request_status`: `pending`, `approved`, `rejected` |
+| `status` | Enum `request_status`: `pending`, `approved`, `rejected`, `cancelled` (DP-27) |
 | `requested_at` | |
-| `reviewed_by`, `reviewed_at` | Obligatorios si `status <> 'pending'` (`check`) |
+| `reviewed_by`, `reviewed_at` | Obligatorios si `status` es `approved` o `rejected` (`check`) |
+| `review_note` | Nulable; motivo opcional del rechazo, texto plano con longitud máxima; se incluye en el correo de rechazo |
+| `cancelled_at` | Obligatorio si `status = 'cancelled'` (`check`) |
 
 - Índices únicos parciales: una solicitud `pending` por (`student_id`, `course_id`) y por (`student_id`, `program_id`). Limita además el abuso: un alumno no puede acumular solicitudes repetidas.
 - Índices: (`status`, `requested_at`) para la bandeja del admin, `student_id`, `course_id`, `program_id`.
 - Creación mediante función: verifica perfil activo con correo confirmado, destino publicado y que no exista inscripción activa al mismo destino. El alumno no inserta filas directamente.
 - Aprobación mediante función transaccional (solo admin con AAL2): bloquea la solicitud (`for update`), exige `pending`, crea las inscripciones con la misma función de alta (curso o programa), fija `reviewed_*` y audita `enrollment_request.approved`. El correo de inscripción se envía después de confirmar la transacción.
-- Rechazo: fija `rejected` y `reviewed_*`, audita `enrollment_request.rejected`. Motivo de rechazo y correo de rechazo no están en la ampliación aprobada: **a confirmar con `product-analyst`** (agregar `review_note` nulable no es destructivo).
+- Rechazo: fija `rejected`, `reviewed_*` y `review_note` opcional, audita `enrollment_request.rejected`. El correo de rechazo (con el motivo, si existe) se envía después de confirmar la transacción.
+- Cancelación por el propio alumno (DP-27): mediante función, solo sobre solicitudes propias en `pending`; fija `cancelled` y `cancelled_at`. Libera el índice único parcial, por lo que puede volver a solicitar.
 - Las solicitudes resueltas son inmutables y quedan como historial.
 - Si el curso o programa se despublica con solicitudes pendientes, estas siguen visibles para el admin, que decide.
 
@@ -370,7 +388,7 @@ Solicitud de inscripción desde el portal, sin pagos (ADR 0009).
 |---|---|
 | `id` | `bigint` identidad |
 | `actor_id` | FK a `profiles`, nulable para acciones del sistema |
-| `action` | Catálogo cerrado (por ejemplo `user.role_changed`, `user.deactivated`, `enrollment.created`, `course.published`, `certificate.issued`, `program.published`, `program_enrollment.created`, `enrollment_request.approved`, `enrollment_request.rejected`, `post.published`) |
+| `action` | Catálogo cerrado (por ejemplo `user.role_changed`, `user.deactivated`, `enrollment.created`, `enrollment.cancelled`, `course.published`, `certificate.issued`, `program.published`, `program_enrollment.created`, `program_enrollment.cancelled`, `enrollment_request.approved`, `enrollment_request.rejected`, `post.published`) |
 | `entity_type`, `entity_id` | |
 | `metadata` | `jsonb` sin secretos ni datos sensibles innecesarios |
 | `ip_address` | Dato personal: guardarlo o no y su retención se define en `plan-de-seguridad.md` (Ley 25.326) |
@@ -450,7 +468,7 @@ Sin tabla propia: se deriva de `enrollments`, `program_enrollments`, `program_co
 | Certificados | `certificates` del alumno, con enlace a la validación pública |
 | Avance | Porcentaje de lecciones publicadas completadas |
 
-- Nota global del curso: no definida (DP-06 aprueba por cuestionarios, no por promedio). Provisional: se muestran las notas por cuestionario sin nota final. **A confirmar con `product-analyst`.**
+- Sin nota global del curso (DP-28): se muestran la nota que cuenta de cada cuestionario y el estado del curso. El certificado no muestra nota.
 - Se implementa como función SQL `security invoker` paginada que recibe `student_id` y respeta RLS de las tablas de origen: el alumno obtiene el propio, el docente solo lo correspondiente a sus cursos, el admin todo.
 - Índices necesarios ya existen (`enrollments.student_id`, `program_enrollments.student_id`, `quiz_attempts (student_id, quiz_id)`, `certificates.student_id`).
 
@@ -481,9 +499,10 @@ Todas las tablas del esquema `public` tienen RLS habilitado (`CLAUDE.md` §4). C
 | `conversations`, `conversation_members`, `messages` | Las propias y crear `direct` con cualquiera; lectura de consultas ajenas pendiente | `course_inquiry` de sus cursos y `direct` propias | Las propias | Sin acceso |
 | `audit_log` | Lectura | Sin acceso | Sin acceso | Sin acceso |
 | `subject_areas` | Total | Lectura | Lectura de `is_public` | Lectura de `is_public` |
+| `course_subject_areas`, `program_subject_areas` | Total | Lectura | Lectura de filas de cursos o programas publicados y áreas públicas | Igual que alumno |
 | `programs`, `program_courses` | Total | Lectura de publicados (y de los que contienen cursos asignados) | Lectura de publicados; de programas inscriptos aunque se despubliquen | Lectura de publicados; `program_courses` solo de programas publicados, y la ficha muestra solo cursos publicados |
 | `program_enrollments` | Total; escritura solo vía función | Lectura de alumnos de programas que contienen sus cursos (solo para el historial acotado) | Lectura propia | Sin acceso |
-| `enrollment_requests` | Lectura; aprobar y rechazar solo vía función | Sin acceso | Lectura propia; creación solo vía función | Sin acceso |
+| `enrollment_requests` | Lectura; aprobar y rechazar solo vía función | Sin acceso | Lectura propia (incluido `review_note`); creación y cancelación de pendientes propias solo vía función | Sin acceso |
 | `authorities`, `affiliations` | Total | Sin acceso de escritura; lectura de públicos | Lectura de `is_public` | Lectura de `is_public` |
 | `posts` | Total | Lectura de publicados | Lectura de publicados | Lectura de `status = 'published'` |
 
@@ -496,7 +515,8 @@ Criterios transversales:
 - Ampliación (ADR 0009): las funciones de alta de inscripción, inscripción a programa, solicitud y aprobación son `security definer` con `search_path` fijo, verifican rol, perfil activo y AAL2 (admin) dentro de la función y no se exponen a `anon`. La creación de solicitudes exige además correo confirmado (`auth.users.email_confirmed_at`).
 - Los usuarios recién registrados tienen rol `student` sin inscripciones: no ganan acceso a contenido hasta que una solicitud se aprueba o el admin los inscribe. Las políticas existentes de contenido no cambian.
 - Escritura del contenido institucional, áreas y programas: solo admin con AAL2.
-- La lectura anónima de `programs`, `posts`, `authorities`, `affiliations` y `subject_areas` usa el cliente sin cookies del sitio público (`arquitectura.md` §4); `created_by` de `posts` y `programs` no se selecciona en consultas públicas (si se requiere aislamiento por columna, vista pública con columnas limitadas).
+- La cancelación de inscripciones (cursos y programas) es una función de admin con AAL2; `enrollments` y `program_enrollments` no admiten `update` directo de `status` por la API.
+- La lectura anónima de `programs`, `posts`, `authorities`, `affiliations`, `subject_areas` y sus tablas de relación usa el cliente sin cookies del sitio público (`arquitectura.md` §4); `created_by` de `posts` y `programs` no se selecciona en consultas públicas (si se requiere aislamiento por columna, vista pública con columnas limitadas).
 
 ## Extensiones previstas para la Fase 2 (no se implementan)
 
