@@ -17,7 +17,8 @@ Breakpoints: **M** mobile < 768 px · **T** tablet 768–1023 px · **D** deskto
 | | Sitio público | Campus | Administración |
 |---|---|---|---|
 | Prioridad | Presentar con autoridad | Aprender | Operar |
-| Fondo de página | `canvas` con bandas `inverse` | `subtle`, contenido en `canvas` | `subtle`, contenido en `canvas` |
+| Tema (`sistema-de-diseno.md` §2) | Oscuro | Claro de trabajo (`data-theme="light"`) | Claro de trabajo (`data-theme="light"`) |
+| Fondo de página | `canvas` con bandas `subtle` | `subtle`, contenido en `surface` | `subtle`, contenido en `surface` |
 | Densidad | Amplia: secciones de 80–128 px | Media | Alta: tablas `body-sm`, botones `sm` |
 | Navegación | Encabezado horizontal (componente 18) | Barra lateral (componente 19) con pocos ítems | Barra lateral con grupos |
 | Tipografía dominante | `display`, `h1`, `body-lg` | `h1`, `h3`, `body` | `h1`, `body-sm` |
@@ -41,8 +42,8 @@ Breakpoints: **M** mobile < 768 px · **T** tablet 768–1023 px · **D** deskto
 
 - Encabezado fijo (componente 18). Navegación principal con las secciones que tengan contenido publicado: Cursos · Instructores · La academia · Preguntas frecuentes · Contacto. Acción derecha: "Ingresar".
 - Contenedor de 1200 px; columna editorial de 720 px para textos.
-- Ritmo: secciones separadas por espacio y por alternancia `canvas` / `inverse`, no por tarjetas.
-- Pie en banda `inverse` (componente 45) con enlace a "Validar un certificado".
+- Ritmo: secciones separadas por espacio y por alternancia `canvas` / `subtle` en tema oscuro, no por tarjetas.
+- Pie sobre `canvas` (componente 45) con enlace a "Validar un certificado".
 - Estructura para buscadores (Propuesta §04): un `h1` por página, títulos y descripciones por página, URL legibles, datos estructurados (`Course`, `FAQPage`, `BreadcrumbList`, `Person` para instructores) y mapa del sitio. Implementación técnica de `frontend`.
 - **Actualización (portal ampliado):** la navegación de esta sección queda reemplazada por §2.2 y la jerarquía de P-01 por `home.md`. P-03 queda subsumida por P-10 (los cursos sin programa se listan en "Cursos y seminarios"); P-04 se mantiene como ficha de curso, enlazada desde la ficha de programa P-11; P-05 queda reemplazada por P-12 (ver §2.3).
 
@@ -52,9 +53,9 @@ Breakpoints: **M** mobile < 768 px · **T** tablet 768–1023 px · **D** deskto
 
 | Posición | Elemento | Tipo | Contenido |
 |---|---|---|---|
-| Izquierda | "Cliclex" en texto (DV-01) | Enlace a la home | — |
+| Izquierda | "Academia de Ciberseguridad." en texto, nombre provisional (DP-01, DV-21) | Enlace a la home | — |
 | Centro | Programas | Botón de menú (disclosure) | Panel de dos listas: **Oferta** (Programas académicos · Diplomaturas y especializaciones · Cursos y seminarios, RF-PRO-03) y **Áreas** (áreas visibles, RF-ARE-02) |
-| Centro | Institución | Botón de menú (disclosure) | Sobre Cliclex · Autoridades académicas · Cuerpo docente · Convenios y certificaciones |
+| Centro | Institución | Botón de menú (disclosure) | La academia · Autoridades académicas · Cuerpo docente · Convenios y certificaciones |
 | Centro | Noticias e investigaciones | Enlace | P-15 |
 | Centro | Contacto | Enlace | P-08 |
 | Derecha | Ingresar | Botón secundario `md` | A-01. Con sesión: "Ir al campus" o "Ir a administración" según el rol |
@@ -63,7 +64,7 @@ Breakpoints: **M** mobile < 768 px · **T** tablet 768–1023 px · **D** deskto
 Reglas:
 - Solo se muestran ítems y opciones de menú con contenido publicado (tipos y áreas sin programas, páginas institucionales sin contenido aprobado y noticias vacías se ocultan).
 - Menús: `button` con `aria-expanded` y `aria-controls`, se abren con clic, Enter o Espacio (no solo con hover), Escape cierra y devuelve el foco, clic fuera cierra. Panel `canvas` con `shadow-popover`, `radius-lg`; Programas en dos columnas de 240 px con títulos `overline`.
-- Sección actual: `aria-current="page"` en el enlace o en el ítem del menú, e indicador inferior de 2 px `brand-600` en el disparador del grupo.
+- Sección actual: `aria-current="page"` en el enlace o en el ítem del menú, e indicador inferior de 2 px `fg-accent` en el disparador del grupo.
 - Sobre la cabecera petróleo de la home, el encabezado usa texto blanco y foco cian; en el resto de las páginas, `canvas` (ver `home.md` H-00).
 - T y M (< 1024 px): botón "Menú" que abre un panel a pantalla completa con los grupos como acordeones (`h3`), enlaces directos debajo, y al pie "Ingresar" e "Inscripciones" a ancho completo. Foco atrapado y Escape cierra.
 - Migas de pan (componente 20) en todas las páginas internas de segundo nivel o más del portal: fichas de programa, perfiles de docente, detalle de noticia. Esto amplía la regla del componente 20 (ver consultas de §8).
@@ -189,7 +190,7 @@ Patrones comunes a las páginas institucionales:
 3. Buscador (componente 12) y filtros (componente 13): Tipo (dentro de la sección: por ejemplo, Diplomatura / Especialización), Área, Estado de inscripción (Abierta / Cerrada), Modalidad (solo si el dato existe en al menos un programa). Los filtros se combinan con la búsqueda (RF-ARE-02).
    - En "Cursos y seminarios" se listan también los cursos publicados sin programa (DP-18), con tarjeta de curso (componente 40) que enlaza a P-04.
 4. Cantidad de resultados ("8 programas", `aria-live`).
-5. Grilla de tarjetas (componente 40, variante programa): portada 16:9, `overline` con tipo y área ("DIPLOMATURA · PROTECCIÓN DE DATOS PERSONALES"), título `h4`, resumen de una línea, metadatos en Roboto Mono `caption` (duración · inicio · modalidad, solo los cargados), badge de inscripción (componente 30: "Inscripción abierta" éxito / "Inscripción cerrada" neutro).
+5. Grilla de tarjetas (componente 40, variante programa): portada 16:9, `overline` con tipo y área ("DIPLOMATURA · PROTECCIÓN DE DATOS PERSONALES"), título `h4`, resumen de una línea, metadatos en Geist Mono `caption` (duración · inicio · modalidad, solo los cargados), badge de inscripción (componente 30: "Inscripción abierta" éxito / "Inscripción cerrada" neutro).
 6. Paginación (componente 17) a partir de 12 resultados.
 
 **Layout**: D filtros en columna de 240 px y grilla de 3 columnas (2 en `lg`); T segmentado con desplazamiento horizontal, botón "Filtros (n)" con panel lateral y grilla de 2; M una columna, segmentado desplazable y botón de filtros fijo bajo el buscador.
@@ -204,7 +205,7 @@ Patrones comunes a las páginas institucionales:
 
 **Objetivo**: ver la oferta de un área temática (RF-ARE-02).
 
-**Jerarquía**: migas (Programas / Áreas / {área}); encabezado compacto con el bloque de área (componente 47) a 4 columnas en D junto al `h1` con el nombre y la descripción del área (si existe); luego la grilla de P-10 con programas y cursos publicados del área, filtros de tipo y estado de inscripción.
+**Jerarquía**: migas (Programas / Áreas / {área}); encabezado con índice mono del área y `h1` con el nombre (componente 47, variante de un solo elemento) y la descripción del área si existe; luego la grilla de P-10 con programas y cursos publicados del área, filtros de tipo y estado de inscripción.
 
 **Layout**: D encabezado 4 + 8; T y M encabezado apilado, bloque a 16:9.
 
@@ -227,7 +228,7 @@ Patrones comunes a las páginas institucionales:
 4. Presentación: descripción, objetivos y destinatarios (columna de 720 px, `h2` por bloque).
 5. Plan de estudios: lista ordenada de los cursos publicados del programa (RF-PRO-01, RF-PRO-04): número en `overline`, nombre `h3` con enlace a la ficha de curso P-04, resumen de una línea y duración si existe. Sin contenido restringido.
 6. Docentes de esos cursos: avatar 64 px, nombre `h4` con enlace a P-06, especialidad y cursos que dicta en el programa en `caption`.
-7. Certificación: qué certificado emite Cliclex, con enlace a "Validar un certificado". Si el programa tiene aval o convenio, se nombra con su alcance real y enlace a P-14. **No se usa la palabra "oficial" ni "acreditado" salvo que la institución documente ese reconocimiento** (Propuesta §12, "Acreditaciones externas").
+7. Certificación: qué certificado emite la academia, con enlace a "Validar un certificado". Si el programa tiene aval o convenio, se nombra con su alcance real y enlace a P-14. **No se usa la palabra "oficial" ni "acreditado" salvo que la institución documente ese reconocimiento** (Propuesta §12, "Acreditaciones externas").
 8. Admisión: requisitos y documentación, como lista.
 9. Preguntas frecuentes del programa (si existen).
 10. Repetición de la acción al final de la página (T y M).
@@ -260,12 +261,12 @@ Patrones comunes a las páginas institucionales:
 
 #### P-14 Convenios y certificaciones
 
-**Objetivo**: mostrar alianzas reales y explicar qué certifica Cliclex.
+**Objetivo**: mostrar alianzas reales y explicar qué certifica la academia.
 
 **Jerarquía**
 1. `h1` "Convenios y certificaciones", introducción.
 2. `h2` "Convenios": grilla de celdas compartiendo líneas de 1 px `line` (retícula tipo tabla, no tarjetas separadas). Cada celda: logo de la institución socia (solo con autorización de uso; si no, el nombre en `h4`), nombre, tipo de convenio (`overline`), descripción breve de alcance, año de firma o vigencia si existe, y enlace "Ver noticia" a P-16 si hay una publicación asociada o enlace externo al sitio de la institución socia (ícono de salida, `rel="noopener noreferrer"`). Filtro por tipo solo si hay más de 12.
-3. `h2` "Certificaciones": texto editorial sobre los certificados que emite Cliclex (propios, con código verificable) y bloque destacado con enlace a P-09 "Validar un certificado". Avales externos solo con documentación y con su alcance literal.
+3. `h2` "Certificaciones": texto editorial sobre los certificados que emite la academia (propios, con código verificable) y bloque destacado con enlace a P-09 "Validar un certificado". Avales externos solo con documentación y con su alcance literal.
 4. Aviso `caption` al pie de la sección de convenios: "Los convenios no implican acreditación oficial de los programas salvo que se indique expresamente." (texto a validar).
 
 **Layout**: celdas 4 columnas en D, 3 en T, 2 en M (en M, sin descripción visible: se muestra en un acordeón por celda si supera 2 líneas).
@@ -278,7 +279,7 @@ Patrones comunes a las páginas institucionales:
 1. `h1` "Noticias e investigaciones".
 2. Filtro por tipo como navegación segmentada: Todas · Noticias · Investigaciones (URL). Buscador solo con más de 20 publicaciones. Filtro por área opcional.
 3. Publicación destacada (la más reciente o la marcada como destacada): imagen 16:9 a 7 columnas, a la derecha `overline` con tipo y fecha, `h2` como enlace, resumen `body-lg`, autores en investigaciones.
-4. Lista editorial del resto: filas separadas por `line`; fecha en Roboto Mono `caption` (`<time>`), badge de tipo, título `h3` como enlace, resumen de 2 líneas, autores (investigaciones), miniatura 4:3 a la derecha si existe.
+4. Lista editorial del resto: filas separadas por `line`; fecha en Geist Mono `caption` (`<time>`), badge de tipo, título `h3` como enlace, resumen de 2 líneas, autores (investigaciones), miniatura 4:3 a la derecha si existe.
 5. Paginación (componente 17), 12 por página.
 
 **Layout**: D destacada en 7 + 5; T destacada apilada y lista con miniatura; M lista sin miniaturas salvo la destacada.
@@ -295,7 +296,7 @@ Patrones comunes a las páginas institucionales:
 1. Migas (Noticias e investigaciones / {título abreviado}), `overline` con tipo y fecha, `h1`, bajada `body-lg`.
 2. Autores: avatar 32 px y nombre (enlace a P-06 si es docente); en noticias, autor opcional.
 3. Imagen principal con epígrafe y crédito (`caption`) si existen.
-4. Cuerpo en columna de 720 px con estilos editoriales: `h2`, `h3`, listas, citas (borde izquierdo 2 px `brand-600`), tablas, figuras con epígrafe, bloques de código en `code` sobre `bg-sunken`, enlaces subrayados.
+4. Cuerpo en columna de 720 px con estilos editoriales: `h2`, `h3`, listas, citas (borde izquierdo 2 px `fg-accent`), tablas, figuras con epígrafe, bloques de código en `code` sobre `bg-sunken`, enlaces subrayados.
 5. Investigaciones, bloque lateral en D (o al inicio en T y M) con `dl`: autores, fecha de publicación, área, publicación o revista y DOI o enlace externo (si el modelo los incluye). Sin adjuntos descargables en Fase 1 (DP-21).
 6. "Copiar enlace" (terciario) con toast "Enlace copiado". Sin botones de redes sociales de terceros.
 7. "Publicaciones relacionadas": hasta 3 de la misma área o tipo, con el formato de lista de P-15.
@@ -349,7 +350,7 @@ Alta de cuenta de alumno por autoservicio (confirmado por el director; RF-REG-01
 
 ## 3. Autenticación
 
-Layout común: página dividida en D (columna izquierda `inverse` con el nombre de la academia y una línea institucional; columna derecha `canvas` con el formulario de 400 px); T y M solo el formulario centrado con el nombre arriba. Sin navegación del sitio salvo "Volver al sitio".
+Layout común, tema oscuro: página dividida en D (columna izquierda con imagen institucional real velada o halo de acento sobre `canvas`, el nombre de la academia con punto de acento y una línea institucional; columna derecha con el formulario de 400 px en un panel `glass`); T y M solo el formulario centrado con el nombre arriba. Sin navegación del sitio salvo "Volver al sitio".
 
 | Pantalla | Contenido | Estados específicos |
 |---|---|---|
@@ -616,7 +617,7 @@ Solo administrador. El docente no ve estos ítems y el servidor deniega el acces
 #### AD-13 Áreas
 
 - Listado único sin paginación (pocas filas): orden manual, nombre, programas y cursos asociados (cantidades), estado (Visible / Oculta), acciones.
-- Alta y edición en panel lateral (componente 27): nombre, descripción opcional, visibilidad. Sin imagen (el bloque de área usa la retícula).
+- Alta y edición en panel lateral (componente 27): nombre, descripción opcional, visibilidad. Sin imagen (el índice de áreas es tipográfico).
 - Ocultar un área con oferta asociada: confirmación "El área deja de mostrarse y de filtrar en el portal. Las ofertas no se modifican."
 - Vacío: "Todavía no hay áreas. Crear área". Las áreas relevadas no se precargan (DP-23).
 
@@ -640,7 +641,7 @@ Solo administrador. El docente no ve estos ítems y el servidor deniega el acces
 
 #### AD-17 Certificaciones (texto institucional)
 
-- Página única de edición: texto con formato de la sección "Certificaciones" de P-14 (RF-INS-04), con vista previa. Alerta informativa fija: "Los certificados son propios de Cliclex. No menciones reconocimiento oficial salvo los convenios publicados que lo respalden."
+- Página única de edición: texto con formato de la sección "Certificaciones" de P-14 (RF-INS-04), con vista previa. Alerta informativa fija: "Los certificados son propios de la academia. No menciones reconocimiento oficial salvo los convenios publicados que lo respalden."
 - Estado Borrador / Publicado como el patrón común. Sin texto publicado, la sección pública no se muestra.
 
 #### AD-18 Solicitudes de inscripción
@@ -678,7 +679,7 @@ Diseño: columna centrada de 560 px dentro del layout del entorno (con su navega
 - Lineamientos para cuando se diseñe:
   - Mismo sistema de diseño; layout propio de foco de pantalla completa (consigna a la izquierda, área de trabajo a la derecha en D).
   - Indicador permanente de entorno aislado y del tiempo restante de la sesión (reutiliza el temporizador, componente 34).
-  - Terminal con superficie `inverse`, tipografía Mono, contraste verificado sobre `petrol-900`.
+  - Terminal con superficie `media`, tipografía Mono, contraste verificado sobre `media`.
   - Estados propios a especificar: aprovisionando entorno, listo, sesión por vencer, destruido, error de infraestructura, cupo agotado.
   - Catálogo de desafíos con filtros por temática y dificultad (componentes 13 y 40) y validación de resultados tipo CTF.
 - El enlace desde el campus se agregará cuando exista el servicio.

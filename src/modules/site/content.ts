@@ -1,32 +1,85 @@
-// Contenido provisional relevado del sitio público de la institución
-// (docs/plan-de-desarrollo/relevamiento-cliclex.md), pendiente de confirmación institucional (DP-23).
+import type { Route } from 'next'
 
 export const institution = {
-  siteName: 'Laboratorio Cliclex',
-  legalName: 'Laboratorio Cliclex ONG',
-  shortName: 'Cliclex',
+  name: 'Academia de Ciberseguridad',
   description:
-    'Cliclex - Laboratorio de Lucha contra el Ciberdelito y Fortalecimiento de las Nuevas Tecnologías',
-  mission:
-    'Organización no gubernamental dedicada a la protección digital mediante investigaciones, capacitaciones y proyectos.',
-  email: 'info@laboratoriocliclex.org',
-  phones: [
-    { label: '221 598 3331', uri: 'tel:+542215983331' },
-    { label: '221 621 6549', uri: 'tel:+542216216549' },
-  ],
+    'Academia online de ciberseguridad: cursos y programas con clases grabadas y en vivo, campus del alumno, evaluaciones y certificados verificables.',
 } as const
 
-export const heroTitle = {
-  lead: 'Lucha contra el ',
-  highlight: 'ciberdelito',
-  trail: ' y fortalecimiento de las nuevas tecnologías',
+export const hero = {
+  overline: 'Formación en ciberseguridad',
+  valueProposition: 'Formación técnica, de punta a punta.',
+  summary:
+    'Cursos y programas con clases grabadas y en vivo, materiales, evaluaciones y certificados verificables, desde la computadora, la tablet o el celular.',
 } as const
 
-export const actionAxes = [
-  'Ciberacoso',
-  'Delitos informáticos y cibercrimen',
-  'Cripto-activos y evidencia digital',
-  'Inteligencia artificial y sociedad digital',
-  'Protección de datos personales',
-  'Proyectos TIC',
+export const homeSections = {
+  platform: { id: 'plataforma', label: 'Plataforma' },
+  campus: { id: 'campus', label: 'Campus' },
+  classes: { id: 'clases', label: 'Clases' },
+  certificates: { id: 'certificados', label: 'Certificados' },
+} as const
+
+export const homeNavigation = Object.values(homeSections).map((section) => ({
+  label: section.label,
+  href: `/#${section.id}` as Route,
+}))
+
+export const platformEnvironments = [
+  {
+    title: 'Sitio público y catálogo',
+    description: 'Oferta formativa, cursos, programas, docentes e información institucional.',
+  },
+  {
+    title: 'Campus del alumno',
+    description:
+      'Clases, materiales, evaluaciones, progreso, certificados y mensajería con docentes.',
+  },
+  {
+    title: 'Administración académica',
+    description: 'Usuarios, docentes, cursos, contenidos, evaluaciones y reportes.',
+  },
+] as const
+
+export const practicalEnvironment = {
+  title: 'Entorno práctico',
+  stage: 'Etapa posterior',
+  description:
+    'Desafíos y laboratorios aislados, con infraestructura propia, en una etapa posterior.',
+} as const
+
+export const campusFeatures = [
+  {
+    label: 'Progreso',
+    title: 'Retomá donde dejaste',
+    description: 'Avance por lección y por curso, y acceso directo a la siguiente clase.',
+  },
+  {
+    label: 'Materiales',
+    title: 'Todo en cada clase',
+    description: 'PDF, documentos, presentaciones e imágenes junto al video.',
+  },
+  {
+    label: 'Evaluaciones',
+    title: 'Corrección automática',
+    description: 'Cuestionarios con intentos, tiempo límite y nota mínima.',
+  },
+  {
+    label: 'Consultas',
+    title: 'Hablá con tus docentes',
+    description: 'Mensajes privados desde cada curso o lección, con aviso por correo.',
+  },
+] as const
+
+export const classFeatures = [
+  'Videos con calidad adaptable a tu conexión.',
+  'Protegidos: se ven solo dentro del campus.',
+  'Clases en vivo por Zoom o Meet, con el enlace en tu curso.',
+  'La grabación queda publicada como lección.',
+] as const
+
+export const certificateFeatures = [
+  'Emisión automática al aprobar el curso.',
+  'Código único en cada certificado.',
+  'Página pública de validación.',
 ] as const

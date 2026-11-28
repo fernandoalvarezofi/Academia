@@ -1,28 +1,20 @@
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
-import { institution } from '../content'
+import { homeSections } from '../content'
 
 export function ClosingCall() {
   return (
-    <section
-      aria-labelledby="cierre-titulo"
-      data-surface="brand"
-      className="bg-brand-surface py-16 text-fg-inverse md:py-24"
-    >
-      <Container>
-        <div className="mx-auto max-w-160 text-center">
-          <p className="font-mono text-overline text-fg-accent uppercase">Contacto</p>
-          <h2 id="cierre-titulo" className="mt-4 text-h2-mobile md:text-h2">
-            Conocé la propuesta de formación de {institution.shortName}
-          </h2>
-          <p className="mt-4 text-body-lg-mobile text-fg-on-brand-secondary md:text-body-lg">
-            Escribinos o llamanos para consultar sobre la formación y las actividades del
-            laboratorio.
-          </p>
-          <ButtonLink href="/contacto" variant="primaryInverse" className="mt-8 w-full md:w-auto">
-            Ver datos de contacto
-          </ButtonLink>
-        </div>
+    <section aria-labelledby="cierre-titulo" className="border-t border-line py-20 md:py-32">
+      <Container className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <h2
+          id="cierre-titulo"
+          className="max-w-3xl text-h1-mobile break-words sm:text-display-mobile md:text-display"
+        >
+          Tu formación en ciberseguridad <span className="block text-fg-accent">empieza acá.</span>
+        </h2>
+        <ButtonLink href={`#${homeSections.platform.id}`} variant="primary" className="shrink-0">
+          Conocé la plataforma
+        </ButtonLink>
       </Container>
     </section>
   )

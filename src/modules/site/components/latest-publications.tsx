@@ -1,7 +1,9 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import type { Route } from 'next'
+import { ArrowRight } from 'lucide-react'
 import { Container } from '@/shared/ui/container'
+import { SectionIntro } from '@/shared/ui/section-intro'
+import { formatDate } from '../format-date'
 
 export type PublicationPreview = {
   id: string
@@ -10,60 +12,55 @@ export type PublicationPreview = {
   title: string
   summary: string
   publishedAt: string
-  image?: { url: string; alt: string }
 }
 
-type LatestPublicationsProps = {
-  publications: PublicationPreview[]
-}
+const MAX_PUBLICATIONS = 3
 
-const publicationDateFormat = new Intl.DateTimeFormat('es-AR', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'America/Argentina/Buenos_Aires',
-})
-
-export function LatestPublications({ publications }: LatestPublicationsProps) {
+export function LatestPublications({ publications }: { publications: PublicationPreview[] }) {
   if (publications.length === 0) return null
 
   return (
-    <section aria-labelledby="publicaciones-titulo" className="bg-canvas py-16 md:py-20">
+    <section aria-labelledby="novedades-titulo" className="py-16 md:py-24">
       <Container>
-        <h2 id="publicaciones-titulo" className="text-h2-mobile md:text-h2">
-          Noticias e investigaciones
-        </h2>
-        <ul className="mt-8 grid gap-10 md:mt-10 lg:grid-cols-3 lg:gap-6">
-          {publications.map((publication, index) => (
-            <li key={publication.id} className="md:grid md:grid-cols-8 md:gap-6 lg:block">
-              {publication.image && (
-                <div
-                  className={`relative mb-4 aspect-video overflow-hidden rounded-lg md:col-span-3 md:mb-0 md:aspect-4/3 lg:mb-4 lg:aspect-video ${
-                    index === 0 ? '' : 'hidden md:block'
-                  }`}
-                >
-                  <Image
-                    src={publication.image.url}
-                    alt={publication.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 260px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              <div className={publication.image ? 'md:col-span-5' : 'md:col-span-8'}>
-                <p className="font-mono text-overline text-fg-secondary uppercase">
-                  {publication.typeLabel} ·{' '}
-                  <time dateTime={publication.publishedAt}>
-                    {publicationDateFormat.format(new Date(publication.publishedAt))}
-                  </time>
-                </p>
+        <SectionIntro
+          overline="Novedades"
+          titleId="novedades-titulo"
+          title="Noticias e investigaciones"
+          className="border-b border-line pb-8"
+        />
+        <ul className="divide-y divide-line border-b border-line">
+          {publications.slice(0, MAX_PUBLICATIONS).map((publication) => (
+            <li
+              key={publication.id}
+              className="group relative flex flex-col gap-2 py-6 md:flex-row md:gap-6"
+            >
+              <time
+                dateTime={publication.publishedAt}
+                className="font-mono text-caption text-fg-muted md:w-30 md:shrink-0 md:pt-1"
+              >
+                {formatDate(publication.publishedAt)}
+              </time>
+              <div className="min-w-0 flex-1">
+                <span className="inline-flex rounded-sm bg-status-neutral-bg px-2 py-0.5 text-caption font-medium text-status-neutral-fg">
+                  {publication.typeLabel}
+                </span>
                 <h3 className="mt-2 text-h3">
-                  <Link href={publication.href} className="hover:underline">
+                  <Link
+                    href={publication.href}
+                    className="inline-flex items-center gap-2 group-hover:underline after:absolute after:inset-0"
+                  >
                     {publication.title}
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={18}
+                      strokeWidth={1.5}
+                      className="shrink-0 text-fg-accent transition-transform duration-300 ease-out-quint group-hover:translate-x-1"
+                    />
                   </Link>
                 </h3>
-                <p className="mt-2 line-clamp-2 text-fg-secondary">{publication.summary}</p>
+                <p className="mt-1 line-clamp-1 text-body-sm text-fg-secondary">
+                  {publication.summary}
+                </p>
               </div>
             </li>
           ))}

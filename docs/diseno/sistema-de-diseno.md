@@ -1,438 +1,277 @@
 # Sistema de diseño: propuesta visual provisional
 
-> **PROVISIONAL.** La institución cliente es **Laboratorio Cliclex ONG** ("Cliclex"). Su paleta y sus tipografías se tomaron del relevamiento de su sitio público (`docs/plan-de-desarrollo/relevamiento-cliclex.md`), no de lineamientos formales (Propuesta §11 y §13, "Identidad institucional"). Todo lo que sigue es una base de trabajo reversible hasta que la institución la valide. Cuando lleguen los lineamientos oficiales se reemplazan los valores de los tokens; los nombres semánticos, las reglas de uso y los criterios de accesibilidad se mantienen. El detalle de cada decisión y su reemplazo está en `decisiones-visuales-provisionales.md` (DV-13 en adelante para la identidad Cliclex).
+> **PROVISIONAL.** Nombre provisional: **Academia de Ciberseguridad** (DP-01). El lenguaje visual adapta el de Venti (lintick.com), producto propio del responsable, por su pedido expreso: base oscura, superficies translúcidas, tipografía grotesca pesada, etiquetas monoespaciadas y un único acento. Reemplaza la identidad provisional basada en Cliclex (DV-21). El contenido y la estructura de cada pantalla salen de la Propuesta (`docs/Propuesta.pdf` v1.1) y del ADR 0008; Venti aporta solo el lenguaje visual. El valor definitivo de los tokens se ajusta cuando la institución entregue su identidad (Propuesta §11 y §13); los nombres semánticos, las reglas y la accesibilidad se mantienen.
 
-Alcance: los cuatro entornos de la Propuesta §03 comparten este sistema. Fase 1 cubre sitio público y catálogo, campus del alumno y administración académica. El entorno práctico es Fase 3 (Propuesta §04, "Laboratorios") y solo se prevé.
+Alcance: los cuatro entornos de la Propuesta §03 comparten este sistema. Fase 1 cubre sitio público y catálogo, campus del alumno y administración académica. El entorno práctico es Fase 3 y solo se prevé.
 
-Documentos relacionados:
-- `componentes.md`: inventario de componentes, variantes, estados y accesibilidad.
-- `entornos-y-pantallas.md`: layouts, navegación y pantallas de Fase 1 con sus estados.
-- `home.md`: especificación de la página principal.
-- `decisiones-visuales-provisionales.md`: registro de decisiones provisionales.
+Documentos relacionados: `componentes.md`, `entornos-y-pantallas.md`, `home.md`, `decisiones-visuales-provisionales.md`. Tokens implementados en `src/app/globals.css`.
 
 ---
 
 ## 1. Principios de diseño
 
-1. **La tipografía construye la jerarquía.** Tamaño, peso y espacio ordenan la información antes que el color, los recuadros o las sombras. Diseño editorial: titulares claros, columnas de lectura acotadas, líneas finas como separadores.
-2. **Sobriedad técnica.** La tecnología se expresa con precisión: retícula estricta, tipografía monoespaciada para metadatos y códigos, un único color de acción. Nada de estética "hacker" (código en cascada, calaveras, verde fosforescente, candados decorativos). El cian institucional es un acento sobre superficies oscuras, no una estética de terminal.
-3. **Pocas superficies.** Una tarjeta solo cuando agrupa una unidad accionable e independiente (un programa del catálogo, un curso del alumno). El resto se resuelve con espacio, separadores y listas.
-4. **Cada entorno, su prioridad.** Sitio público: presentar con autoridad. Campus: aprender sin distracciones ("qué estudio, dónde quedé, qué sigue"). Administración: operar rápido y sin ambigüedad.
-5. **Verdad en la interfaz.** No se muestra un dato que no exista. Lo faltante se ve como faltante (sección 12), nunca se rellena con ejemplos que parezcan reales (`CLAUDE.md` §8).
-6. **Accesible por defecto.** WCAG 2.2 AA es el piso, no una revisión final: contraste calculado, foco siempre visible, objetivos táctiles suficientes, teclado completo, semántica nativa antes que ARIA.
-7. **Movimiento como confirmación, no como adorno.** Las transiciones explican un cambio de estado y se desactivan con `prefers-reduced-motion`.
+1. **La tipografía construye la jerarquía.** Titulares grotescos muy pesados, interletrado cerrado y escala grande; el color y los efectos acompañan, no ordenan.
+2. **Oscuridad con intención.** Base casi negra para presentar; superficies apenas más claras con borde fino para agrupar. Nada de negro puro en superficies de lectura.
+3. **Un acento, usado con propósito.** El turquesa marca la acción principal, la sección actual, el foco y una sola frase o punto final destacados por pantalla.
+4. **Pocas superficies.** Tarjeta solo para unidades accionables independientes (programa, curso). Lo demás: listas con filas separadas por líneas finas.
+5. **Mostrar el producto real.** Las capturas del campus en marcos de dispositivo o de vista reemplazan a las ilustraciones, con datos de demostración rotulados.
+6. **Verdad en la interfaz.** No se muestra un dato que no exista (`CLAUDE.md` §8); lo faltante se omite (sección 12).
+7. **Accesible por defecto.** WCAG 2.2 AA: contraste calculado para cada par, también sobre superficies translúcidas; foco visible; teclado completo.
+8. **Efectos discretos.** Desenfoque, elevación de 4 px y subrayados que se dibujan; nunca bucles ni movimiento ligado al desplazamiento. Todo se reduce con `prefers-reduced-motion` y `prefers-reduced-transparency`.
 
-## 2. Tono visual
+## 2. Temas por entorno
 
-- **Transmite:** protección digital, institución comprometida, formación especializada, investigación, confianza.
-- **Recursos permitidos:** composición tipográfica de gran escala en el sitio público; etiquetas en monoespaciada mayúscula ("MÓDULO 02 · LECCIÓN 04"); líneas de 1 px; una retícula de líneas finas de bajo contraste como motivo gráfico (cabecera del sitio público, bloques de áreas de la home y certificado); bandas de superficie petróleo para alternar ritmo en el sitio público; bloques de color plano con la regla de `home.md` §2.
-- **Recursos excluidos:** degradados, brillos, vidrio esmerilado, sombras en tarjetas, ilustraciones genéricas de stock, fotos de "hackers" encapuchados, contadores animados, carruseles automáticos, íconos decorativos sin función, stickers o mascotas.
-- **Imágenes:** solo material real provisto por la institución (fotos de docentes y autoridades, portadas de programas, imágenes de noticias, capturas reales de la plataforma). Si falta, se aplica el tratamiento de dato faltante (sección 12).
+| Entorno | Tema | Motivo |
+|---|---|---|
+| Sitio público, autenticación y validación de certificados | **Oscuro** (por defecto en `:root`) | Identidad pedida por el responsable; páginas de presentación con lectura breve y mucha imagen y tipografía de escala grande |
+| Campus del alumno | **Claro de trabajo** (`data-theme="light"`) con el reproductor sobre `media` negro | Lectura prolongada de descripciones, materiales y cuestionarios: el texto oscuro sobre fondo claro (polaridad positiva) rinde mejor en lectura sostenida para la mayoría de las personas con visión normal y reduce el efecto de halo del texto blanco sobre negro, que se acentúa con astigmatismo |
+| Administración académica | **Claro de trabajo** | Tablas densas, formularios largos y revisión de datos: el fondo claro sostiene mejor la exploración de filas y la detección de errores durante jornadas largas |
+
+- Los tres comparten tipografía, radios, espaciado, componentes, acento (en su versión de cada tema) y lenguaje de etiquetas monoespaciadas. El cambio de tema es un cambio de valores de tokens semánticos, no de componentes.
+- La barra superior del campus y la administración usa `glass-header` del tema claro.
+- Los marcos de vista que muestran el campus dentro de la home oscura son placas en tema claro (`data-theme="light"` anidado): coinciden con la pantalla real.
+- Un modo oscuro opcional para campus y administración queda abierto (DV-04): los tokens ya lo permiten.
 
 ## 3. Color
 
 ### 3.1 Estrategia
 
-- **Primario institucional verde** (`brand-600`, `#05644F`): acciones primarias, enlaces, selección, progreso y foco sobre fondos claros. Superficie de gran área solo en los bloques de acento de la home (`home.md` §2).
-- **Petróleo** (`petrol-900`, `#043134`): superficie oscura del sitio público (bandas, cabecera de la home, pie), marco del reproductor y tooltips.
-- **Acento cian** (`accent-400`, `#00FFFF`): **solo sobre petróleo o sobre verde primario**. Enlaces, foco, palabra destacada del titular y botón primario sobre superficies oscuras. Sobre blanco da 1,25:1: **prohibido como texto, ícono, borde o foco sobre cualquier fondo claro**.
-- **Neutros grises** construidos alrededor del texto institucional `#383838` y del secundario `#54595F`.
-- Colores semánticos solo para comunicar estado, siempre con texto o ícono (WCAG 1.4.1). Como el primario es verde, **éxito** se diferencia por ícono y texto; **información** usa un azul propio para no confundirse con la marca.
-- **Modo de color:** solo modo claro en Fase 1 (DV-04). Los tokens son semánticos para agregar un modo oscuro después sin tocar componentes.
+- **Base oscura** fría casi negra (`night-950`), nunca negro puro salvo el marco de video (`media`).
+- **Acento turquesa** `accent-400` `#30D5C8` en tema oscuro; en tema claro, su versión profunda `accent-600` `#08706B`. Elegido entre verde y cian por la asociación con seguridad y tecnología, diferenciado del verde de éxito y del azul informativo.
+- El rojo anaranjado de Venti no se usa.
+- Estados semánticos con tono propio por tema, siempre con texto o ícono (WCAG 1.4.1).
+- Las líneas del tema oscuro son blanco con transparencia (decorativas); los bordes de controles son sólidos para garantizar 3:1.
 
-### 3.2 Paleta base (primitivos)
+### 3.2 Primitivos
 
-| Primitivo | Hex | Origen | Uso principal |
-|---|---|---|---|
-| `white` | `#FFFFFF` | — | Fondo principal |
-| `neutral-50` | `#F7F8F8` | Derivado | Superficie sutil (fondo de app en campus y administración) |
-| `neutral-100` | `#EEF0F0` | Derivado | Superficie hundida, encabezado de tabla, badge neutro, skeleton |
-| `neutral-200` | `#DDE1E1` | Derivado | Separadores y bordes decorativos, pista de progreso |
-| `neutral-300` | `#C4C9CB` | Derivado | Borde de botón secundario, hover de tarjeta |
-| `neutral-400` | `#9AA0A6` | Derivado | Texto deshabilitado; texto secundario sobre petróleo |
-| `neutral-control` | `#7B8187` | Derivado | Borde de controles de formulario (requiere 3:1) |
-| `neutral-500` | `#6B7076` | Derivado | Texto atenuado (con restricciones, ver 3.4) |
-| `neutral-600` | `#54595F` | Cliclex (secundario) | Texto secundario |
-| `neutral-700` | `#45494E` | Derivado | Texto de badge neutro, íconos fuertes, iniciales de avatar |
-| `neutral-800` | `#383838` | Cliclex (texto) | Texto principal |
-| `petrol-700` | `#1A4A4D` | Derivado | Separadores y retícula sobre petróleo (decorativo) |
-| `petrol-900` | `#043134` | Cliclex (oscuro) | Superficie oscura |
-| `brand-50` | `#E9F4F1` | Derivado | Fondo de selección; texto secundario sobre `brand-600` |
-| `brand-600` | `#05644F` | Cliclex (primario) | Acción primaria, enlace, foco, progreso |
-| `brand-700` | `#044F3F` | Derivado | Hover/activo de acción primaria; texto de ítem activo |
-| `accent-300` | `#80FFFF` | Derivado | Hover del botón primario sobre petróleo |
-| `accent-400` | `#00FFFF` | Cliclex (acento) | Acento sobre petróleo o verde |
-| `info-50` | `#EEF2FC` | Derivado | Fondo informativo |
-| `info-600` | `#1F47B8` | Derivado | Texto, ícono y borde informativo; estado "en curso" |
-| `success-50` | `#EDF7F0` | Derivado | Fondo de éxito |
-| `success-600` | `#15803D` | Derivado | Ícono y borde de éxito |
-| `success-700` | `#166534` | Derivado | Texto de éxito |
-| `warning-50` | `#FEF6E7` | Derivado | Fondo de advertencia |
-| `warning-600` | `#B45309` | Derivado | Ícono y borde de advertencia |
-| `warning-700` | `#92400E` | Derivado | Texto de advertencia |
-| `danger-50` | `#FDF0EF` | Derivado | Fondo de error |
-| `danger-600` | `#B42318` | Derivado | Texto, ícono, borde de error; botón de peligro |
-| `danger-700` | `#912018` | Derivado | Hover de botón de peligro |
-
-Los neutros tienen una temperatura levemente verdosa en las superficies claras (50–200) para armonizar con el primario; los tonos de texto son los institucionales. Se eliminan `neutral-900`, `ink-950` y `brand-300` de la paleta anterior (ver DV-13).
+| Primitivo | Hex | Uso |
+|---|---|---|
+| `night-950` | `#05080A` | Fondo de página oscuro; texto sobre acción |
+| `night-925` | `#090C0F` | Zonas hundidas en oscuro |
+| `night-900` | `#0C1114` | Tarjetas y bandas alternas en oscuro |
+| `night-850` | `#141A1E` | Superficie elevada, hover de fila, encabezado de tabla en oscuro |
+| `night-700` | `#5A646B` | Texto deshabilitado en oscuro |
+| `night-600` | `#6A7075` | Borde de controles en oscuro |
+| `night-500` | `#87929A` | Texto atenuado en oscuro |
+| `night-300` | `#B3BCC2` | Texto secundario en oscuro |
+| `night-50` | `#F2F5F7` | Texto principal en oscuro |
+| `mist-50` | `#F7F8F8` | Fondo de app en claro; placa clara en oscuro |
+| `mist-100` | `#EEF0F0` | Hundido, badge neutro en claro |
+| `mist-200` | `#DDE1E1` | Separadores en claro |
+| `mist-300` | `#C4C9CB` | Borde fuerte en claro |
+| `mist-400` | `#9AA0A6` | Deshabilitado en claro |
+| `mist-control` | `#7B8187` | Borde de controles en claro |
+| `mist-500` | `#646E75` | Atenuado en claro |
+| `mist-600` | `#4B555C` | Secundario en claro |
+| `mist-900` | `#111518` | Texto principal en claro |
+| `accent-300` | `#6FE3DA` | Hover de acción en oscuro |
+| `accent-400` | `#30D5C8` | Acento en oscuro |
+| `accent-50` | `#E6F3F2` | Selección en claro |
+| `accent-600` | `#08706B` | Acento en claro |
+| `accent-700` | `#065A56` | Hover de acción en claro |
+| `success-400` / `warning-400` / `danger-400` / `info-400` | `#4ADE80` / `#FBBF24` / `#F87171` / `#8AB4F8` | Estados en oscuro |
+| `danger-300` | `#FCA5A5` | Hover de botón de peligro en oscuro |
+| `success-50/600/700`, `warning-50/600/700`, `danger-50/600/700`, `info-50/600` | (tabla anterior, sin cambios) | Estados en claro |
 
 ### 3.3 Roles semánticos
 
-| Token semántico | Valor | Rol |
-|---|---|---|
-| `bg-canvas` | `white` | Fondo de página del sitio público; fondo de contenido |
-| `bg-subtle` | `neutral-50` | Fondo de aplicación (campus, administración) |
-| `bg-sunken` | `neutral-100` | Zonas hundidas, encabezado de tabla, badge neutro |
-| `bg-inverse` | `petrol-900` | Bandas oscuras, pie, marco de video, tooltip |
-| `bg-brand` | `brand-600` | Bloque de acento de la home (uso restringido, `home.md` §2) |
-| `bg-selected` | `brand-50` | Ítem de navegación activo, opción elegida |
-| `text-primary` | `neutral-800` | Titulares y cuerpo |
-| `text-secondary` | `neutral-600` | Descripciones, metadatos |
-| `text-muted` | `neutral-500` | Ayudas y marcas de tiempo, solo sobre `bg-canvas` o `bg-subtle` |
-| `text-disabled` | `neutral-400` | Controles deshabilitados (exento de contraste por WCAG 1.4.3) |
-| `text-inverse` | `white` | Texto sobre petróleo o sobre acción primaria |
-| `text-inverse-secondary` | `neutral-400` | Texto secundario sobre petróleo (no sobre `bg-brand`) |
-| `text-on-brand-secondary` | `brand-50` | Texto secundario sobre `bg-brand` |
-| `text-accent` | `accent-400` | Palabra destacada y `overline` sobre petróleo o `bg-brand` |
-| `text-link` | `brand-600` | Enlaces |
-| `text-link-inverse` | `accent-400` | Enlaces sobre petróleo o `bg-brand` |
-| `border-subtle` | `neutral-200` | Separadores, bordes de tarjetas y tablas |
-| `border-control` | `neutral-control` | Bordes de input, select, checkbox, radio, switch |
-| `border-strong` | `neutral-300` | Borde de botón secundario |
-| `border-inverse` | `petrol-700` | Separadores y retícula sobre petróleo |
-| `border-inverse-strong` | `neutral-400` | Borde de botón secundario sobre petróleo |
-| `action-primary` / `-hover` | `brand-600` / `brand-700` | Botón primario sobre fondos claros |
-| `action-inverse` / `-hover` | `accent-400` / `accent-300`, texto `petrol-900` | Botón primario sobre petróleo o `bg-brand` |
-| `action-danger` / `-hover` | `danger-600` / `danger-700` | Botón de peligro |
-| `focus-ring` | `brand-600` | Anillo de foco sobre superficies claras |
-| `focus-ring-inverse` | `accent-400` | Anillo de foco sobre petróleo y sobre `bg-brand` |
-| `status-success-{bg,fg,icon}` | `success-50` / `success-700` / `success-600` | Completado, aprobado, publicado, activo, certificado válido, inscripción abierta |
-| `status-warning-{bg,fg,icon}` | `warning-50` / `warning-700` / `warning-600` | Borrador, tiempo por agotarse, acción pendiente |
-| `status-danger-{bg,fg,icon}` | `danger-50` / `danger-600` / `danger-600` | Error, desaprobado, certificado no encontrado |
-| `status-info-{bg,fg,icon}` | `info-50` / `info-600` / `info-600` | Información, en curso |
-| `status-neutral-{bg,fg}` | `neutral-100` / `neutral-700` | Sin iniciar, sin dato, inactivo, inscripción cerrada |
+| Token | Oscuro | Claro | Rol |
+|---|---|---|---|
+| `canvas` | `night-950` | `white` | Fondo de página |
+| `subtle` | `night-900` | `mist-50` | Banda alterna; fondo de app |
+| `surface` | `night-900` | `white` | Tarjetas, paneles |
+| `raised` | `night-850` | `white` | Hover, encabezado de tabla, menús |
+| `sunken` | `night-925` | `mist-100` | Zonas hundidas |
+| `inverse` | `mist-50` | `night-950` | Placa del tema opuesto, tooltip |
+| `media` | `black` | `black` | Marco de video |
+| `selected` | turquesa 14 % | `accent-50` | Ítem activo, opción elegida |
+| `glass` | blanco 4 % | blanco 72 % | Superficie translúcida (sección 8) |
+| `glass-header` | `night-950` 72 % | blanco 80 % | Encabezado fijo |
+| `fg` / `fg-secondary` / `fg-muted` / `fg-disabled` | `night-50` / `night-300` / `night-500` / `night-700` | `mist-900` / `mist-600` / `mist-500` / `mist-400` | Texto |
+| `fg-inverse` | `mist-900` | `night-50` | Texto sobre `inverse` |
+| `fg-accent` | `accent-400` | `accent-600` | Frase o punto destacado, `overline` de sección |
+| `fg-on-action` | `night-950` | `white` | Texto sobre botón primario |
+| `link` / `link-hover` | `accent-400` / `accent-300` | `accent-600` / `accent-700` | Enlaces |
+| `line` / `line-strong` / `line-subtle` | blanco 12 / 22 / 7 % | `mist-200` / `mist-300` / `mist-100` | Separadores y bordes decorativos |
+| `line-control` | `night-600` | `mist-control` | Borde de controles de formulario |
+| `action` / `action-hover` | `accent-400` / `accent-300` | `accent-600` / `accent-700` | Botón primario |
+| `action-danger` / `-hover` | `danger-400` / `danger-300` (texto `night-950`) | `danger-600` / `danger-700` (texto blanco) | Peligro |
+| `focus` | `accent-400` | `accent-600` | Anillo de foco |
+| `status-*` | tono 400 sobre su tono al 12 % | tablas anteriores | Estados |
 
-### 3.4 Verificación de contraste (WCAG 2.2 AA)
+### 3.4 Contraste verificado (WCAG 2.2 AA)
 
-Método: luminancia relativa según WCAG 2.x (canales sRGB linealizados: `c ≤ 0,04045 → c/12,92`; si no `((c+0,055)/1,055)^2,4`; `L = 0,2126 R + 0,7152 G + 0,0722 B`) y razón `(L1 + 0,05) / (L2 + 0,05)`. Valores calculados por `ux-ui`, redondeados a dos decimales. Los cinco colores institucionales coinciden con los contrastes verificados por el director en el relevamiento.
+Método: luminancia relativa WCAG 2.x y razón `(L1 + 0,05) / (L2 + 0,05)`, calculadas por `ux-ui`. Los colores con transparencia se calcularon compuestos sobre el fondo indicado.
 
-Luminancias: `white` 1,0000 · `neutral-50` 0,9369 · `neutral-100` 0,8679 · `neutral-200` 0,7466 · `neutral-300` 0,5782 · `neutral-400` 0,3476 · `neutral-control` 0,2166 · `neutral-500` 0,1602 · `neutral-600` 0,0986 · `neutral-700` 0,0658 · `neutral-800` 0,0396 · `petrol-900` 0,0247 · `brand-50` 0,8838 · `brand-600` 0,0971 · `brand-700` 0,0598 · `accent-300` 0,8333 · `accent-400` 0,7874 · `info-50` 0,8871 · `info-600` 0,0826 · `success-50` 0,9082 · `success-600` 0,1593 · `success-700` 0,0973 · `warning-50` 0,9275 · `warning-600` 0,1591 · `warning-700` 0,0981 · `danger-50` 0,8944 · `danger-600` 0,1097 · `danger-700` 0,0712.
+Luminancias: `night-950` 0,0023 · `night-900` 0,0053 · `night-850` 0,0098 · `night-700` 0,1235 · `night-600` 0,1594 · `night-500` 0,2804 · `night-300` 0,4944 · `night-50` 0,9090 · `accent-400` 0,5238 · `accent-300` 0,6338 · `accent-600` 0,1272 · `accent-700` 0,0802 · `accent-50` 0,8733 · `mist-900` 0,0072 · `mist-600` 0,0877 · `mist-500` 0,1515 · `success-400` 0,5526 · `warning-400` 0,5790 · `danger-400` 0,3296 · `danger-300` 0,5032 · `info-400` 0,4482.
 
-Umbrales: texto normal 4,5:1 · texto grande (≥ 24 px, o ≥ 18,66 px en negrita) 3:1 · componentes de interfaz y foco 3:1.
-
-**Texto sobre fondos claros**
+**Tema oscuro**
 
 | Primer plano | Fondo | Razón | Resultado |
 |---|---|---|---|
-| `neutral-800` | `white` | 11,73 | AA y AAA |
-| `neutral-800` | `neutral-50` | 11,02 | AA y AAA |
-| `neutral-800` | `neutral-100` | 10,25 | AA y AAA |
-| `neutral-800` | `brand-50` | 10,43 | AA y AAA |
-| `neutral-600` | `white` | 7,07 | AA y AAA |
-| `neutral-600` | `neutral-50` | 6,64 | AA |
-| `neutral-600` | `neutral-100` | 6,18 | AA |
-| `neutral-600` | `brand-50` | 6,28 | AA |
-| `neutral-500` | `white` | 4,99 | AA |
-| `neutral-500` | `neutral-50` | 4,69 | AA |
-| `neutral-500` | `neutral-100` | 4,37 | **No cumple**: prohibido |
-| `neutral-500` | `brand-50` | 4,44 | **No cumple**: prohibido |
-| `neutral-700` | `neutral-100` | 7,93 | AA y AAA |
-| `brand-600` | `white` | 7,14 | AA y AAA |
-| `brand-600` | `neutral-50` | 6,71 | AA |
-| `brand-600` | `neutral-100` | 6,24 | AA |
-| `brand-600` | `brand-50` | 6,35 | AA |
-| `brand-700` | `white` | 9,56 | AA y AAA |
-| `brand-700` | `brand-50` | 8,51 | AA y AAA |
-| `info-600` | `info-50` | 7,07 | AA y AAA |
-| `info-600` | `white` | 7,92 | AA y AAA |
-| `success-700` | `success-50` | 6,51 | AA |
-| `warning-700` | `warning-50` | 6,60 | AA |
-| `danger-600` | `danger-50` | 5,91 | AA |
-| `danger-600` | `white` | 6,57 | AA |
-| `danger-600` | `neutral-50` | 6,18 | AA |
-| `accent-400` | `white` | 1,25 | **No cumple**: prohibido en cualquier fondo claro |
+| `fg` | `canvas` / `surface` / `raised` | 18,34 / 17,34 / 16,03 | AAA |
+| `fg-secondary` | `canvas` / `surface` / `raised` | 10,41 / 9,85 / 9,10 | AAA |
+| `fg-muted` | `canvas` / `surface` / `raised` | 6,32 / 5,98 / 5,52 | AA |
+| `fg-disabled` | `canvas` | 3,32 | Exento (deshabilitado) |
+| `accent-400` (texto, enlace, foco) | `canvas` / `surface` / `raised` | 10,98 / 10,38 / 9,59 | AAA |
+| `fg-on-action` sobre `action` | — | 10,98 | AAA |
+| `fg-on-action` sobre `action-hover` | — | 13,08 | AAA |
+| `night-950` sobre `danger-400` / `danger-300` | — | 7,26 / 10,58 | AAA |
+| `success-400` | `surface` | 10,90 | AAA |
+| `warning-400` | `surface` | 11,37 | AAA |
+| `danger-400` | `surface` / estado compuesto (12 % sobre `surface`) | 6,86 / 5,94 | AA |
+| `info-400` | `surface` | 9,01 | AAA |
+| `line-control` (borde) | `canvas` / `surface` / `raised` | 4,01 / 3,79 / 3,50 | Cumple 3:1 |
+| `fg` sobre `glass-header` en el peor caso (fondo blanco detrás) | — | 7,9 | AA |
+| `accent-400` sobre `glass-header` en el peor caso | — | 4,8 | AA |
+| `fg-muted` sobre `glass-header` en el peor caso | — | 2,7 | **No cumple**: prohibido en el encabezado |
 
-**Texto sobre superficies de color**
+**Tema claro**
 
 | Primer plano | Fondo | Razón | Resultado |
 |---|---|---|---|
-| `white` | `brand-600` (botón primario, bloque de acento) | 7,14 | AA y AAA |
-| `white` | `brand-700` (hover) | 9,56 | AA y AAA |
-| `brand-50` | `brand-600` | 6,35 | AA |
-| `accent-400` | `brand-600` | 5,69 | AA |
-| `neutral-400` | `brand-600` | 2,70 | **No cumple**: no usar `text-inverse-secondary` sobre `bg-brand` |
-| `white` | `petrol-900` | 14,06 | AA y AAA |
-| `neutral-400` | `petrol-900` | 5,32 | AA |
-| `accent-400` | `petrol-900` | 11,21 | AA y AAA |
-| `petrol-900` | `accent-400` (botón primario inverso) | 11,21 | AA y AAA |
-| `petrol-900` | `accent-300` (hover) | 11,82 | AA y AAA |
-| `white` | `danger-600` (botón peligro) | 6,57 | AA |
-| `white` | `danger-700` (hover) | 8,66 | AA y AAA |
-| `white` | `info-600` | 7,92 | AA y AAA |
-
-**Componentes y foco (mínimo 3:1)**
-
-| Elemento | Contra | Razón | Resultado |
-|---|---|---|---|
-| `border-control` | `white` | 3,94 | Cumple |
-| `border-control` | `neutral-50` | 3,70 | Cumple |
-| `border-control` | `neutral-100` | 3,44 | Cumple |
-| `border-control` | `brand-50` | 3,50 | Cumple |
-| Foco `brand-600` | `white` | 7,14 | Cumple |
-| Foco `brand-600` | `neutral-50` | 6,71 | Cumple |
-| Foco `accent-400` | `petrol-900` | 11,21 | Cumple |
-| Foco `accent-400` | `brand-600` | 5,69 | Cumple |
-| Borde `neutral-400` (secundario sobre petróleo) | `petrol-900` | 5,32 | Cumple |
-| Botón `accent-400` | `petrol-900` | 11,21 | Cumple |
-| Relleno de progreso `brand-600` | pista `neutral-200` | 5,41 | Cumple |
-| Ícono `success-600` / `warning-600` | `white` | 5,02 | Cumple |
+| `fg` (`mist-900`) | `white` | 18,35 | AAA |
+| `fg-secondary` (`mist-600`) | `white` / `mist-50` / `mist-100` | 7,63 / 7,17 / 6,67 | AA |
+| `fg-muted` (`mist-500`) | `white` / `mist-50` / `mist-100` | 5,21 / 4,90 / 4,56 | AA |
+| `accent-600` (texto, enlace, foco) | `white` / `mist-50` / `accent-50` | 5,93 / 5,57 / 5,21 | AA |
+| `white` sobre `action` / `action-hover` | — | 5,93 / 8,06 | AA |
+| `fg` | `accent-50` | 16,1 | AAA |
+| `line-control` | `white` / `mist-50` / `mist-100` | 3,94 / 3,70 / 3,44 | Cumple 3:1 |
+| Estados claros | sus fondos | 5,91 a 7,07 (tablas previas) | AA |
 
 Notas:
-- El botón primario verde sobre petróleo daría 1,97:1 de borde; por eso sobre superficies oscuras el primario es `action-inverse` (cian con texto petróleo).
-- `neutral-400` sobre blanco da 2,64:1: solo para estados deshabilitados.
-- La pista `neutral-200` contra `white` es 1,26:1; la barra de progreso siempre va con el porcentaje en texto.
-- El borde `neutral-300` del botón secundario no llega a 3:1; el botón se identifica por su texto (WCAG 1.4.11). Los controles de formulario usan `border-control`.
-- `petrol-700` sobre `petrol-900` es decorativo (separadores y retícula); nunca transmite información.
-- Cualquier par nuevo se calcula antes de usarse.
+- `accent-400` sobre blanco no se calcula porque no se usa: en superficies claras el acento es siempre `accent-600`.
+- Las líneas con transparencia son decorativas; ningún control depende de ellas.
+- Texto sobre imagen: la zona de texto lleva un velo de `night-950` al 80 % como mínimo. Con fondo blanco detrás, `fg-secondary` da 7,4:1 y `fg` 13:1; con menos velo, el texto secundario no cumple.
 
 ## 4. Tipografía
 
-### 4.1 Familias
-
 | Rol | Familia | Licencia | Uso |
 |---|---|---|---|
-| Títulos | **Work Sans** | SIL Open Font License 1.1 | `display` a `h4` |
-| Texto e interfaz | **Roboto** | Libre (verificar al incorporar la versión del paquete: SIL OFL 1.1 o Apache 2.0, ambas compatibles) | Cuerpo, etiquetas, botones, tablas |
-| Técnica | **Roboto Mono** | Libre (misma verificación) | `overline`, metadatos, códigos de certificado, duraciones, identificadores, contenido técnico en lecciones |
+| Títulos y texto | **Geist** (400, 500, 600, 700) | SIL Open Font License 1.1 | Todo |
+| Técnica | **Geist Mono** (400, 500) | SIL Open Font License 1.1 | `overline`, metadatos, códigos de certificado, duraciones, fechas, identificadores, rutas en los marcos de vista |
 
-Motivo: Work Sans y Roboto son las tipografías del sitio de Cliclex (relevamiento). Se agrega Roboto Mono porque el sistema necesita una monoespaciada para códigos de certificado (lectura sin ambigüedad entre caracteres), duraciones y etiquetas técnicas; al ser de la misma familia que Roboto, mantiene métricas y carácter coherentes y evita sumar un tercer diseñador. Roboto Slab, que aparece como secundaria en el sitio, no se adopta: un serif adicional no aporta función en la interfaz.
+Es la tipografía de Venti y ya es libre: no requiere reemplazo. La licencia se verifica en el paquete al incorporarla (archivo `LICENSE` del paquete de Google Fonts). Autoalojada con `next/font` (variables `--font-geist` y `--font-geist-mono`), `font-display: swap`. Sin cursivas propias: el énfasis se resuelve con peso. Reemplaza a Work Sans, Roboto y Roboto Mono (DV-22).
 
-Carga: autoalojada mediante `next/font` (sin solicitudes a terceros en tiempo de ejecución). Pesos: Work Sans 500 y 600; Roboto 400, 500 y 400 italic; Roboto Mono 400 y 500. `font-display: swap` y respaldo métricamente ajustado. **Requiere aprobación** como fuente externa al repositorio (DV-14).
+| Token | Desktop | Mobile | Interlineado | Peso | Tracking | Uso |
+|---|---|---|---|---|---|---|
+| `display` | 4.5rem (72) | 2.75rem (44) | 0.95 | 700 | -0.04em | Titular de la home |
+| `h1` | 3rem (48) | 2.25rem (36) | 1.0 | 700 | -0.035em | Título de página |
+| `h2` | 2.25rem (36) | 1.75rem (28) | 1.05 | 700 | -0.03em | Sección |
+| `h3` | 1.25rem | 1.25rem | 1.3 | 600 | -0.01em | Subsección, título de tarjeta |
+| `h4` | 1.0625rem | igual | 1.4 | 600 | 0 | Fila de lista, grupo |
+| `body-lg` | 1.125rem | 1.0625rem | 1.6 | 400 | 0 | Bajadas y lectura larga |
+| `body` | 1rem | igual | 1.6 | 400 | 0 | General |
+| `body-sm` | 0.875rem | igual | 1.5 | 400 | 0 | Tablas, metadatos |
+| `caption` | 0.8125rem | igual | 1.45 | 400 | 0 | Leyendas, marcas de tiempo |
+| `label` | 0.875rem | igual | 1.4 | 600 | 0 | Botones y etiquetas |
+| `overline` (Mono) | 0.75rem | igual | 1.4 | 500 | 0.14em, mayúsculas | Etiquetas de sección |
+| `code` (Mono) | 0.875rem | igual | 1.6 | 400 | 0 | Códigos |
 
-Pila de respaldo: `"Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif` · `"Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif` · `"Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`.
+Los tamaños mobile se aplican con `text-h1-mobile md:text-h1`. En campus y administración, `h1` usa el tamaño mobile también en desktop (2.25rem) para no restar espacio de trabajo.
 
-Números tabulares en tablas, progreso y temporizador: `font-variant-numeric: tabular-nums` (Roboto lo soporta); en columnas de códigos, Roboto Mono.
-
-### 4.2 Escala tipográfica
-
-Base 16 px. Unidades en `rem`. Los tamaños `display` a `h2` bajan en mobile (< 768 px).
-
-| Token | Familia | Desktop | Mobile | Interlineado | Peso | Tracking | Uso |
-|---|---|---|---|---|---|---|---|
-| `display` | Work Sans | 3.5rem (56) | 2.5rem (40) | 1.05 | 500 | -0.025em | Titular de la home (solo sitio público) |
-| `h1` | Work Sans | 2.25rem (36) | 1.875rem (30) | 1.15 | 500 | -0.015em | Título de página |
-| `h2` | Work Sans | 1.75rem (28) | 1.5rem (24) | 1.2 | 500 | -0.01em | Sección |
-| `h3` | Work Sans | 1.25rem (20) | 1.25rem | 1.35 | 600 | 0 | Subsección, título de módulo |
-| `h4` | Work Sans | 1.125rem (18) | 1.125rem | 1.4 | 600 | 0 | Grupo, título de tarjeta |
-| `body-lg` | Roboto | 1.125rem (18) | 1.0625rem (17) | 1.65 | 400 | 0 | Lectura larga en sitio público y descripciones de lección |
-| `body` | Roboto | 1rem (16) | 1rem | 1.6 | 400 | 0 | Texto general |
-| `body-sm` | Roboto | 0.875rem (14) | 0.875rem | 1.5 | 400 | 0 | Tablas de administración, metadatos, ayudas |
-| `caption` | Roboto | 0.8125rem (13) | 0.8125rem | 1.45 | 400 | 0 | Marcas de tiempo, notas al pie |
-| `label` | Roboto | 0.875rem (14) | 0.875rem | 1.4 | 500 | 0 | Etiquetas de formulario y botones |
-| `overline` | Roboto Mono | 0.75rem (12) | 0.75rem | 1.4 | 500 | 0.08em, mayúsculas | Etiquetas de sección y metadatos técnicos |
-| `code` | Roboto Mono | 0.875rem (14) | 0.875rem | 1.6 | 400 | 0 | Código, códigos de certificado |
-
-Work Sans en 500 sigue el uso del sitio institucional para titulares grandes; 600 en `h3` y `h4` compensa el menor tamaño.
-
-Reglas:
-- Ancho de lectura máximo: `68ch` para cuerpo, `56ch` para `body-lg` en columnas editoriales.
-- 12 px es el mínimo absoluto y solo para `overline`. Ningún texto de lectura por debajo de 14 px.
-- Un `h1` por página. La jerarquía de encabezados no salta niveles.
-- Sin texto justificado. Sin texto en mayúsculas salvo `overline`.
-- Los textos soportan zoom del 200 % y espaciado aumentado (WCAG 1.4.4 y 1.4.12): sin alturas fijas en contenedores de texto.
+**Recursos tipográficos**
+- **Punto final de acento:** el nombre "Academia de Ciberseguridad." y los titulares `display` y `h1` del sitio público pueden terminar en un punto en `fg-accent`. Máximo uno por pantalla.
+- **Frase destacada:** una línea del titular en `fg-accent` (por ejemplo, la última). No se combina con el punto de acento en el mismo titular.
+- Mínimo de texto: 12 px solo para `overline`; lectura nunca debajo de 14 px. Ancho de lectura: `68ch` cuerpo, `56ch` bajadas.
 
 ## 5. Espaciado y retícula
 
-- Unidad base 4 px. Pasos permitidos (px): 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. Corresponden a la escala por defecto de Tailwind (`--spacing: 0.25rem`): `0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32`.
-- Ritmo vertical: entre elementos de un grupo 8–12; entre grupos 24–32; entre secciones de aplicación 48; entre secciones del sitio público 80 (mobile 64) a 128 (desktop, solo cabecera).
-- Puntos de corte (los de Tailwind): `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536. En este sistema: **mobile** < 768, **tablet** 768–1023, **desktop** ≥ 1024.
-- Retícula: 4 columnas en mobile (márgenes 16, medianil 16), 8 en tablet (márgenes 32, medianil 24), 12 en desktop (márgenes 32–48, medianil 24).
-- Contenedores: sitio público `max-w` 1200 px (75rem); columna editorial 720 px (45rem); campus 1200 px, vista de lección con contenido principal de hasta 960 px; administración fluido hasta 1440 px.
-- Objetivo táctil mínimo: 24 × 24 px (WCAG 2.5.8); objetivo recomendado: 40 px en desktop, 44 px en mobile para acciones principales.
+- Base 4 px; pasos 0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128 (`--spacing: 0.25rem`).
+- Secciones del sitio público: 96–128 px en desktop, 64 en mobile. Campus: 48. Administración: 32–48.
+- Breakpoints: mobile < 768, tablet 768–1023, desktop ≥ 1024. Retícula 4 / 8 / 12 columnas.
+- Contenedores: sitio público `max-w-site` 72rem (1152 px); editorial 45rem; lección 60rem; administración 90rem.
+- Objetivo táctil mínimo 24 × 24 px; recomendado 40 px desktop y 44 px mobile.
 
 ## 6. Radios
 
 | Token | Valor | Uso |
 |---|---|---|
-| `radius-none` | 0 | Bandas, tablas, imágenes editoriales |
-| `radius-sm` | 4 px | Badges, checkbox, chips, tooltips |
-| `radius-md` | 6 px | Botones, inputs, selects, menús |
-| `radius-lg` | 8 px | Tarjetas, paneles, diálogos, reproductor, bloques de la home |
-| `radius-full` | 9999 px | Avatares, pista de la barra de progreso, switch |
+| `radius-sm` | 6 px | Badges, chips, tooltips, checkbox |
+| `radius-md` | 10 px | Inputs, selects, menús, filas seleccionables |
+| `radius-lg` | 14 px | Tarjetas, paneles, marcos de vista, diálogos |
+| `radius-xl` | 20 px | Marco de dispositivo, héroe en mobile |
+| `radius-full` | 9999 px | **Botones**, avatares, pista de progreso, switch |
 
-No se combinan radios distintos en un mismo componente salvo anidamiento (radio interno = externo − separación).
+## 7. Bordes y líneas
 
-## 7. Bordes
+- Bordes de 1 px. Tarjetas oscuras: borde `line` (como sombra de anillo `shadow-card`), sin sombra difusa en reposo.
+- Listas: filas separadas por `line`, con línea superior y final.
+- Foco e indicadores activos: 2 px.
 
-- Ancho único de 1 px para bordes y separadores. 2 px solo para el anillo de foco y el indicador de pestaña o de navegación activa.
-- Separadores horizontales (`border-subtle`, o `border-inverse` sobre petróleo) reemplazan a las tarjetas en listas, temarios, FAQ y paneles.
-- Error de campo: borde `danger-600` 1 px más mensaje de texto e ícono.
+## 8. Superficies translúcidas y efectos
 
-## 8. Elevación
-
-Solo las capas flotantes tienen sombra.
-
-| Token | Valor | Uso |
+| Efecto | Definición | Uso permitido |
 |---|---|---|
-| `shadow-none` | none | Todo por defecto |
-| `shadow-popover` | `0 1px 2px rgb(4 49 52 / 0.06), 0 4px 12px rgb(4 49 52 / 0.08)` | Menús, selects personalizados, tooltips, toasts |
-| `shadow-dialog` | `0 12px 32px rgb(4 49 52 / 0.16)` | Diálogos y paneles laterales |
-| `overlay` | `rgb(4 49 52 / 0.6)` | Fondo detrás de diálogos y paneles móviles |
-
-Capas (`z-index`): base 0 · encabezado fijo 10 · menú desplegable 20 · overlay 30 · diálogo 40 · toast 50.
-
-## 9. Iconografía
-
-- Set propuesto: **Lucide** (licencia ISC), trazo 1.5 px. **Requiere aprobación** como dependencia (DV-06).
-- Tamaños: 16 px (en línea con `body-sm`), 20 px (por defecto), 24 px (navegación y estados vacíos). Color `currentColor`.
-- Íconos decorativos: `aria-hidden="true"`. Botones solo con ícono: `aria-label` y tooltip.
-- Uso funcional, no decorativo. El candado se reserva para contenido restringido.
-- Sobre fondos claros, ningún ícono en `accent-400`.
-
-## 10. Movimiento
-
-| Token | Valor | Uso |
-|---|---|---|
-| `duration-fast` | 120 ms | Hover, cambio de color, foco |
-| `duration-base` | 180 ms | Menús, pestañas, acordeón, toasts, cambio de captura en la home |
-| `duration-slow` | 240 ms | Diálogos y paneles laterales |
-| `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Entradas y cambios |
-| `ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Salidas |
+| `glass-header` | Fondo `glass-header` + `backdrop-filter: blur(16px) saturate(1.4)` | Encabezado fijo de todos los entornos |
+| `glass` | Fondo `glass`, borde `line`, brillo interno superior de 1 px, `blur(20px) saturate(1.3)` | Buscador del héroe, barra de filtros fija, panel móvil de navegación, chips sobre imágenes |
+| Velo de héroe | Imagen real a sangre con velo `night-950`: 80 % en la zona del texto y 45 % en la opuesta, y fundido inferior a `canvas` | Solo el héroe de la home y de las fichas con imagen |
+| Halo de acento | Gradiente radial turquesa al 12 % muy desenfocado detrás de un único elemento | Detrás del buscador o del marco de vista principal; máximo uno por pantalla; sin animación |
+| `shadow-glow` | Anillo turquesa al 45 % + halo de 32 px | Hover y foco de la tarjeta destacada del héroe |
+| Elevación al pasar | `translateY(-4px)` + `shadow-raised`, 300 ms `ease-out-quint` | Tarjetas de programa y marcos de vista enlazados |
+| Subrayado que se dibuja | Línea de 1,5 px que crece de 0 a 100 % en 320 ms | Navegación, enlaces de listas, índice de áreas |
+| Flecha que avanza | Desplazamiento de 4 px a la derecha | Enlaces "Ver todos" y filas enlazadas |
 
 Reglas:
-- Se animan solo `opacity`, `transform` (desplazamientos ≤ 8 px, escala ≥ 0.98) y colores.
-- Sin animaciones en bucle salvo el indicador de carga. Sin reproducción automática de video. Sin parallax, sin animaciones ligadas al desplazamiento, sin contadores animados.
-- **`prefers-reduced-motion: reduce`**: se eliminan desplazamientos y escalas, transiciones ≤ 1 ms o fundido de opacidad, skeleton estático, sin desplazamiento suave.
-- Nada parpadea más de tres veces por segundo (WCAG 2.3.1).
+- Toda superficie translúcida tiene fondo opaco de reemplazo cuando el navegador no admite `backdrop-filter` o el usuario pide `prefers-reduced-transparency: reduce` (implementado en las utilidades `glass` y `glass-header`).
+- El contraste del texto sobre una superficie translúcida se calcula con el peor fondo posible detrás (sección 3.4). En el encabezado solo se usan `fg` y `fg-accent`.
+- Sin brillos que recorren textos o tarjetas, sin bucles, sin carruseles automáticos, sin aparición ligada al desplazamiento (se excluyen esos efectos de Venti).
+- Degradados solo como velo de legibilidad y halo de acento; nunca en textos, botones ni bordes.
 
-## 11. Foco y teclado
+## 9. Elevación y capas
 
-- Anillo de foco: contorno de 2 px `focus-ring` con separación de 2 px, visible con `:focus-visible`. Sobre petróleo y sobre `bg-brand`, `focus-ring-inverse` (cian). Nunca `outline: none` sin reemplazo.
-- El elemento con foco no queda tapado por el encabezado fijo ni por toasts (WCAG 2.4.11): `scroll-padding-top` igual a la altura del encabezado.
-- Enlace "Saltar al contenido" como primer elemento enfocable de cada layout.
-- Orden de foco igual al orden visual.
+| Token | Uso |
+|---|---|
+| `shadow-card` | Anillo de 1 px `line` en tarjetas |
+| `shadow-raised` | Hover de tarjetas, marcos de vista |
+| `shadow-popover` | Menús, tooltips, toasts |
+| `shadow-dialog` | Diálogos y paneles laterales |
+| `overlay` | Detrás de diálogos (negro 70 % en oscuro; `night-950` 55 % en claro) con `blur(4px)` |
 
-## 12. Datos y contenido faltante
+Capas: base 0 · encabezado 10 · menú 20 · overlay 30 · diálogo 40 · toast 50.
 
-Regla general: nunca se inventa un dato. Lo que no existe se omite o se muestra explícitamente como no disponible.
+## 10. Iconografía
+
+Lucide (ISC, ya en dependencias), trazo 1.5 px, 16 / 20 / 24 px, `currentColor`. El ícono de la sección actual de la navegación toma `fg-accent`. Decorativos con `aria-hidden`. Sin candados ni escudos ornamentales.
+
+## 11. Movimiento
+
+| Token | Valor | Uso |
+|---|---|---|
+| `duration-120` | 120 ms | Color, foco |
+| `duration-180` | 180 ms | Menús, pestañas, acordeón |
+| `duration-300` | 300 ms | Elevación de tarjetas, subrayados |
+| `ease-standard` / `ease-exit` | `cubic-bezier(0.2, 0, 0, 1)` / `(0.4, 0, 1, 1)` | Entradas y salidas |
+| `ease-out-quint` | `cubic-bezier(0.22, 1, 0.36, 1)` | Elevación, subrayados, paneles |
+
+- Solo `opacity`, `transform` (≤ 4 px en hover, ≤ 32 px en paneles) y colores.
+- `prefers-reduced-motion: reduce`: transiciones y animaciones a 0,01 ms, sin desplazamientos (implementado en la base de `globals.css`).
+- Botón presionado: `translateY(1px)`; sin rotaciones.
+
+## 12. Foco y teclado
+
+- Contorno de 2 px `focus` con separación de 2 px en `:focus-visible` (base de `globals.css`). En tema oscuro, turquesa (10,98:1 sobre `canvas`); en claro, `accent-600` (5,93:1 sobre blanco). El cambio es automático por tema.
+- `scroll-padding-top` de 72 px para no tapar el foco con el encabezado.
+- "Saltar al contenido" como primer elemento enfocable.
+
+## 13. Datos y contenido faltante
 
 | Situación | Tratamiento |
 |---|---|
-| Campo opcional sin valor en una ficha | Se omite la fila completa en la vista pública. En administración, "Sin completar" en `text-muted` con enlace a editar. |
-| Dato numérico sin valor en una tabla | "—" con `aria-label="Sin dato"`. Un cero real se muestra como "0". |
-| Portada faltante (programa, noticia) | Portada tipográfica: fondo `bg-sunken`, título en `h4` y la retícula de líneas finas. No simula una foto. |
-| Foto de persona faltante | Avatar con iniciales del nombre real, `neutral-100` / `neutral-700`. |
-| Logo de institución en convenio sin autorización de uso | Nombre de la institución en texto `h4`; nunca un logo descargado sin autorización. |
-| Sección del sitio público sin contenido | La sección no se muestra y se quita de la navegación. Sin "próximamente" salvo aprobación (`CLAUDE.md` §8). |
-| Indicador sin datos todavía | "0" si el conteo real es cero; "—" con "Se calcula cuando haya actividad" si no aplica. |
-| Contenido de desarrollo | Prefijo visible `[PLACEHOLDER]`; nunca llega a producción. |
+| Campo opcional sin valor | Se omite la fila en la vista pública; "Sin completar" en administración |
+| Número sin valor | "—" con `aria-label="Sin dato"`; cero real como "0" |
+| Portada faltante | Portada tipográfica: `surface` con el título en `h3` y la retícula de líneas `line-subtle` |
+| Foto de persona faltante | Iniciales sobre `raised` |
+| Imagen del héroe faltante | Héroe tipográfico sobre `canvas` con el halo de acento; no se usa foto de banco de imágenes |
+| Captura del producto faltante | El marco de vista no se renderiza |
+| Sección sin contenido | No se muestra ni se enlaza |
+| Texto de desarrollo | Prefijo `[PLACEHOLDER]`; nunca llega a producción |
 
-## 13. Tokens para Tailwind
+## 14. Tokens implementados
 
-Formato de referencia para Tailwind CSS v4 (`@theme`). La ubicación del archivo la define `architect`; si se usa v3, los valores se trasladan a `theme.extend`. Este bloque no es todavía el archivo de tokens.
+El archivo `src/app/globals.css` contiene: reinicio de la paleta, sombras, radios, tamaños de texto y curvas por defecto de Tailwind; primitivos; tokens semánticos del tema oscuro en `@theme` y su reemplazo en `[data-theme='light']`; escala tipográfica con variantes mobile; contenedores; radios; sombras; desenfoques; curvas; fuentes (`font-sans`, `font-display`, `font-mono` sobre `--font-geist` y `--font-geist-mono`); utilidades `glass` y `glass-header` con sus reemplazos opacos; base mínima (fondo, texto, foco, selección, movimiento reducido).
 
-```css
-@theme {
-  --font-heading: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  --color-white: #ffffff;
-  --color-neutral-50: #f7f8f8;
-  --color-neutral-100: #eef0f0;
-  --color-neutral-200: #dde1e1;
-  --color-neutral-300: #c4c9cb;
-  --color-neutral-400: #9aa0a6;
-  --color-neutral-control: #7b8187;
-  --color-neutral-500: #6b7076;
-  --color-neutral-600: #54595f;
-  --color-neutral-700: #45494e;
-  --color-neutral-800: #383838;
-  --color-petrol-700: #1a4a4d;
-  --color-petrol-900: #043134;
-  --color-brand-50: #e9f4f1;
-  --color-brand-600: #05644f;
-  --color-brand-700: #044f3f;
-  --color-accent-300: #80ffff;
-  --color-accent-400: #00ffff;
-  --color-info-50: #eef2fc;
-  --color-info-600: #1f47b8;
-  --color-success-50: #edf7f0;
-  --color-success-600: #15803d;
-  --color-success-700: #166534;
-  --color-warning-50: #fef6e7;
-  --color-warning-600: #b45309;
-  --color-warning-700: #92400e;
-  --color-danger-50: #fdf0ef;
-  --color-danger-600: #b42318;
-  --color-danger-700: #912018;
-
-  --color-canvas: var(--color-white);
-  --color-subtle: var(--color-neutral-50);
-  --color-sunken: var(--color-neutral-100);
-  --color-inverse: var(--color-petrol-900);
-  --color-brand-surface: var(--color-brand-600);
-  --color-selected: var(--color-brand-50);
-  --color-fg: var(--color-neutral-800);
-  --color-fg-secondary: var(--color-neutral-600);
-  --color-fg-muted: var(--color-neutral-500);
-  --color-fg-disabled: var(--color-neutral-400);
-  --color-fg-inverse: var(--color-white);
-  --color-fg-inverse-secondary: var(--color-neutral-400);
-  --color-fg-on-brand-secondary: var(--color-brand-50);
-  --color-fg-accent: var(--color-accent-400);
-  --color-link: var(--color-brand-600);
-  --color-link-hover: var(--color-brand-700);
-  --color-link-inverse: var(--color-accent-400);
-  --color-line: var(--color-neutral-200);
-  --color-line-strong: var(--color-neutral-300);
-  --color-line-control: var(--color-neutral-control);
-  --color-line-inverse: var(--color-petrol-700);
-  --color-line-inverse-strong: var(--color-neutral-400);
-  --color-action: var(--color-brand-600);
-  --color-action-hover: var(--color-brand-700);
-  --color-action-inverse: var(--color-accent-400);
-  --color-action-inverse-hover: var(--color-accent-300);
-  --color-focus: var(--color-brand-600);
-  --color-focus-inverse: var(--color-accent-400);
-
-  --text-display: 3.5rem;
-  --text-display--line-height: 1.05;
-  --text-h1: 2.25rem;
-  --text-h1--line-height: 1.15;
-  --text-h2: 1.75rem;
-  --text-h2--line-height: 1.2;
-  --text-h3: 1.25rem;
-  --text-h3--line-height: 1.35;
-  --text-h4: 1.125rem;
-  --text-h4--line-height: 1.4;
-  --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.65;
-  --text-body: 1rem;
-  --text-body--line-height: 1.6;
-  --text-body-sm: 0.875rem;
-  --text-body-sm--line-height: 1.5;
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.45;
-  --text-overline: 0.75rem;
-  --text-overline--line-height: 1.4;
-
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-
-  --shadow-popover: 0 1px 2px rgb(4 49 52 / 0.06), 0 4px 12px rgb(4 49 52 / 0.08);
-  --shadow-dialog: 0 12px 32px rgb(4 49 52 / 0.16);
-
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-}
-```
-
-Reglas de uso para `frontend`:
-- En componentes se usan los tokens **semánticos** (`bg-subtle`, `text-fg-secondary`, `border-line-control`, `font-heading`), no los primitivos. Los primitivos quedan para casos documentados (estados semánticos y badges).
-- `accent-400` solo se aplica dentro de contenedores `bg-inverse` o `bg-brand-surface`. Revisión de código: cualquier uso de `text-fg-accent`, `text-link-inverse`, `bg-action-inverse` u `outline-focus-inverse` fuera de esos contenedores es un desvío.
-- Prohibidos los valores arbitrarios (`text-[15px]`, `bg-[#123456]`). Si falta un token, se pide a `ux-ui`.
-- Los tamaños mobile de `display` a `h2` se aplican con el prefijo responsive (`text-h2 md:text-h1`) desde los componentes de tipografía compartidos. Los encabezados usan `font-heading`; el resto hereda `font-sans`.
-- La paleta por defecto de Tailwind se desactiva o no se usa (decisión de `architect`).
-- Duraciones: `duration-120`, `duration-180`, `duration-240`.
+Reglas para `frontend`:
+- Solo tokens semánticos en componentes (`bg-surface`, `text-fg-secondary`, `border-line-control`). Prohibidos los valores arbitrarios y los colores primitivos fuera de casos documentados.
+- El tema se fija en el layout de cada entorno: sitio público sin atributo (oscuro); campus y administración con `data-theme="light"` en el contenedor raíz; placas de vista en la home con `data-theme="light"` anidado.
+- `frontend` debe definir en `next/font` las variables `--font-geist` y `--font-geist-mono`.

@@ -1,39 +1,31 @@
 import type { Metadata } from 'next'
-import { Roboto, Roboto_Mono, Work_Sans } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { institution } from '@/modules/site/content'
 import { getSiteUrl } from '@/shared/config/site-url'
 import './globals.css'
 
-const workSans = Work_Sans({
+const geist = Geist({
   subsets: ['latin'],
-  weight: ['500', '600'],
   display: 'swap',
-  variable: '--font-work-sans',
+  variable: '--font-geist',
 })
 
-const roboto = Roboto({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-roboto',
-})
-
-const robotoMono = Roboto_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-roboto-mono',
+  variable: '--font-geist-mono',
 })
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
-  title: { default: institution.siteName, template: `%s · ${institution.siteName}` },
+  title: { default: institution.name, template: `%s · ${institution.name}` },
   description: institution.description,
-  applicationName: institution.siteName,
+  applicationName: institution.name,
   openGraph: {
-    siteName: institution.siteName,
+    siteName: institution.name,
+    title: institution.name,
+    description: institution.description,
     locale: 'es_AR',
     type: 'website',
   },
@@ -41,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es" className={`${workSans.variable} ${roboto.variable} ${robotoMono.variable}`}>
+    <html lang="es" className={`${geist.variable} ${geistMono.variable}`}>
       <body>{children}</body>
     </html>
   )

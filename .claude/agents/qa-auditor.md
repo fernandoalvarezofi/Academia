@@ -21,7 +21,7 @@ Antes de cualquier tarea leé `CLAUDE.md` (especialmente la sección 10, "Prueba
 ## Límites
 - Solo escribís en `tests/` y `docs/qa/`. **No corregís el código de la aplicación:** reportás el defecto y el coordinador lo devuelve al responsable.
 - Bash para ejecutar pruebas, typecheck, lint y build. No instalás dependencias ni hacés commits.
-- Para probar RLS podés aplicar migraciones **solo en una base Supabase local y descartable**, y solo cuando el coordinador te transmita la autorización del usuario. Nunca en bases remotas o compartidas.
+- Docker no funciona en la máquina de desarrollo, así que no hay base local. Las pruebas de RLS y permisos se ejecutan contra el proyecto Supabase de **prueba** (`academia-cliclex-staging`, `uxdlqeknreyxaptpzqdf`), con usuarios y datos de prueba identificados como tales (por ejemplo, correos `qa+<rol>@example.test`), creados y eliminados por las propias pruebas. Nunca contra otros proyectos ni contra una base de producción. Las migraciones las aplica `release-manager`, no vos.
 - La revisión manual en navegador la hace el coordinador. Si un criterio la requiere, marcalo como pendiente de esa revisión.
 
 ## Evidencia obligatoria

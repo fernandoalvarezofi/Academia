@@ -10,7 +10,9 @@ Convenciones de este documento:
 - **Deshabilitado**: `text-fg-disabled`, fondo `bg-sunken`, borde `line`, cursor `not-allowed`, sin hover. Se prefiere no deshabilitar y explicar el motivo (ver Botón).
 - Todo elemento interactivo ejecuta una acción real; si la función no existe, el componente no se renderiza (`CLAUDE.md` §8).
 
-Índice: 1 Botón · 2 Enlace · 3 Campo de texto · 4 Área de texto · 5 Campo de contraseña · 6 Código de verificación (2FA) · 7 Select · 8 Combobox de búsqueda · 9 Checkbox · 10 Radio y opción de respuesta · 11 Switch · 12 Buscador · 13 Filtros · 14 Formulario · 15 Tabla de datos · 16 Lista descriptiva · 17 Paginación · 18 Encabezado del sitio público · 19 Barra lateral · 20 Migas de pan · 21 Pestañas · 22 Acordeón · 23 Temario del curso · 24 Menú desplegable · 25 Diálogo · 26 Diálogo de confirmación · 27 Panel lateral · 28 Toast · 29 Alerta en línea · 30 Badge de estado · 31 Reproductor de video · 32 Lista de materiales · 33 Barra de progreso · 34 Temporizador · 35 Carga de archivos · 36 Estado vacío · 37 Skeleton · 38 Indicador de carga · 39 Avatar · 40 Tarjeta de curso · 41 Indicador numérico · 42 Hilo de mensajes · 43 Tooltip · 44 Encabezado de página · 45 Pie de página · 46 Selector vertical con vista asociada · 47 Bloque de área · 48 Decisión sobre solicitud.
+Índice: 1 Botón · 2 Enlace · 3 Campo de texto · 4 Área de texto · 5 Campo de contraseña · 6 Código de verificación (2FA) · 7 Select · 8 Combobox de búsqueda · 9 Checkbox · 10 Radio y opción de respuesta · 11 Switch · 12 Buscador · 13 Filtros · 14 Formulario · 15 Tabla de datos · 16 Lista descriptiva · 17 Paginación · 18 Encabezado del sitio público · 19 Barra lateral · 20 Migas de pan · 21 Pestañas · 22 Acordeón · 23 Temario del curso · 24 Menú desplegable · 25 Diálogo · 26 Diálogo de confirmación · 27 Panel lateral · 28 Toast · 29 Alerta en línea · 30 Badge de estado · 31 Reproductor de video · 32 Lista de materiales · 33 Barra de progreso · 34 Temporizador · 35 Carga de archivos · 36 Estado vacío · 37 Skeleton · 38 Indicador de carga · 39 Avatar · 40 Tarjeta de curso · 41 Indicador numérico · 42 Hilo de mensajes · 43 Tooltip · 44 Encabezado de página · 45 Pie de página · 46 Marco de dispositivo · 47 Índice de áreas · 48 Decisión sobre solicitud · 49 Lista de filas con etiqueta · 50 Marco de vista.
+
+Temas: los valores de los tokens semánticos citados cambian con el tema del entorno (oscuro en el sitio público; claro de trabajo en campus y administración, `sistema-de-diseno.md` §2). Los componentes no tienen variantes por tema.
 
 ---
 
@@ -20,20 +22,20 @@ Convenciones de este documento:
 
 | Variante | Fondo / texto / borde | Uso |
 |---|---|---|
-| Primario | `action` / `fg-inverse` / sin borde | Una sola acción principal por vista o diálogo |
-| Secundario | `canvas` / `fg` / `line-strong` | Acciones alternativas |
+| Primario | `action` / `fg-on-action` / sin borde | Una sola acción principal por vista o diálogo. Turquesa con texto oscuro en tema oscuro; verde azulado profundo con texto blanco en tema claro |
+| Secundario | transparente / `fg` / anillo interno de 1 px `line-strong` | Acciones alternativas |
+| Claro | `inverse` / `fg-inverse` / sin borde | "Ingresar" en el encabezado del sitio público (como en Venti); no compite con el primario |
 | Terciario | transparente / `link` / sin borde | Acciones de baja jerarquía, en barras de herramientas |
-| Peligro | `danger-600` / `fg-inverse` / sin borde | Acciones destructivas o de alto impacto, solo dentro del diálogo de confirmación |
-| Peligro secundario | `canvas` / `danger-600` / `line-strong` | Disparador de una acción destructiva fuera del diálogo |
-| Primario inverso | `action-inverse` (cian) / `petrol-900` / sin borde | Acción principal sobre `bg-inverse` o `bg-brand-surface` (héroe, banda final). Nunca sobre fondos claros |
-| Secundario inverso | transparente / `fg-inverse` / `line-inverse-strong` sobre petróleo; borde `fg-inverse` sobre `bg-brand-surface` | Acción alternativa sobre superficies oscuras |
+| Peligro | `action-danger` / `fg-on-danger` / sin borde | Acciones destructivas o de alto impacto, solo dentro del diálogo de confirmación |
+| Peligro secundario | transparente / `status-danger-fg` / anillo `line-strong` | Disparador de una acción destructiva fuera del diálogo |
+
+Las variantes inversas anteriores se eliminan: el tema (oscuro o claro) resuelve los valores de cada variante. Forma: píldora (`radius-full`) en todos los tamaños.
 
 **Tamaños**: `sm` 32 px de alto (tablas y barras densas de administración), `md` 40 px (por defecto), `lg` 48 px (sitio público y acciones principales en mobile). Padding horizontal 12 / 16 / 20 px. Texto `label`. Ícono opcional de 16 o 20 px a la izquierda (acción) o derecha (navegación hacia adelante).
 
 **Estados**
-- Hover: primario `action-hover`; secundario fondo `subtle`; terciario subrayado; primario inverso `action-inverse-hover`; secundario inverso fondo `petrol-700` sobre petróleo y `brand-700` sobre verde. Transición `duration-fast`.
-- Activo: un paso más oscuro (primario `brand-700`); sin escala.
-- Foco de las variantes inversas: `focus-ring-inverse` (cian).
+- Hover: primario `action-hover`; secundario fondo `raised` y anillo `fg-secondary`; claro con opacidad 0,9; terciario subrayado. Transición `duration-120`.
+- Activo: `translateY(1px)`; sin rotación ni escala.
 - Carga: se reemplaza el ícono por el indicador de carga de 16 px, el texto cambia a gerundio si aporta ("Guardando…"), el ancho se conserva, `aria-busy="true"` y `aria-disabled="true"`; se bloquea el doble envío.
 - Deshabilitado: atributo `disabled` solo si el motivo es evidente en pantalla. Si no, el botón queda activo y al usarlo se explica qué falta (validación del formulario).
 
@@ -44,19 +46,19 @@ Convenciones de este documento:
 
 ## 2. Enlace
 
-- En texto corrido: `link`, subrayado permanente (`underline-offset-2`). Hover: `brand-700`. Visitado: sin cambio.
+- En texto corrido: `link`, subrayado permanente (`underline-offset-2`). Hover: `link-hover`. Visitado: sin cambio.
 - En navegación o listas: sin subrayado en reposo, subrayado en hover; deben distinguirse por posición y peso.
 - Externo (Zoom, Meet, enlaces de materiales): ícono de salida y texto oculto "(se abre en otra pestaña)" cuando abre una pestaña nueva; `rel="noopener noreferrer"`.
-- Sobre tinta: `link-inverse`.
+- En navegación y filas enlazadas: subrayado de 1,5 px que se dibuja al pasar y flecha que avanza 4 px (`sistema-de-diseno.md` §8).
 
 ## 3. Campo de texto
 
 **Anatomía**: etiqueta (siempre visible, encima) · indicador de obligatorio u opcional · campo · texto de ayuda · mensaje de error.
 
-**Medidas**: alto 40 px (44 px en mobile), padding 12 px, `radius-md`, borde `line-control`, fondo `canvas`, texto `body`.
+**Medidas**: alto 44 px (48 px en mobile), padding 14 px, `radius-md`, borde `line-control`, fondo `surface`, texto `body`.
 
 **Estados**
-- Hover: borde `neutral-500`.
+- Hover: borde `fg-muted`.
 - Foco: anillo de foco; el borde se mantiene.
 - Error: borde `danger-600`, ícono de alerta y mensaje en `danger-600` `body-sm` debajo, que dice qué corregir ("Ingresá un correo con el formato nombre@dominio.com").
 - Deshabilitado: ver convenciones. Solo lectura: fondo `sunken`, sin borde de control, texto `fg`.
@@ -107,7 +109,7 @@ Uso: elegir alumno, docente o curso en formularios de administración (inscripci
 ## 10. Radio y opción de respuesta
 
 - Radio estándar: círculo de 18 px, borde `line-control`, punto `action` al marcar. Grupos en `<fieldset>` con `<legend>`.
-- **Opción de respuesta de cuestionario** (opción múltiple y verdadero/falso): fila completa clickeable de alto mínimo 48 px, borde `line`, `radius-md`, radio nativo visible a la izquierda. Seleccionada: fondo `selected`, borde `brand-600`. La pregunta es la `<legend>`.
+- **Opción de respuesta de cuestionario** (opción múltiple y verdadero/falso): fila completa clickeable de alto mínimo 48 px, borde `line`, `radius-md`, radio nativo visible a la izquierda. Seleccionada: fondo `selected`, borde `focus`. La pregunta es la `<legend>`.
 - En la revisión del resultado (si la configuración del cuestionario permite mostrarla; a confirmar con `product-analyst`): correcta con ícono y texto "Correcta" en `success-700`; incorrecta con ícono y texto "Incorrecta" en `danger-600`. Nunca solo color.
 
 ## 11. Switch
@@ -157,22 +159,23 @@ Uso: administración (usuarios, cursos, inscripciones, reportes, registro de acc
 
 ## 17. Paginación
 
-- `<nav aria-label="Paginación">` con Anterior, números (con elipsis cuando hay más de 7 páginas), Siguiente. Página actual con `aria-current="page"`, fondo `selected`, texto `brand-700`.
+- `<nav aria-label="Paginación">` con Anterior, números (con elipsis cuando hay más de 7 páginas), Siguiente. Página actual con `aria-current="page"`, fondo `selected`, texto `fg-accent`.
 - Texto de contexto: "Mostrando 21–40 de 132".
 - Mobile: solo Anterior, "Página 2 de 7" y Siguiente.
 - En administración, selector de tamaño de página (20, 50, 100) si `architect` lo admite. Paginación en el servidor (`CLAUDE.md` §5) y reflejada en la URL.
 
 ## 18. Encabezado del sitio público
 
-- Alto 64 px (mobile 56). Fondo `canvas` con separador inferior `line` al desplazar. Fijo.
+- Alto 64 px (mobile 56). Fijo, superficie `glass-header` (translúcida con desenfoque y reemplazo opaco), separador inferior `line-subtle`. Solo texto `fg` y `fg-accent` (contraste en el peor caso).
 - Izquierda: espacio para el logotipo (provisionalmente, el nombre de la academia en texto `h4`; ver DV-01). Centro o derecha: navegación principal (enlaces de las secciones que tengan contenido). Derecha: "Ingresar" (secundario) o, con sesión, "Ir al campus" o "Ir a administración" según el rol.
-- Página actual con `aria-current="page"` e indicador inferior de 2 px `brand-600`.
+- Página actual con `aria-current="page"`: texto `fg` 600, subrayado de 2 px `fg-accent` e ícono o chevron en `fg-accent`. Hover: subrayado de 1,5 px que se dibuja.
+- Izquierda: "Academia de Ciberseguridad" (Geist 700) con punto final en `fg-accent`. Derecha: separador vertical `line`, "Ingresar" en variante clara del botón.
 - Mobile y tablet: botón de menú (`aria-expanded`, `aria-controls`) que abre un panel a pantalla completa con la navegación en `h3`; el foco queda atrapado en el panel y Escape lo cierra.
-- Contenido y menús desplegables del portal ampliado: `entornos-y-pantallas.md` §2.2. Variante sobre la cabecera de la home: fondo `bg-inverse`, texto `fg-inverse`, foco `focus-ring-inverse`, acciones en variantes inversas del botón; al pasar la cabecera, vuelve a la variante `canvas` (`home.md` H-00).
+- Contenido y menús desplegables del portal ampliado: `entornos-y-pantallas.md` §2.2. Panel móvil: `glass` a pantalla completa sobre `overlay`.
 
 ## 19. Barra lateral (campus y administración)
 
-- Desktop: 248 px fija, fondo `canvas`, separador derecho `line`. Ítems de 40 px, ícono de 20 px más texto `label`. Activo: fondo `selected`, texto `brand-700`, indicador izquierdo de 2 px, `aria-current="page"`. Grupos con `overline`.
+- Desktop: 248 px fija, fondo `canvas`, separador derecho `line`. Ítems de 40 px, ícono de 20 px más texto `label`. Activo: fondo `selected`, texto `fg-accent`, indicador izquierdo de 2 px `fg-accent`, `aria-current="page"`. Grupos con `overline`.
 - Pie de la barra: usuario (avatar, nombre, rol) con menú (Mi perfil, Cerrar sesión).
 - Contador de no leídos en "Mensajes": badge numérico con texto oculto ("3 sin leer").
 - Tablet: colapsable a 64 px solo con íconos y tooltips; el estado se recuerda.
@@ -186,7 +189,7 @@ Uso: administración (usuarios, cursos, inscripciones, reportes, registro de acc
 ## 21. Pestañas
 
 - Patrón ARIA "tabs" (`tablist`, `tab`, `tabpanel`), flechas izquierda/derecha para moverse, activación manual con Enter si el panel carga datos.
-- Estilo editorial: texto `label`, indicador inferior de 2 px `brand-600` en la activa, separador `line` en todo el ancho. Sin pestañas tipo "píldora".
+- Estilo editorial: texto `label`, indicador inferior de 2 px `fg-accent` en la activa, separador `line` en todo el ancho. Sin pestañas tipo "píldora".
 - Si cada pestaña es una URL distinta (p. ej., secciones del editor de curso), se implementan como navegación con `aria-current`, no como `tablist`.
 - Mobile: desplazamiento horizontal con la pestaña activa visible.
 
@@ -200,7 +203,7 @@ Uso: preguntas frecuentes, módulos del curso.
 
 Uso: campus (vista del curso y barra lateral de la lección) y ficha pública del curso (sin estados de avance).
 - Módulos como acordeón; lecciones como lista ordenada con: número en `overline`, título, tipo (ícono + texto: Video, PDF, Documento, Presentación, Imagen, Enlace, Cuestionario), duración si existe.
-- Estado de avance por lección en el campus: Sin iniciar (círculo vacío), En curso (círculo a medias, `brand-600`), Completada (tilde `success-600`). El estado se expone en texto oculto: "Completada".
+- Estado de avance por lección en el campus: Sin iniciar (círculo vacío), En curso (círculo a medias, `fg-accent`), Completada (tilde `status-success-icon`). El estado se expone en texto oculto: "Completada".
 - Lección actual: fondo `selected`, `aria-current="step"`.
 - Encabezado de cada módulo: "3 de 5 lecciones completadas".
 - No hay bloqueo secuencial de lecciones en Fase 1 (no figura en la Propuesta §04); no se diseñan candados de progreso.
@@ -208,7 +211,7 @@ Uso: campus (vista del curso y barra lateral de la lección) y ficha pública de
 
 ## 24. Menú desplegable
 
-Patrón ARIA "menu button". `shadow-popover`, `radius-md`, ítems de 36 px, ancho mínimo 180 px. Ítem destructivo en `danger-600` y separado por una línea. Escape cierra y devuelve el foco al disparador.
+Patrón ARIA "menu button". `shadow-popover`, `radius-md`, ítems de 36 px, ancho mínimo 180 px. Fondo `raised`. Ítem destructivo en `status-danger-fg` y separado por una línea. Escape cierra y devuelve el foco al disparador.
 
 ## 25. Diálogo
 
@@ -264,17 +267,18 @@ Variantes: información, éxito, advertencia, error. Fondo `status-*-bg`, borde 
 | Cuenta de alumno (origen) | Registro público / Alta por administración | Neutro (con texto) |
 | Historial (curso o programa) | En curso / Aprobado / Acceso finalizado | Información / Éxito / Neutro |
 
-- Badge numérico (contadores): círculo mínimo 20 px, fondo `brand-600`, texto blanco, con texto oculto descriptivo.
+- Badge numérico (contadores): círculo mínimo 20 px, fondo `action`, texto `fg-on-action`, con texto oculto descriptivo.
+- Sobre imágenes (tipo de programa en portada): chip `glass` con texto `fg` en `overline`.
 
 ## 31. Reproductor de video embebido
 
 Uso: lecciones de video del campus, con Bunny Stream (Propuesta §04 y §08).
-- Contenedor 16:9 (`aspect-video`), `radius-lg`, fondo `inverse`, ancho del contenido principal de la lección. El reproductor es el `iframe` oficial de Bunny Stream con el enlace firmado provisto por el servidor; no se construye un reproductor propio.
+- Contenedor 16:9 (`aspect-video`), `radius-lg`, fondo `media`, ancho del contenido principal de la lección. El reproductor es el `iframe` oficial de Bunny Stream con el enlace firmado provisto por el servidor; no se construye un reproductor propio.
 - `iframe` con `title="Video: {título de la lección}"`, `allow` y `allowfullscreen` según la documentación de Bunny; sin reproducción automática.
-- Color de acento de los controles configurado en el panel de Bunny con `brand-600` (si el servicio lo permite); los controles internos y su accesibilidad dependen del proveedor y se verifican en QA.
+- Color de acento de los controles configurado en el panel de Bunny con `accent-400` (si el servicio lo permite; sobre el fondo negro del reproductor da 10,98:1 o más); los controles internos y su accesibilidad dependen del proveedor y se verifican en QA.
 - Estados:
-  - Carga: bloque `inverse` 16:9 con indicador de carga centrado y texto "Cargando video".
-  - Error de enlace vencido o reproducción: bloque `inverse` con ícono, "No se pudo cargar el video." y botón "Volver a cargar" (pide un enlace nuevo al servidor). Sin detalles técnicos.
+  - Carga: bloque `media` 16:9 con indicador de carga centrado y texto "Cargando video".
+  - Error de enlace vencido o reproducción: bloque `media` con texto `night-50` y ícono, "No se pudo cargar el video." y botón "Volver a cargar" (pide un enlace nuevo al servidor). Sin detalles técnicos.
   - Video en procesamiento (recién subido): "El video se está procesando. Volvé a intentar en unos minutos." Solo visible para docentes y administradores en la vista previa.
 - Debajo del reproductor: título de la lección (`h1` de la página), acciones "Marcar como completada" (si el avance no es automático; regla a definir por `architect` y `product-analyst`) y "Consultar al docente".
 - Mobile: ancho completo de borde a borde, sin radio.
@@ -287,7 +291,7 @@ Uso: lecciones de video del campus, con Bunny Stream (Propuesta §04 y §08).
 
 ## 33. Barra de progreso
 
-- Pista de 6 px, `radius-full`, `neutral-200`; relleno `brand-600`; completo al 100 % en `success-600`.
+- Pista de 6 px, `radius-full`, `line`; relleno `action`; completo al 100 % en `status-success-icon`.
 - Siempre con texto: "45 % completado" o "9 de 20 lecciones". Elemento `<progress>` nativo o `role="progressbar"` con `aria-valuenow`, `aria-valuemin`, `aria-valuemax` y `aria-label`.
 - Variante de carga de archivo: indeterminada si no hay porcentaje (animación desactivada con movimiento reducido).
 
@@ -312,7 +316,7 @@ Uso: lecciones de video del campus, con Bunny Stream (Propuesta §04 y §08).
 
 ## 37. Skeleton
 
-- Bloques `neutral-100` con `radius-sm` que replican la estructura real (líneas de texto, miniaturas, filas). Brillo con desplazamiento de opacidad de 1,5 s; estático con movimiento reducido.
+- Bloques `raised` (tema oscuro) o `sunken` (tema claro) con `radius-sm` que replican la estructura real (líneas de texto, miniaturas, filas). Brillo con desplazamiento de opacidad de 1,5 s; estático con movimiento reducido.
 - El contenedor tiene `aria-busy="true"` y un texto oculto "Cargando {qué}".
 - Solo cuando la carga supera ~300 ms (evitar destellos). Se usa con `loading.tsx` y `Suspense` de Next.js según `architect`.
 
@@ -322,24 +326,24 @@ Círculo de 16 / 20 / 24 px con trazo 2 px `currentColor`, rotación continua (c
 
 ## 39. Avatar
 
-Círculo 32 / 40 / 96 px. Foto real con `alt` (nombre) o iniciales del nombre real (`neutral-100` / `neutral-700`). Nunca fotos de stock. Si acompaña al nombre visible, `alt=""`.
+Círculo 32 / 40 / 96 px. Foto real con `alt` (nombre) o iniciales del nombre real (fondo `raised` o `sunken`, texto `fg-secondary`, Geist 700). Nunca fotos de stock. Si acompaña al nombre visible, `alt=""`.
 
 ## 40. Tarjeta de curso
 
 Uso: catálogo público y "Mis cursos" del campus. Es la única tarjeta del sistema.
-- Fondo `canvas`, borde `line`, `radius-lg`, sin sombra. Portada 16:9 arriba (o portada tipográfica si falta). Contenido: `overline` con categoría si existe, título `h4` (es el enlace; toda la tarjeta es clickeable vía pseudo-elemento, sin anidar enlaces), una línea de descripción, metadatos reales disponibles.
+- Fondo `surface`, `shadow-card` (anillo `line`), `radius-lg`. Portada 16:9 arriba (o portada tipográfica si falta). Contenido: `overline` con categoría si existe, título `h4` (es el enlace; toda la tarjeta es clickeable vía pseudo-elemento, sin anidar enlaces), una línea de descripción, metadatos reales disponibles.
 - Campus: agrega barra de progreso y acción "Continuar" / "Comenzar".
-- Hover: borde `neutral-300` y subrayado del título. Sin elevación.
+- Hover y foco: elevación de 4 px con `shadow-raised` y subrayado del título (300 ms `ease-out-quint`; sin desplazamiento con movimiento reducido). En el campus (tema claro), solo subrayado y anillo `line-strong`.
 - Grilla: 1 columna en mobile, 2 en tablet, 3 en desktop (catálogo con filtros: 3 en `xl`, 2 en `lg`).
 
 **Variante programa** (listados de programas, páginas de área, P-10):
 - Misma estructura. `overline` con tipo y área ("DIPLOMATURA · PROTECCIÓN DE DATOS PERSONALES"; con varias áreas, la primera y "+1"). Título `h4`, resumen de una línea, metadatos en `font-mono` `caption` separados por " · " (cantidad de cursos, duración, modalidad: solo los cargados). Badge de oferta abajo (componente 30: "Inscripción abierta" / "Inscripción cerrada").
 - Sin precios ni aranceles (Propuesta §12).
 
-**Variante compacta inversa** (héroe de la home, `home.md` H-01):
-- Sobre `bg-inverse`, sin borde ni fondo propio. Portada 4:3 `radius-lg` (portada tipográfica sobre `petrol-700` si falta). Chip de duración sobre la portada, abajo a la izquierda: `font-mono` `caption`, fondo `petrol-900`, texto `fg-inverse`, `radius-sm`, solo si hay dato. Sin ícono de reproducción.
-- `overline` en `fg-accent` con el tipo, título `h4` en `fg-inverse`, docente o coordinación en `body-sm` `fg-inverse-secondary`.
-- Hover: subrayado del título. Foco: `focus-ring-inverse` alrededor de la tarjeta.
+**Variante compacta** (héroe de la home, `home.md` H-01):
+- Ancho `clamp(8.5rem, 16vw, 11.5rem)`, portada 4:5 `radius-md` con anillo `line` y sombra `shadow-raised`. Portada tipográfica sobre `surface` si falta.
+- Chip `glass` con el tipo arriba a la izquierda sobre la portada; título `h4` y fecha de inicio (Geist Mono `caption`, si existe) debajo de la portada. Sin ícono de reproducción.
+- Hover y foco: elevación de 4 px; la primera tarjeta suma `shadow-glow`.
 
 ## 41. Indicador numérico
 
@@ -358,7 +362,7 @@ Uso: mensajería alumno–docente y administrador–usuario (Propuesta §04, "Me
 
 ## 43. Tooltip
 
-Texto `caption`, fondo `bg-inverse` (`petrol-900`), texto `fg-inverse` (14,06:1), `radius-sm`, `shadow-popover`. Aparece con hover y foco, se cierra con Escape, se puede pasar el puntero sobre él sin que desaparezca (WCAG 1.4.13). Solo información complementaria; nunca contenido esencial ni en mobile como único medio.
+Texto `caption`, fondo `inverse`, texto `fg-inverse` (17,25:1 en tema oscuro; 18,34:1 en claro), `radius-sm`, `shadow-popover`. Aparece con hover y foco, se cierra con Escape, se puede pasar el puntero sobre él sin que desaparezca (WCAG 1.4.13). Solo información complementaria; nunca contenido esencial ni en mobile como único medio.
 
 ## 44. Encabezado de página
 
@@ -366,28 +370,23 @@ Para campus y administración: migas de pan (si aplica), `h1`, descripción opci
 
 ## 45. Pie de página
 
-Sitio público: banda `inverse`, columnas de enlaces (secciones existentes, contacto, validación de certificados, páginas legales si existen), nombre de la academia y año. Columnas del portal ampliado en `home.md` H-08; en mobile, cada columna es un acordeón (componente 22) con estilos inversos. Campus y administración: sin pie, o una línea mínima con enlaces legales si existen.
+Sitio público: fondo `canvas` con línea superior `line`, columnas de enlaces (secciones existentes, validación de certificados, páginas legales si existen), nombre de la academia con punto de acento y año. Columnas del portal ampliado en `home.md` H-12; en mobile, cada columna es un acordeón (componente 22). Campus y administración: sin pie, o una línea mínima con enlaces legales si existen.
 
-## 46. Selector vertical con vista asociada
+## 46. Marco de dispositivo
 
-Uso: sección de experiencia del campus en la home (`home.md` H-02).
-- Patrón ARIA "tabs" con `aria-orientation="vertical"`: flechas arriba/abajo mueven el foco, Inicio/Fin al primero y al último, Enter o Espacio activan (activación manual). Un `tabpanel` con la captura y otro bloque con el texto, ambos vinculados a la pestaña activa.
-- Pestaña inactiva: bloque `bg-sunken`, `radius-lg`, alto 64 px, `overline` en `fg-secondary`. Hover: `overline` en `fg`.
-- Pestaña activa: bloque `bg-brand-surface`, alto según contenido, `overline` en `fg-accent` (5,69:1) y titular `h3` en `fg-inverse`. Foco: `focus-ring-inverse` en la activa, `focus-ring` en las inactivas.
-- Captura: marco `bg-inverse` con padding 8 px, borde `line`, `radius-lg`, imagen 16:10 con `alt`; leyenda `caption` debajo. Cambio con fundido `duration-base` (inmediato con movimiento reducido).
-- Sin rotación automática ni activación por desplazamiento.
-- Tablet: el `tablist` pasa a horizontal (flechas izquierda/derecha) sobre la captura.
-- Mobile: no se renderiza como pestañas; los ítems se muestran en secuencia con todo su contenido.
-- Sin captura disponible: solo selector y texto.
+Reemplaza al selector vertical (la home ya no lo usa). Uso: captura del campus en un teléfono o una notebook (`home.md` H-05).
+- Teléfono: proporción 9:19,5, `radius-xl`, borde de 1 px `line-strong` sobre `raised`, isla superior de 28 × 8 px, sombra `shadow-raised`. Notebook: pantalla 16:10 con `radius-lg` y base de 6 px `raised`.
+- Dentro, la captura real en tema claro con `alt` que describe la pantalla. Leyenda `caption` `fg-muted` debajo: "Vista de la plataforma con datos de demostración."
+- Sin captura aprobada, el componente no se renderiza.
 
-## 47. Bloque de área
+## 47. Índice de áreas
 
-Uso: áreas temáticas en la home (`home.md` H-03) y, en tamaño reducido, encabezado de la página de área.
-- Un único `<a>` que envuelve el bloque y su línea inferior; nombre accesible "{Área}, {n} programas".
-- Bloque `radius-lg`, proporción 4:3 (mobile 1:1), sin borde ni sombra. Tono `bg-inverse` o `bg-sunken`, alternado en damero por posición.
-- Contenido: índice de dos dígitos en `font-mono` tamaño `h3` (`fg-accent` sobre petróleo, `fg-secondary` sobre gris), retícula de fondo (`line-inverse` o `line`, opacidad 0,5) y nombre del área en `h3` (mobile `h4`) abajo a la izquierda.
-- Debajo del bloque: cantidad real de programas en `body-sm` `fg-secondary` y flecha de 16 px.
-- Hover: subrayado del nombre y retícula a opacidad 1. Foco: `focus-ring` por fuera del bloque.
+Reemplaza al bloque de área. Uso: franja de áreas de la home (`home.md` H-02) y encabezado de la página de área (variante de un solo elemento, sin enlace).
+- `nav aria-label="Áreas"` con lista de enlaces separados por líneas verticales `line`, sobre `surface` con líneas superior e inferior.
+- Cada enlace: índice "01" en Geist Mono `caption` `fg-muted` elevado 0,9 em, nombre en Geist 700 a `clamp(1.9rem, 4vw, 3rem)`, tracking -0.04em, cantidad real en `caption` `fg-muted`; padding 24 × 28 px. Nombre accesible "{Área}, {n} programas".
+- Hover y foco: nombre `fg` pleno, subrayado que se dibuja, cantidad en `fg-accent`, flecha de 18 px en `fg-accent` que entra desde abajo a la izquierda, fondo blanco al 4 %.
+- Desborde: desplazamiento horizontal manual con ajuste por elemento y fundido en los bordes; el foco desplaza el elemento a la vista. Nunca en bucle automático.
+- Mobile: lista vertical con filas separadas por `line`.
 - Un área oculta o sin oferta publicada no se renderiza.
 
 ## 48. Decisión sobre solicitud
@@ -401,6 +400,22 @@ Uso: aprobación y rechazo de solicitudes de inscripción en administración (AD
 - Error: alerta en el diálogo conservando el motivo escrito.
 
 ---
+
+## 49. Lista de filas con etiqueta
+
+Uso: características en la home (H-05, H-06, H-07, H-08) y fichas públicas.
+- `dl` (o `ul` si no hay etiqueta) con línea `line` arriba y entre filas; padding vertical 20 px.
+- Columna de etiqueta de 140 px (D y T): `overline` en Geist Mono, `fg-muted`. Columna de contenido: título `h4` `fg` y texto `body-sm` `fg-secondary`.
+- Variante simple: sin etiqueta, solo texto `body` `fg` por fila (viñetas de H-06).
+- Mobile: la etiqueta pasa arriba del título.
+- Filas no interactivas salvo que contengan un enlace explícito.
+
+## 50. Marco de vista
+
+Uso: capturas de pantallas del campus o la administración en la home (H-06, H-07).
+- Placa `data-theme="light"` (`surface` claro), `radius-lg`, `shadow-raised`. Barra superior de 40 px con `overline` del nombre de la vista en `fg` y ruta en Geist Mono `caption` `fg-muted` (por ejemplo, `/campus/…/leccion`), separada por `line`.
+- Contenido: captura real con `alt`. Pie de 32 px con la leyenda "Vista de la plataforma con datos de demostración." en Geist Mono `caption` `fg-muted`.
+- Sin captura aprobada, el componente no se renderiza. No se usan maquetas dibujadas que simulen datos.
 
 ## Reglas transversales de accesibilidad
 

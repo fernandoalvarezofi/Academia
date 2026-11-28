@@ -140,6 +140,7 @@ Además:
   5. El coordinador lo revisó manualmente en el navegador, incluyendo estados de error y vacío, y en mobile.
   6. No deja botones muertos, datos ficticios ni funcionalidades simuladas.
 - Si una prueba falla, se informa tal cual. No se declara terminado algo que no fue verificado.
+- Docker no funciona en la máquina de desarrollo (decisión del usuario del 28/11/2026): las pruebas de RLS y permisos corren contra el proyecto Supabase de prueba, con usuarios y datos de prueba identificados como tales, nunca contra producción.
 
 ## 11. Documentación
 
@@ -181,7 +182,7 @@ Además:
 
 ### Publicación continua
 
-- Repositorio `fernandoalvarezofi/Academia` (rama `main`), conectado al proyecto de Vercel `academia-cliclex`: cada push a `main` despliega.
+- Repositorio `fernandoalvarezofi/Academia` (rama `main`), conectado al proyecto de Vercel `academia-ciberseguridad` (https://academia-ciberseguridad.vercel.app): cada push a `main` despliega.
 - Base de prueba: Supabase `academia-cliclex-staging` (`uxdlqeknreyxaptpzqdf`, `sa-east-1`). No hay base de producción todavía.
 - Todo trabajo aprobado por el director (y por QA cuando corresponde) lo publica `release-manager`, con verificación previa. El usuario autorizó la publicación continua y los commits el 28/11/2026.
 - Lo publicado es un entorno de prueba: los datos institucionales relevados no se cargan como reales sin confirmación de la institución.

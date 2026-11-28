@@ -1,251 +1,178 @@
 # Home del sitio público (P-01)
 
-> **PROVISIONAL** en lo visual (identidad Cliclex relevada, DV-13 a DV-15). Reemplaza la jerarquía de P-01 en `entornos-y-pantallas.md` §2. Tokens en `sistema-de-diseno.md`; componentes citados como "componente N" de `componentes.md`.
+> **PROVISIONAL.** Reemplaza la versión anterior (identidad Cliclex y ritmo de bloques de color). Lenguaje visual: Venti (lintick.com), producto del responsable (DV-21). Contenido y estructura: Propuesta v1.1 §01 a §05 y §09, y ADR 0008. Se conservan los patrones de la referencia educativa anterior que siguen siendo válidos (vista previa de oferta en el héroe, capturas del producto, áreas navegables, clases en vivo, llamado final, pie completo). Nombre provisional: "Academia de Ciberseguridad" (DP-01). Tokens en `sistema-de-diseno.md`; componentes citados como "componente N" de `componentes.md`.
 
-## 1. Origen y criterio
+## 1. Mapa de la home
 
-El responsable pidió que la home "quede igual" a una grabación de la home de Platzi, "adaptada a nuestro proyecto". Interpretación aplicada:
+| # | Sección | Qué comunica | Justificación en la Propuesta | Patrón de Venti adaptado |
+|---|---|---|---|---|
+| H-00 | Encabezado | Acceso a las secciones del portal | §03 (sitio público); RF-INS-01 | Encabezado translúcido con desenfoque y "Ingresar" como botón claro |
+| H-01 | Héroe | Qué es la academia, acción principal, oferta con inscripción abierta | §01 (plataforma propia, oferta formativa), §04 (sitio público y catálogo), ADR 0008 | Héroe a sangre con imagen oscurecida, nombre gigante con punto de acento, bajada y tarjeta de oferta |
+| H-02 | Índice de áreas | Áreas temáticas navegables | §04 (catálogo con filtros); RF-ARE-02 | Franja de categorías con nombres grandes, índice monoespaciado y cantidad real (sin desplazamiento automático) |
+| H-03 | Buscador y oferta | Buscar y ver programas y cursos | §04 (catálogo con búsqueda; ficha de cada curso), ADR 0008 (programas, diplomaturas, especializaciones, cursos, seminarios) | Buscador de vidrio y "Próximos eventos": encabezado con `overline`, línea y grilla de tarjetas oscuras |
+| H-04 | Cuatro entornos | Plataforma integral: sitio, campus, administración y entorno práctico en etapa posterior | §01 ("cuatro entornos integrados"), §03 | "Todo en una sola plataforma": titular centrado y tres o cuatro tarjetas oscuras de borde fino |
+| H-05 | Campus | Progreso, retomar donde dejaste, materiales, evaluaciones, mensajería | §03 (campus), §04 (campus del alumno, evaluaciones, mensajería interna) | "Comprá. Mostrá. Listo.": maqueta de dispositivo a la izquierda y lista de filas con etiqueta monoespaciada |
+| H-06 | Clases | Clases grabadas con calidad adaptable y protegidas; clases en vivo por Zoom o Meet; grabación como lección | §04 (video y clases en vivo), §12 (sin transmisión ni calendario propios) | Bloque alternado: texto con viñetas en filas y marco de vista del panel |
+| H-07 | Certificados verificables | Emisión automática, código único, validación pública | §04 (certificados) | Bloque alternado con marco de vista y formulario funcional |
+| H-08 | Seguridad | La plataforma como carta de presentación | §09 | Lista de filas con etiqueta monoespaciada |
+| H-09 | Cuerpo docente | Docentes reales | §03 (instructores), §04 (sitio público) | Encabezado de sección con línea y fila de personas |
+| H-10 | Noticias e investigaciones | Actividad institucional | ADR 0008 (RF-PUB) | Lista de filas con fecha monoespaciada |
+| H-11 | Llamado final | Inscripción | ADR 0008 (RF-SOL), §12 (sin pagos) | Titular pesado con frase en acento y botón |
+| H-12 | Pie | Mapa del portal | §03, §04, RF-INS-01 | Pie negro con columnas |
 
-- **Se reproduce:** estructura, orden de secciones, ritmo de bandas y bloques, jerarquía tipográfica (titular grande a la izquierda, contenido de producto a la derecha), densidad y patrones de interacción.
-- **No se copia:** logotipo, paleta, ilustraciones, mascota, fotografías, textos ni nombres de secciones. Se usa la identidad provisional de Cliclex.
-- **Se excluye:** lo que está fuera de alcance (Propuesta §12), lo que es Fase 2 o 3 (Propuesta §04 y §05) y lo que exigiría datos que no existen (`CLAUDE.md` §8).
+Fuera de la home por alcance (§12 y §05): precios, planes, checkout, apps nativas o botones de tiendas, laboratorios o CTF presentados como disponibles, calendario de clases, comunidad o foros, testimonios y métricas sin respaldo.
 
-### 1.1 Mapa de la referencia
+## 2. Ritmo y reglas de la página
 
-| # | Sección de la referencia | Tratamiento | Sección propia |
-|---|---|---|---|
-| 0 | Banner fijo de oferta con precio y cuenta regresiva | **Excluida** (pagos y comercialización, §12) | — |
-| 1 | Encabezado con logotipo, enlaces, "Empresas" y "Acceder" | Adaptada | H-00 |
-| 2 | Héroe: titular con palabras destacadas, bajada, alta de cuenta con Google o correo; a la derecha, grilla 2×2 de clases con docente y duración | Adaptada (sin formulario de alta embebido ni acceso con Google) | H-01 |
-| 3 | Testimonios de estudiantes en carrusel con video | **Excluida** (no hay testimonios reales; ver 1.2) | — |
-| 4 | Beneficios: selector vertical de bloques de color, captura del producto al centro, texto a la derecha | Adaptada | H-02 |
-| 5 | Escuelas: carrusel de bloques ilustrados con nombre y flecha | Adaptada como áreas (seis ejes de acción) | H-03 |
-| 6 | Comunidad: titular centrado con collage de fotos que aparece al desplazar; tarjetas inclinadas de retos y eventos en vivo | Adaptada como acompañamiento docente y clases en vivo, sin collage, sin retos, sin inclinación | H-04 |
-| 6b | (Flujo de actividad de la comunidad) | Adaptada como últimas noticias e investigaciones | H-05 |
-| 7 | Metas: titular centrado rodeado de globos de texto animados | Adaptada con etiquetas estáticas | H-06 |
-| 8 | Llamado final con titular y botón | Adaptada | H-07 |
-| 9 | Planes y precios con selector Personas / Empresas | **Excluida** (§12) | — |
-| 10 | Pie con logotipo, escuelas desplegables, comunidad, recursos, soporte y legal | Adaptado | H-08 |
-| — | Botón flotante de WhatsApp | **Excluido** (no previsto en el alcance) | — |
-
-### 1.2 Exclusiones y motivo
-
-| Elemento | Motivo | Se reconsidera si |
-|---|---|---|
-| Banner de precios y cuenta regresiva | Pagos fuera de alcance (§12); urgencia artificial | Nunca en Fase 1 |
-| Planes y precios | §12 | Nunca en Fase 1 |
-| Botón flotante de WhatsApp | No previsto; requiere número y atención institucional | La institución lo pide y se aprueba como cambio de alcance |
-| Testimonios / historias de éxito | `CLAUDE.md` §8; no hay testimonios reales con consentimiento | La institución entrega testimonios reales con autorización escrita y se aprueba la sección |
-| Formulario de alta embebido en el héroe y acceso con Google | Crear cuenta no habilita cursos (la inscripción la gestiona la institución); el acceso social no está en el stack de autenticación aprobado | Se aprueba acceso social como dependencia |
-| Retos | Gamificación (Fase 2) y CTF (Fase 3) | Fase 2/3 |
-| Collage de fotos de comunidad, foros | Comunidad y foros son Fase 2; no hay fotos reales | Fase 2 con material real |
-| Fechas y agenda de eventos en vivo | Sin calendario (§12) | Fase 2 |
-| "Empresas", "Black Friday", podcast, lanzamientos, "trabajá con nosotros", manual de marca | Sin contenido ni alcance | Pedido institucional aprobado |
-| Ilustraciones, mascota, íconos decorativos, palabras con degradado | Identidad ajena y estética recargada (DV-08) | Nunca |
-| Aparición de contenido ligada al desplazamiento, tarjetas inclinadas, globos animados | Movimiento decorativo (`sistema-de-diseno.md` §10) | Nunca |
-
-## 2. Ritmo visual: bloques de color sin recarga (DV-15)
-
-La referencia alterna fondo negro con bloques saturados de varios colores. El responsable pidió antes "no estética recargada, sin exceso de tarjetas ni degradados". Traslado propuesto:
-
-1. **Tres superficies de bloque y nada más:** petróleo (`bg-inverse`), verde primario (`bg-brand-surface`) y gris claro (`bg-sunken`). Color plano, sin degradados.
-2. **El cian no es superficie de bloque.** Solo aparece como texto destacado, `overline`, indicador de 2 px, foco o botón primario, y siempre sobre petróleo o verde.
-3. **Un bloque verde por pantalla, dos en toda la página:** el ítem activo del selector de H-02 y la banda final H-07.
-4. **Bandas alternadas:** H-01 petróleo · H-02 y H-03 claro · H-04 petróleo · H-05 y H-06 claro · H-07 verde · H-08 petróleo. Nunca dos bandas oscuras seguidas salvo H-07/H-08, separadas por el cambio de tono.
-5. **El gráfico es la retícula:** dentro de los bloques, la retícula de líneas finas y un número índice en Roboto Mono reemplazan a las ilustraciones.
-6. **Sin elevación ni inclinación:** bloques con `radius-lg`, sin sombra, alineados a la retícula de 12 columnas.
-7. **Tarjetas solo donde ya existían:** las vistas previas de programas del héroe (componente 40 en variante compacta). Los demás bloques son superficies de sección o enlaces de bloque, no tarjetas con borde.
+- Tema oscuro. Fondo `canvas`; bandas alternas en `subtle` para H-04 y H-08.
+- Un único acento por pantalla visible: o el botón primario, o la frase destacada, o el punto final. El `overline` de sección en `fg-accent` es la excepción admitida porque es texto pequeño y repetido (como en Venti).
+- Alternancia de bloques en H-05 a H-07: imagen a la izquierda, a la derecha, a la izquierda.
+- Marcos de vista: placas en tema claro (`data-theme="light"`) con capturas reales del campus y la leyenda "Vista de la plataforma con datos de demostración." Si no hay captura aprobada, el bloque queda solo con el texto a 8 de 12 columnas.
+- Ningún dato numérico decorativo: las cantidades (programas por área, inscripciones abiertas) salen de la base.
 
 ## 3. Secciones
 
-Contenedor de 1200 px. Breakpoints: **M** < 768 · **T** 768–1023 · **D** ≥ 1024. Los textos marcados `[PLACEHOLDER]` son propuestas a validar por la institución (DV-10) y no se publican sin aprobación.
+Contenedor `max-w-site` (1152 px). Breakpoints: **M** < 768 · **T** 768–1023 · **D** ≥ 1024. Textos `[PLACEHOLDER]` a validar (DV-10).
 
 ### H-00 Encabezado
 
-Navegación principal del portal definida en `entornos-y-pantallas.md` §2.2. En la home, el encabezado arranca sobre petróleo (continuo con H-01: nombre "Cliclex" en blanco, enlaces en blanco, foco cian) y al desplazar más allá de H-01 pasa a `canvas` con separador `line`. Transición de color en `duration-base`; con movimiento reducido, cambio inmediato.
-
-Adapta: encabezado con marca a la izquierda y acceso a la derecha. Excluye: "Empresas", enlace promocional, "Precios".
+- Fijo, 64 px (M 56), `glass-header`, separador inferior `line-subtle`.
+- Izquierda: "Academia de Ciberseguridad" en Geist 700, `h4`, tracking -0.03em, con punto final en `fg-accent`. En M: "Academia de Ciberseguridad" en dos líneas de `caption` 700 o el nombre corto que apruebe el responsable.
+- Navegación de `entornos-y-pantallas.md` §2.2 con subrayado que se dibuja; sección actual en `fg` 600 con subrayado `fg-accent` de 2 px y chevron de menú en `fg-accent`.
+- Derecha: separador vertical `line` y "Ingresar" (componente 1, variante clara: fondo `inverse`, texto `fg-inverse`); "Inscripciones" como secundario con borde `line-strong`. Con sesión: "Ir al campus" / "Ir a administración".
+- Solo `fg` y `fg-accent` dentro del encabezado (contraste en el peor caso, `sistema-de-diseno.md` §3.4).
 
 ### H-01 Héroe
 
-**Patrón de la referencia:** titular grande con palabras destacadas en color, bajada, acción principal; a la derecha, grilla 2×2 de vistas previas con docente y duración.
+**Fondo:** a sangre bajo el encabezado, alto mínimo 640 px (M 560). Imagen institucional real (clase, docente, laboratorio de la institución) con el velo de héroe; sin imagen, héroe tipográfico sobre `canvas` con halo de acento detrás del bloque de oferta.
 
-**Fondo:** `bg-inverse` con retícula `line-inverse`. Padding vertical 96 px (D), 80 (T), 64 (M).
+**Contenido (D 7 de 12 columnas, alineado abajo a la izquierda)**
+1. `overline` `fg-accent`: "FORMACIÓN EN CIBERSEGURIDAD".
+2. Nombre de la academia como `display` blanco con punto final en acento: "Academia de Ciberseguridad." (`h1` semántico de la página).
+3. Línea de propuesta de valor en `h1` (estilo) blanco, máximo dos líneas: "[PLACEHOLDER] Formación técnica, de punta a punta." Sin punto de acento (ya está en el nombre).
+4. Bajada `body-lg` `fg-secondary`, 56ch: "[PLACEHOLDER] Cursos, diplomaturas y especializaciones con clases grabadas y en vivo, evaluaciones y certificados verificables, desde cualquier dispositivo." (§02, objetivos específicos).
+5. Acciones: "Ver programas" (primario `lg`, píldora turquesa) e "Inscripciones" (secundario `lg`). Debajo, `body-sm`: "¿Ya tenés cuenta? Ingresá".
+6. Fila de hasta 3 tarjetas de oferta compactas (componente 40, variante compacta) con inscripción abierta, la primera con `shadow-glow` al pasar. Portada 4:5 con tipo en `overline` sobre la imagen (chip `glass`), título, fecha de inicio si existe. Enlace a la ficha.
 
-**Columna de texto (D 6 de 12 columnas)**
-1. `overline` en `fg-accent`: "[PLACEHOLDER] FORMACIÓN EN CIBERSEGURIDAD".
-2. `h1` con estilo `display`, blanco, con una frase destacada en `fg-accent` (11,21:1). Propuesta: "[PLACEHOLDER] Formación para prevenir y combatir el **ciberdelito**". Máximo una frase destacada; sin degradado.
-3. Bajada `body-lg` en `fg-inverse-secondary`, máximo 2 líneas: descripción institucional de Cliclex validada.
-4. Acciones: "Ver programas" (primario inverso `lg`, cian con texto petróleo) y "Solicitar inscripción" (secundario inverso `lg`: transparente, texto blanco, borde `line-inverse-strong`).
-5. Línea `body-sm` en `fg-inverse-secondary`: "¿Ya tenés cuenta? **Ingresá**" (enlace cian). Si el registro público está habilitado, se agrega "o **creá tu cuenta**". Reemplaza al formulario de alta embebido de la referencia.
+**Responsive:** T texto a 8 de 8 y tarjetas en fila desplazable con ajuste por tarjeta (sin desplazamiento automático); M `display` 44 px, acciones apiladas a ancho completo, una tarjeta visible y la siguiente asomada.
 
-**Columna de vistas previas (D 6 de 12, separación de 1 columna)**
-- `h2` estilo `h3`, blanco: "Programas con inscripción abierta".
-- Grilla 2×2 de hasta 4 programas publicados con inscripción abierta, ordenados por fecha de inicio más próxima (o por publicación si no hay fecha). Cada vista previa (componente 40, variante compacta sobre petróleo, sin borde):
-  - Portada 4:3 con `radius-lg`; si falta, portada tipográfica sobre `petrol-700`.
-  - Chip de duración abajo a la izquierda sobre la portada: Roboto Mono `caption`, fondo `petrol-900`, texto blanco, `radius-sm`. Solo si la duración está cargada. **Sin ícono de reproducción**: no hay clase de muestra pública (la referencia muestra clases reproducibles; el video de Cliclex es privado, Propuesta §04).
-  - `overline` cian con tipo ("DIPLOMATURA").
-  - Título `h4` blanco (enlace a la ficha; toda la vista previa clickeable).
-  - Docente o coordinador `body-sm` `fg-inverse-secondary`, solo si está asignado y publicado.
-- Enlace "Ver todos los programas →" (cian) debajo de la grilla.
+**Estados:** carga con skeleton de tarjetas (`raised`); sin inscripciones abiertas, la fila muestra hasta 3 programas publicados con badge "Inscripción cerrada"; sin programas publicados, no hay fila y "Inscripciones" se reemplaza por "Contacto"; error de datos como "sin programas".
 
-**Responsive**
-- T: columna de texto a ancho completo (8 de 8), vistas previas debajo en 2×2.
-- M: `display` 40 px, acciones apiladas a ancho completo, vistas previas en lista de 2 columnas con portada 1:1 o, si hay 1–2 programas, una columna.
+### H-02 Índice de áreas
 
-**Estados**
-- Carga: el texto se renderiza en el servidor; la grilla tiene skeleton de 4 vistas previas (`petrol-700`).
-- Sin programas con inscripción abierta: el título pasa a "Programas" y se muestran hasta 4 publicados con su badge de estado de inscripción; si no hay ninguno publicado, la columna derecha no se renderiza y la columna de texto ocupa 8 de 12 columnas centradas. "Solicitar inscripción" se reemplaza por "Contacto" cuando no hay inscripciones abiertas.
-- 1–3 programas: la grilla se ajusta (1 = una vista previa ancha 16:9; 2 = 2 × 1; 3 = una ancha arriba y dos abajo). Nunca celdas vacías.
-- Error de datos: se comporta como "sin programas" y se registra el error.
+- Franja `surface` pegada al héroe, con línea superior e inferior `line`.
+- Cabecera de 44 px: `overline` "ÁREAS" a la izquierda y "VER TODAS" a la derecha (enlace).
+- Fila de áreas visibles separadas por líneas verticales `line`: índice "01" en Geist Mono `caption` `fg-muted` elevado, nombre en Geist 700 a `clamp(1.9rem, 4vw, 3rem)` tracking -0.04em, y cantidad real en `caption` `fg-muted`. Cada área es un enlace a su página (P-10b). Hover y foco: nombre en blanco pleno, subrayado que se dibuja, cantidad en `fg-accent` y flecha en `fg-accent` que aparece.
+- Desbordamiento: desplazamiento horizontal manual con ajuste por elemento y máscara de fundido en los bordes. **Sin bucle automático** (Venti lo anima; se excluye por WCAG 2.2.2 y por la regla de movimiento).
+- M: lista vertical de filas (nombre `h2-mobile`, índice y cantidad), sin desplazamiento horizontal.
+- Estados: solo áreas visibles con oferta publicada; sin ninguna, la franja no se muestra.
 
-### H-02 La experiencia del campus
+### H-03 Buscador y oferta
 
-**Patrón de la referencia:** selector vertical de bloques de color (cada uno con una etiqueta tipo "Adaptable"); el activo se expande con su titular; al centro, captura del producto en un marco; a la derecha, texto explicativo.
+1. **Buscador** `glass` de 56 px, `radius-lg`, ancho 8 de 12 columnas, con halo de acento detrás: campo "Buscá un curso o programa", select "Todas las áreas", select "Todos los tipos" y botón "Buscar" (primario). Envía a P-10 con los parámetros. En M se apila (campo arriba, selects en una fila, botón a ancho completo).
+2. **Encabezado de sección** (patrón repetido en la home): `overline` `fg-accent` "OFERTA ACADÉMICA", `h2` "Inscripciones abiertas" a la izquierda, "Ver todos →" a la derecha, línea `line` debajo y 32 px de separación.
+3. Grilla de tarjetas de programa (componente 40, variante programa oscura): 3 columnas en D, 2 en T, 1 en M; máximo 6.
 
-**Fondo:** `bg-canvas`. `h2` alineado a la izquierda: "[PLACEHOLDER] Un campus pensado para estudiar sin distracciones".
+**Estados:** skeleton de 3 tarjetas; sin inscripciones abiertas, `h2` "Programas" con los últimos publicados; sin publicados, la sección completa (buscador incluido) no se muestra; error en línea "No se pudo cargar la oferta. Reintentar".
 
-**Ítems** (solo funciones reales de Fase 1; textos propuestos a validar):
+### H-04 Cuatro entornos integrados
 
-| Etiqueta (`overline`) | Titular del ítem activo | Texto | Captura |
-|---|---|---|---|
-| SEGUIMIENTO | Retomá donde quedaste | El panel muestra tu progreso y la próxima lección de cada curso. | Inicio del campus (C-01) |
-| FOCO | Clases claras y protegidas | Video, materiales descargables y temario a mano en cada lección. | Lección (C-04) |
-| EVALUACIÓN | Comprobá lo que aprendiste | Cuestionarios con corrección automática, intentos y nota mínima. | Cuestionario (C-05) |
-| CERTIFICACIÓN | Certificados verificables | Al aprobar, recibís un certificado con código único que cualquiera puede validar. | Certificados (C-06) |
+- Banda `subtle`. Encabezado centrado: `overline` "UNA SOLA PLATAFORMA", `h2` "[PLACEHOLDER] Aprender, enseñar y gestionar en un mismo lugar.", bajada `body-lg` `fg-secondary` basada en §03 ("comparten usuarios y datos pero tienen funciones y permisos diferenciados").
+- Cuatro tarjetas `surface` con `shadow-card`, `radius-lg`, padding 24, sin imagen: índice mono "01"–"04", `h3`, texto de dos líneas tomado de §03:
+  1. Sitio público y catálogo: oferta formativa, programas, docentes e información institucional.
+  2. Campus del alumno: clases, materiales, evaluaciones, progreso, certificados y mensajería con docentes.
+  3. Administración académica: usuarios, docentes, cursos, contenidos, evaluaciones y reportes.
+  4. Entorno práctico de ciberseguridad: badge neutro "ETAPA POSTERIOR" y el texto "Desafíos y laboratorios aislados, con infraestructura propia, en una etapa posterior." Tarjeta sin enlace, sin hover y con texto `fg-muted`, para que no se lea como disponible. **Requiere aprobación del usuario** por ser un aviso de función futura (`CLAUDE.md` §8); sin aprobación, la grilla muestra solo los tres primeros.
+- Las tarjetas 1 a 3 no son enlaces (describen la plataforma); la acción de la sección es "Ver programas".
+- D 4 columnas (3 sin la cuarta); T 2 × 2; M una columna.
 
-**Layout D (3 + 6 + 3 columnas)**
-- Izquierda: `tablist` vertical (`aria-orientation="vertical"`, componente 21 en variante vertical). Ítem inactivo: bloque `bg-sunken`, `radius-lg`, alto 64 px, `overline` en `fg-secondary`. Ítem activo: bloque `bg-brand-surface`, alto según contenido, `overline` cian, titular `h3` blanco. Flechas arriba/abajo mueven el foco; Enter o Espacio activan.
-- Centro: `tabpanel` con la captura en marco: borde `line`, `radius-lg`, padding 8 px `bg-inverse`, imagen 16:10. Cambio de captura con fundido `duration-base`.
-- Derecha: texto `body-lg` `fg-secondary` del ítem activo, sin tarjeta, alineado arriba.
-- Activación por clic o teclado. **Sin cambio automático ni ligado al desplazamiento.**
+### H-05 Campus del alumno
 
-**Responsive**
-- T: selector horizontal en 4 bloques (los mismos estilos), captura y texto debajo a ancho completo.
-- M: sin `tablist`. Los cuatro ítems se apilan, cada uno con `overline`, `h3`, texto y su captura debajo. Todo el contenido visible.
+- D 5 + 7 columnas. Izquierda: maqueta de teléfono (marco `radius-xl`, borde `line-strong`, sombra `shadow-raised`) con la captura real de C-01 en tema claro. Derecha: `overline` "CAMPUS", titular `h2` con frase de acento: "[PLACEHOLDER] Estudiá. Avanzá. **Retomá.**", bajada `body-lg`.
+- Lista de filas (componente 49): etiqueta mono a la izquierda (140 px), título `h4` y texto `body-sm` `fg-secondary` a la derecha; filas separadas por `line`.
 
-**Capturas**
-- Solo capturas reales de la plataforma implementada, tomadas sobre un curso de demostración creado para ese fin, con nombres visiblemente genéricos ("Alumno de demostración") y leyenda `caption` debajo: "Captura de la plataforma con datos de demostración". `alt` descriptivo de lo que muestra la pantalla.
-- Hasta tener capturas aprobadas: el centro no se renderiza y el layout D pasa a 4 + 8 columnas (selector + texto). No se usan maquetas ni capturas de otros productos.
-
-**Estados:** contenido estático; sin carga ni vacío. Si una función no está implementada al publicar, su ítem no se muestra.
-
-### H-03 Áreas
-
-**Patrón de la referencia:** "escuelas" como bloques grandes ilustrados de color, con nombre debajo y flecha, en carrusel.
-
-**Contenido:** los seis ejes de acción de Cliclex como áreas del catálogo (decisión del director):
-1. Ciberacoso.
-2. Delitos informáticos y cibercrimen.
-3. Cripto-activos y evidencia digital.
-4. Inteligencia artificial y sociedad digital.
-5. Protección de datos personales.
-6. Proyectos TIC.
-
-**Fondo:** `bg-canvas`. `h2` "[PLACEHOLDER] Elegí un área" a la izquierda; a la derecha enlace "Ver todos los programas →".
-
-**Bloque de área** (enlace a `Programas` filtrado por área; un solo `<a>` por bloque):
-- Bloque 4:3, `radius-lg`, tono alternado en damero: petróleo / `bg-sunken` (D: P S P en la primera fila, S P S en la segunda).
-- Arriba a la izquierda: índice "01"–"06" en Roboto Mono `h3` (cian sobre petróleo; `fg-secondary` sobre gris).
-- Fondo con retícula (`line-inverse` sobre petróleo, `line` sobre gris).
-- Abajo: nombre del área en `h3` (blanco sobre petróleo, `fg` sobre gris).
-- Debajo del bloque: `body-sm` `fg-secondary` con la cantidad real ("3 programas") y flecha.
-- Hover: subrayado del nombre y la retícula pasa de opacidad 0,5 a 1. Sin cambio de color de fondo. Foco: anillo `focus-ring` verde por fuera del bloque, porque la separación de 2 px queda sobre `canvas`.
-
-**Layout:** D 3 × 2 (sin carrusel: seis bloques entran sin ocultar contenido). T 2 × 3. M 2 columnas con bloques 1:1 y nombre en `h4`.
-
-**Estados**
-- Carga: skeleton de 6 bloques.
-- Área sin programas publicados: el bloque no se muestra (no se promete contenido inexistente). La grilla se recompone; con 1–2 áreas, bloques 16:9 en una fila.
-- Ninguna área con programas: la sección no se muestra.
-- Error: sección omitida y error registrado.
-- Descripciones de cada área: no se muestran hasta que la institución las provea; el bloque funciona solo con el nombre.
-
-### H-04 Clases en vivo y acompañamiento docente
-
-**Patrón de la referencia:** titular centrado de comunidad con collage de fotos, seguido de tarjetas inclinadas de "retos" y "eventos en vivo".
-
-**Fondo:** `bg-inverse`. Titular `h2` centrado, blanco: "[PLACEHOLDER] Aprendés con docentes, no en soledad". Bajada `body-lg` `fg-inverse-secondary` centrada, 56ch.
-
-**Contenido:** tres columnas separadas por líneas verticales `line-inverse` (sin tarjetas), cada una con `overline` cian, `h3` blanco y texto `fg-inverse-secondary`. Solo funciones de Fase 1:
-
-| `overline` | Titular | Texto (propuesto) |
+| Etiqueta | Título | Texto (§04) |
 |---|---|---|
-| EN VIVO | Clases sincrónicas | Las clases en vivo se dictan por Zoom o Meet con el enlace publicado en tu curso. |
-| GRABACIONES | Volvé a verlas cuando quieras | La grabación se publica después como lección del curso. |
-| CONSULTAS | Escribile a tu docente | Consultas privadas desde cada curso o lección, con aviso por correo. |
+| PROGRESO | Retomá donde dejaste | Avance por lección y por curso, y acceso directo a la siguiente clase. |
+| MATERIALES | Todo en cada clase | PDF, documentos, presentaciones e imágenes junto al video. |
+| EVALUACIONES | Corrección automática | Cuestionarios con intentos, tiempo límite y nota mínima. |
+| CONSULTAS | Hablá con tus docentes | Mensajes privados desde cada curso o lección, con aviso por correo. |
 
-**Imagen opcional:** una fotografía institucional real (clase, docente o actividad de Cliclex) con consentimiento de las personas, 21:9, `radius-lg`, sobre las columnas. Si no hay, no se reserva espacio.
+- T y M: maqueta arriba (ancho máximo 320 px, centrada), lista debajo.
+- Sin captura aprobada: no hay maqueta y la lista ocupa 8 columnas.
 
-**Responsive:** T y M, columnas apiladas con separadores horizontales `line-inverse`; titular alineado a la izquierda en M.
+### H-06 Clases grabadas y en vivo
 
-**Estados:** estático. Excluye fechas, agenda, cupos y contadores de asistentes (§12).
+- Bloque alternado (texto 6 columnas a la izquierda, marco de vista 6 a la derecha).
+- Texto: `overline` "CLASES", `h2` "[PLACEHOLDER] Clases grabadas y en vivo.", bajada, y lista de filas simples (sin etiqueta) con línea entre filas:
+  - Videos con calidad adaptable a tu conexión.
+  - Protegidos: se ven solo dentro del campus.
+  - Clases en vivo por Zoom o Meet, con el enlace en tu curso.
+  - La grabación queda publicada como lección.
+- Marco de vista (componente 50): barra superior con `overline` "LECCIÓN" y ruta mono `/campus/…/leccion`, captura real de C-04 (reproductor y temario), leyenda de demostración.
+- No se menciona calendario, agenda ni transmisión propia (§12). M y T: marco debajo del texto.
 
-### H-05 Noticias e investigaciones
+### H-07 Certificados verificables
 
-**Patrón de la referencia:** el flujo de actividad de la comunidad (eventos, charlas). Se adapta con contenido institucional real del nuevo módulo de noticias (P-15).
+- Bloque alternado inverso (marco a la izquierda, texto a la derecha).
+- Marco de vista con la vista real del certificado de demostración (A4 horizontal reducido) y el código en Geist Mono.
+- Texto: `overline` "CERTIFICADOS", `h2` "[PLACEHOLDER] Certificados que cualquiera puede verificar.", lista de filas: emisión automática al aprobar el curso · código único en cada certificado · página pública de validación.
+- Formulario en línea funcional: campo "Código del certificado" (Geist Mono) y botón "Validar" (secundario) que lleva a P-09 con el código. Sin resultado en la home.
 
-**Fondo:** `bg-canvas`. `h2` "Noticias e investigaciones" y enlace "Ver todas →".
+### H-08 Seguridad
 
-**Ítems:** las 3 últimas publicaciones. Cada una: imagen 16:9 si existe (si no, sin imagen; no portada tipográfica para no simular contenido), `overline` con tipo y fecha (`NOTICIA · 17 MAY 2024`, `<time>`), título `h3` como enlace, resumen `body` de 2 líneas. Columnas sin bordes, separadas por el medianil.
+- Banda `subtle`. D 5 + 7: izquierda `overline` "SEGURIDAD", `h2` "[PLACEHOLDER] La seguridad, desde el diseño." y bajada que cita el espíritu de §09 ("Para una institución de ciberseguridad, la plataforma también es una carta de presentación"); derecha lista de filas con etiqueta mono (componente 49):
 
-**Responsive:** D 3 columnas; T lista con miniatura 4:3 a la izquierda (3 de 8 columnas); M lista sin miniatura salvo en el primer ítem.
+| Etiqueta | Título | Texto (§09) |
+|---|---|---|
+| ACCESO | Permisos verificados | Cada perfil se valida en el servidor y en la base de datos. |
+| DOBLE FACTOR | Cuentas protegidas | Obligatorio para perfiles administrativos y disponible para alumnos. |
+| CONTENIDOS | Videos y materiales protegidos | Enlaces firmados y temporales. |
+| DATOS | Datos personales cuidados | Cifrado en tránsito y en reposo; tratamiento conforme a la Ley 25.326. |
+| TRAZABILIDAD | Registro de acciones | Las acciones administrativas quedan registradas. |
 
-**Estados:** carga con skeleton de 3 ítems; sin publicaciones o error: la sección no se muestra.
+- **Condición de publicación:** cada fila se publica solo si `backend-security` confirma que la medida está implementada y verificada en producción; una afirmación de seguridad falsa es un dato ficticio (`CLAUDE.md` §8). Sin sellos, certificaciones ni logos de terceros.
+- T y M: una columna.
 
-### H-06 Metas
+### H-09 Cuerpo docente
 
-**Patrón de la referencia:** titular centrado sobre metas del estudiante, rodeado de globos de texto que aparecen animados.
+- Encabezado de sección ("DOCENTES", `h2` "Cuerpo docente", "Ver todos →"). Fila de hasta 4 docentes publicados: foto real 1:1 `radius-lg` en escala de grises que recupera color al pasar (con movimiento reducido, color fijo), nombre `h4`, especialidad `body-sm` `fg-secondary`. Enlace a P-06.
+- D 4 columnas, T 2, M 2. Sin docentes publicados: no se muestra.
 
-**Fondo:** `bg-canvas`, padding vertical 96 px. Titular `h2` centrado, 20ch: "[PLACEHOLDER] Tu formación, al servicio de la protección digital".
+### H-10 Noticias e investigaciones
 
-**Etiquetas:** lista `ul` de 5 a 7 metas, cada una como etiqueta estática (`body`, borde `line`, `radius-sm`, padding 8 × 12, fondo `canvas`). No son interactivas ni parecen botones (sin hover, sin cursor de enlace). Contenido a proveer por la institución, alineado con los ejes (por ejemplo: prevenir el ciberacoso, investigar delitos informáticos, proteger datos personales), marcado `[PLACEHOLDER]` hasta su aprobación.
+- Encabezado de sección ("NOVEDADES", `h2` "Noticias e investigaciones", "Ver todas →"). Lista de 3 filas: fecha en Geist Mono `caption` (columna de 120 px), badge de tipo, título `h3` con enlace y flecha que avanza, resumen de una línea. Sin publicaciones: no se muestra.
 
-**Layout:** D dos filas desplazadas alrededor del titular (3 arriba, 3–4 abajo), con posiciones fijas en la retícula; T y M una fila con salto de línea centrada debajo del titular. Sin animación.
+### H-11 Llamado final
 
-**Estados:** estático. Sin metas aprobadas: la sección no se muestra y H-07 queda a continuación de H-05.
+- `canvas`, padding 128 px (M 80). Titular `display` alineado a la izquierda en dos líneas: "[PLACEHOLDER] Tu formación en ciberseguridad" / "**empieza acá.**" (segunda línea en `fg-accent`). A la derecha (D) o debajo: "Ver inscripciones" (primario `lg`) y "Ver programas" (secundario).
+- Sin inscripciones abiertas: botón primario "Ver programas" y secundario "Contacto".
 
-### H-07 Llamado final
+### H-12 Pie
 
-**Patrón de la referencia:** titular centrado con acción única.
+- `canvas` con línea superior `line`. Columnas de `entornos-y-pantallas.md` §2.2 (Programas · Áreas · Institución · Estudiantes · Ayuda y legal), títulos `overline` `fg-muted`, enlaces `body-sm` `fg-secondary` que pasan a `fg`. Nombre con punto de acento y una línea descriptiva `[PLACEHOLDER]`. Fila inferior: "© {año} Academia de Ciberseguridad" (nombre provisional) y enlaces legales si existen.
+- M: columnas como acordeón (componente 22).
+- Sin datos de contacto ni redes hasta que la institución los provea.
 
-**Fondo:** `bg-brand-surface` a ancho completo, padding vertical 96 px (M 64). Contenido centrado, 640 px:
-1. `overline` cian: "INSCRIPCIONES".
-2. `h2` blanco: "[PLACEHOLDER] Empezá tu formación en Cliclex".
-3. Texto `body-lg` en `fg-on-brand-secondary` (6,35:1) que explica el proceso real: "Enviá tu solicitud y el equipo académico te contacta." (solo si ese es el proceso confirmado).
-4. Acciones: "Solicitar inscripción" (primario inverso `lg`, cian con texto petróleo, 5,69:1 de borde contra verde) y "Ver programas" (secundario inverso con borde blanco, porque `line-inverse-strong` no llega a 3:1 sobre verde).
+## 4. Lo que se tomó y lo que no de Venti
 
-**Estados:** sin inscripciones abiertas, la acción primaria es "Ver programas" y la secundaria "Contacto"; el `overline` y el texto cambian a una invitación a conocer la oferta.
-
-### H-08 Pie de página
-
-**Patrón de la referencia:** marca a la izquierda y columnas extensas (escuelas con desplegables, comunidad, recursos, soporte, legal).
-
-**Fondo:** `bg-inverse`, enlaces blancos con hover subrayado y foco cian, títulos de columna `overline` en `fg-inverse-secondary`.
-
-| Columna | Enlaces (solo si la página existe y tiene contenido) |
+| Se tomó | No se tomó |
 |---|---|
-| Marca | "Cliclex" en texto (DV-01), descripción institucional de una línea, correo y teléfonos de contacto y redes, **solo después de su validación** |
-| Programas | Diplomaturas · Especializaciones · Cursos · Seminarios · Todos los programas |
-| Áreas | Los seis ejes (solo los que tienen programas publicados) |
-| Institución | Sobre Cliclex · Autoridades académicas · Cuerpo docente · Convenios y certificaciones · Noticias e investigaciones |
-| Estudiantes | Inscripciones · Crear cuenta (si el registro está habilitado) · Ingresar al campus · Validar un certificado |
-| Ayuda y legal | Preguntas frecuentes · Contacto · Política de privacidad · Términos y condiciones (si están aprobadas) |
+| Base casi negra y bandas apenas más claras | Naranja bermellón (se reemplaza por turquesa) |
+| Encabezado translúcido con desenfoque | Carruseles y franjas en bucle automático |
+| Héroe a sangre con imagen oscurecida | Brillo que recorre textos y tarjetas; reflejos dorados |
+| Geist pesada con interletrado cerrado y punto final de acento | Mascota y sus animaciones; letra redondeada del logo |
+| Etiquetas mono en mayúsculas con interletrado amplio | Formas de entrada (muescas, troqueles, botones "ticket") |
+| Tarjetas oscuras con borde fino y elevación al pasar | Precios, compra, planes, cuentas regresivas |
+| Listas con filas separadas por líneas finas | Datos de ejemplo presentados como reales |
+| Maquetas de dispositivo y marcos de vista con datos de ejemplo rotulados | Textos, nombres y estructura comercial de Venti |
+| Botones en píldora, buscador de vidrio, halo de color detrás | Rotaciones al pasar el puntero |
 
-Fila inferior separada por `line-inverse`: "© {año} Laboratorio Cliclex ONG" en `caption`.
+## 5. Accesibilidad específica
 
-**Layout:** D marca en 3 columnas y cinco columnas de enlaces en las 9 restantes (Programas y Áreas pueden compartir columna). T marca a ancho completo y enlaces en 3 columnas. M marca y cada columna como acordeón (`details`/`summary`, componente 22), equivalente a los desplegables de la referencia.
-
-## 4. Accesibilidad específica
-
-- Un único `h1` (el titular de H-01). Cada sección es un `section` con `aria-labelledby` a su `h2`.
-- La palabra destacada del titular es un `span` sin semántica adicional; el texto se lee completo.
-- Selector de H-02: patrón ARIA "tabs" vertical; en M se reemplaza por contenido lineal.
-- Bloques de área: un enlace por bloque con nombre accesible "{Área}, {n} programas".
-- Etiquetas de H-06: lista sin rol interactivo.
-- Encabezado que cambia de petróleo a claro: el contraste de cada estado se verificó (blanco 14,06:1 y `fg` 11,73:1).
-- Ningún contenido depende de hover ni de desplazamiento.
-
-## 5. Datos que la home necesita del modelo
-
-Para consulta de `architect` y `product-analyst`: tipo de programa, área (uno de los seis ejes), estado de inscripción (abierta/cerrada), fecha de inicio, duración, docente o coordinador visible, portada con `alt`; publicaciones con tipo (noticia/investigación), fecha, resumen e imagen.
+- Un único `h1` (nombre de la academia y propuesta de valor en el mismo encabezado; la segunda línea es un `span` con estilo `h1`).
+- Cada sección con `aria-labelledby` a su `h2`.
+- Índice de áreas: lista de enlaces con nombre accesible "{Área}, {n} programas"; el desplazamiento horizontal también funciona con teclado (foco hace visible el elemento).
+- Maquetas: `img` con `alt` que describe la pantalla; la leyenda de demostración es texto visible.
+- Velo del héroe garantizado en la zona del texto (sección 3.4 del sistema).
+- Escala de grises de fotos de docentes: solo decorativa; el nombre siempre es texto.
