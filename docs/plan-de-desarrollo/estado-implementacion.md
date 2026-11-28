@@ -46,7 +46,7 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 | Programas: alta, edición y publicación | 🟡 |
 | Usuarios: rol docente, activar y desactivar, inscripción manual | 🟡 |
 | Cursos: módulos, lecciones, materiales, evaluaciones y asignación de docentes | 🟡 |
-| Áreas, docentes públicos, autoridades, convenios y publicaciones | ⬜ |
+| Áreas, docentes públicos, autoridades, convenios y publicaciones | ✅ |
 | Reportes por alumno y por curso, auditoría | ⬜ |
 
 ## Orden de trabajo acordado
@@ -54,6 +54,6 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 1. ~~Usuarios y cursos en la administración.~~ Hecho.
 2. ~~Vista de lección para el alumno con progreso y materiales.~~ Hecho.
 3. ~~Evaluaciones y certificados con validación pública.~~ Hecho.
-4. Contenido institucional en la administración.
+4. ~~Contenido institucional en la administración.~~ Hecho.
 5. Mensajería, correos, historial y reportes.
 6. Endurecimiento: funciones auxiliares a esquema privado, captcha, monitoreo, respaldos.
