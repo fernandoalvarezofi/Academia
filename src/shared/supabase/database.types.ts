@@ -960,6 +960,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_privacy_policy: { Args: never; Returns: undefined }
       admin_approve_enrollment_request: {
         Args: { p_request_id: string }
         Returns: undefined
@@ -1065,7 +1066,7 @@ export type Database = {
       program_type: "diploma" | "specialization" | "course" | "seminar"
       publication_status: "draft" | "published"
       request_status: "pending" | "approved" | "rejected" | "cancelled"
-      signup_source: "self_registration" | "admin_invite"
+      signup_source: "self_registration" | "admin_invite" | "oauth_registration"
       user_role: "admin" | "teacher" | "student"
     }
     CompositeTypes: {
@@ -1202,7 +1203,7 @@ export const Constants = {
       program_type: ["diploma", "specialization", "course", "seminar"],
       publication_status: ["draft", "published"],
       request_status: ["pending", "approved", "rejected", "cancelled"],
-      signup_source: ["self_registration", "admin_invite"],
+      signup_source: ["self_registration", "admin_invite", "oauth_registration"],
       user_role: ["admin", "teacher", "student"],
     },
   },

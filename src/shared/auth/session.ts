@@ -19,6 +19,7 @@ export type Session = {
   profile: SessionProfile
   aal: 'aal1' | 'aal2'
   hasVerifiedFactor: boolean
+  needsPrivacyAcceptance: boolean
 }
 
 const ROLES_REQUIRING_AAL2: readonly UserRole[] = ['admin', 'teacher']
@@ -32,7 +33,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('id, email, full_name, role, is_active')
+    .select('id, email, full_name, role, is_active, privacy_accepted_at')
     .eq('id', userId)
     .maybeSingle()
   if (!profile) return null
@@ -50,6 +51,7 @@ export const getSession = cache(async (): Promise<Session | null> => {
     },
     aal: aalData?.currentLevel === 'aal2' ? 'aal2' : 'aal1',
     hasVerifiedFactor: (factors?.totp ?? []).some((factor) => factor.status === 'verified'),
+    needsPrivacyAcceptance: profile.privacy_accepted_at === null && profile.role === 'student',
   }
 })
 
@@ -67,7 +69,10 @@ export function homePathFor(role: UserRole): Route {
   return role === 'student' ? '/campus' : '/admin'
 }
 
-export function withNext(path: '/ingresar' | '/verificar-2fa' | '/configurar-2fa', next: string): Route {
+export function withNext(
+  path: '/ingresar' | '/verificar-2fa' | '/configurar-2fa' | '/aceptar-privacidad',
+  next: string,
+): Route {
   return `${path}?next=${encodeURIComponent(next)}` as Route
 }
 
@@ -75,6 +80,7 @@ export async function requireSession(nextPath: string): Promise<Session> {
   const session = await getSession()
   if (!session) redirect(withNext('/ingresar', nextPath))
   if (!session.profile.isActive) redirect('/cuenta-inactiva' as Route)
+  if (session.needsPrivacyAcceptance) redirect(withNext('/aceptar-privacidad', nextPath))
 
   if (requiresSecondFactor(session.profile.role) && session.aal !== 'aal2') {
     redirect(withNext(session.hasVerifiedFactor ? '/verificar-2fa' : '/configurar-2fa', nextPath))

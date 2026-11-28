@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AuthPanel } from '@/modules/auth/components/auth-panel'
+import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { SignUpForm } from '@/modules/auth/components/auth-forms'
 import { getServerEnv } from '@/shared/config/server-env'
 
@@ -31,6 +32,7 @@ export default function SignUpPage() {
         </p>
       }
     >
+      {getServerEnv().GOOGLE_AUTH_ENABLED ? <GoogleSignIn label="Registrarme con Google" /> : null}
       <SignUpForm />
     </AuthPanel>
   )

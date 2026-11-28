@@ -1,6 +1,7 @@
 'use server'
 
 import { redirect } from 'next/navigation'
+import type { Route } from 'next'
 import { createSupabaseServerClient } from '@/shared/supabase/server'
 import { getServerEnv } from '@/shared/config/server-env'
 import { getSiteUrl } from '@/shared/config/site-url'
@@ -190,4 +191,26 @@ export async function verifyTotpAction(_previous: FormState, formData: FormData)
 
   const profile = await currentProfileRole(userId)
   redirect(safeNextPath(parsed.data.next, profile ? homePathFor(profile.role) : '/'))
+}
+
+export async function signInWithGoogleAction(formData: FormData): Promise<void> {
+  if (!getServerEnv().GOOGLE_AUTH_ENABLED) redirect(withNext('/ingresar', '/'))
+
+  const next = safeNextPath(formData.get('next'), '/campus')
+  const supabase = await createSupabaseServerClient()
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: confirmUrl(next) },
+  })
+  if (error || !data.url) redirect(withNext('/ingresar', next))
+  redirect(data.url as Route)
+}
+
+export async function acceptPrivacyAction(formData: FormData): Promise<void> {
+  if (formData.get('privacy') !== 'on') return
+
+  const supabase = await createSupabaseServerClient()
+  const { error } = await supabase.rpc('accept_privacy_policy')
+  if (error) redirect(withNext('/aceptar-privacidad', '/campus'))
+  redirect(safeNextPath(formData.get('next'), '/campus'))
 }

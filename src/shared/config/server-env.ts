@@ -5,6 +5,7 @@ import { booleanFlag, formatEnvIssues, optionalString } from './schema-helpers'
 const serverEnvSchema = z.object({
   SUPABASE_SECRET_KEY: optionalString,
   REGISTRATION_ENABLED: booleanFlag,
+  GOOGLE_AUTH_ENABLED: booleanFlag,
   BUNNY_STREAM_LIBRARY_ID: optionalString,
   BUNNY_STREAM_API_KEY: optionalString,
   BUNNY_STREAM_TOKEN_KEY: optionalString,
