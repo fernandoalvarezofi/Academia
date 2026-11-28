@@ -1,12 +1,9 @@
 import type { ReactNode } from 'react'
 import { SiteFooter } from '@/modules/site/components/site-footer'
 import { SiteHeader } from '@/modules/site/components/site-header'
-import { getHomeContent } from '@/modules/site/home-content'
-import { getFooterColumns, getHeaderNavigation } from '@/modules/site/navigation'
+import { footerColumns, headerNavigation } from '@/modules/site/navigation'
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
-  const homeContent = getHomeContent()
-
   return (
     <>
       <a
@@ -15,9 +12,9 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       >
         Saltar al contenido
       </a>
-      <SiteHeader navigation={getHeaderNavigation(homeContent)} />
+      <SiteHeader navigation={headerNavigation} />
       <main id="contenido">{children}</main>
-      <SiteFooter columns={getFooterColumns(homeContent)} />
+      <SiteFooter columns={footerColumns} />
     </>
   )
 }

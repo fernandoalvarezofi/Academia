@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
-import { enrollmentLink, type NavigationItem } from '../navigation'
+import { enrollmentLink, signInLink, type NavigationItem } from '../navigation'
 import { BrandName } from './brand-name'
 import { SiteMobileMenu } from './site-mobile-menu'
 
@@ -34,11 +34,14 @@ export function SiteHeader({ navigation }: { navigation: NavigationItem[] }) {
             href={enrollmentLink.href}
             variant="secondary"
             size="md"
-            className="hidden sm:inline-flex"
+            className="hidden md:inline-flex"
           >
             {enrollmentLink.label}
           </ButtonLink>
-          <SiteMobileMenu items={[...navigation, enrollmentLink]} />
+          <ButtonLink href={signInLink.href} variant="primary" size="md" className="hidden sm:inline-flex">
+            {signInLink.label}
+          </ButtonLink>
+          <SiteMobileMenu items={[...navigation, enrollmentLink, signInLink]} />
         </div>
       </Container>
     </header>

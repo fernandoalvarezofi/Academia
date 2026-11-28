@@ -1,6 +1,4 @@
 import type { Route } from 'next'
-import { homeSectionIds, type HomeSectionId } from './content'
-import { hasAcademicOffer, type HomeContent } from './home-content'
 
 export type NavigationItem = {
   label: string
@@ -12,49 +10,43 @@ export type NavigationColumn = {
   items: NavigationItem[]
 }
 
-function sectionLink(label: string, sectionId: HomeSectionId, isAvailable = true) {
-  return isAvailable ? [{ label, href: `/#${sectionId}` as Route }] : []
-}
+export const headerNavigation: NavigationItem[] = [
+  { label: 'Programas', href: '/programas' },
+  { label: 'Docentes', href: '/docentes' },
+  { label: 'Autoridades', href: '/autoridades' },
+  { label: 'Convenios', href: '/convenios-y-certificaciones' },
+  { label: 'Noticias', href: '/noticias' },
+]
 
-export function getHeaderNavigation(content: HomeContent): NavigationItem[] {
-  return [
-    ...sectionLink('Oferta académica', homeSectionIds.offer, hasAcademicOffer(content)),
-    ...sectionLink('Campus', homeSectionIds.campus),
-    ...sectionLink('Clases en vivo', homeSectionIds.live),
-    ...sectionLink('Noticias', homeSectionIds.news, content.publications.length > 0),
-  ]
-}
+export const enrollmentLink: NavigationItem = { label: 'Inscripciones', href: '/inscripciones' }
 
-export const enrollmentLink: NavigationItem = {
-  label: 'Inscripciones',
-  href: `/#${homeSectionIds.enrollment}` as Route,
-}
+export const signInLink: NavigationItem = { label: 'Ingresar', href: '/ingresar' }
 
-export function getFooterColumns(content: HomeContent): NavigationColumn[] {
-  return [
-    {
-      title: 'Formación',
-      items: [
-        ...sectionLink(
-          'Inscripciones abiertas',
-          homeSectionIds.openPrograms,
-          content.programs.length > 0,
-        ),
-        ...sectionLink('Oferta académica', homeSectionIds.offer, hasAcademicOffer(content)),
-        enrollmentLink,
-      ],
-    },
-    {
-      title: 'Plataforma',
-      items: [
-        ...sectionLink('Campus', homeSectionIds.campus),
-        ...sectionLink('Clases en vivo y docentes', homeSectionIds.live),
-        ...sectionLink(
-          'Noticias e investigaciones',
-          homeSectionIds.news,
-          content.publications.length > 0,
-        ),
-      ],
-    },
-  ]
-}
+export const footerColumns: NavigationColumn[] = [
+  {
+    title: 'Formación',
+    items: [
+      { label: 'Programas académicos', href: '/programas' },
+      { label: 'Diplomaturas', href: '/programas?tipo=diplomaturas' as Route },
+      { label: 'Especializaciones', href: '/programas?tipo=especializaciones' as Route },
+      { label: 'Cursos y seminarios', href: '/programas?tipo=cursos' as Route },
+      enrollmentLink,
+    ],
+  },
+  {
+    title: 'Institución',
+    items: [
+      { label: 'Cuerpo docente', href: '/docentes' },
+      { label: 'Autoridades académicas', href: '/autoridades' },
+      { label: 'Convenios y certificaciones', href: '/convenios-y-certificaciones' },
+    ],
+  },
+  {
+    title: 'Novedades',
+    items: [
+      { label: 'Noticias', href: '/noticias' },
+      { label: 'Investigaciones', href: '/investigaciones' },
+      signInLink,
+    ],
+  },
+]
