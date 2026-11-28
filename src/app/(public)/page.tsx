@@ -11,15 +11,16 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-export default function HomePage() {
-  const content = getHomeContent()
+export const revalidate = 300
+
+export default async function HomePage() {
+  const content = await getHomeContent()
   const isAcademicOfferVisible = hasAcademicOffer(content)
 
   return (
     <>
       <HomeHero
         programs={content.programs}
-        hasAcademicOffer={isAcademicOfferVisible}
         isDemo={content.isDemo}
       />
       <CampusBento />

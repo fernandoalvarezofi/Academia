@@ -1,28 +1,25 @@
+import type { Route } from 'next'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
-import { homeSectionIds, type HomeSectionId } from '../content'
+import { homeSectionIds } from '../content'
 
 type ClosingCallProps = {
   hasOpenPrograms: boolean
   hasAcademicOffer: boolean
 }
 
-type ClosingAction = {
-  label: string
-  sectionId: HomeSectionId
-}
+type ClosingAction = { label: string; href: Route }
 
-function closingActions({ hasOpenPrograms, hasAcademicOffer }: ClosingCallProps): ClosingAction[] {
-  if (!hasOpenPrograms) {
-    return [
-      { label: 'Conocé el campus', sectionId: homeSectionIds.campus },
-      { label: 'Clases en vivo', sectionId: homeSectionIds.live },
-    ]
-  }
-  return [
-    { label: 'Ver inscripciones abiertas', sectionId: homeSectionIds.openPrograms },
-    ...(hasAcademicOffer ? [{ label: 'Ver la oferta', sectionId: homeSectionIds.offer }] : []),
-  ]
+function closingActions({ hasOpenPrograms }: ClosingCallProps): ClosingAction[] {
+  return hasOpenPrograms
+    ? [
+        { label: 'Ver inscripciones abiertas', href: '/inscripciones' },
+        { label: 'Ver programas', href: '/programas' },
+      ]
+    : [
+        { label: 'Cómo inscribirme', href: '/inscripciones' },
+        { label: 'Crear cuenta', href: '/registro' },
+      ]
 }
 
 export function ClosingCall(props: ClosingCallProps) {
@@ -46,16 +43,16 @@ export function ClosingCall(props: ClosingCallProps) {
           <p className="mx-auto mt-6 max-w-xl text-body-lg-mobile text-fg-secondary md:text-body-lg">
             {props.hasOpenPrograms
               ? 'Creá tu cuenta, elegí un programa con inscripción abierta y enviá tu solicitud.'
-              : 'Las inscripciones se hacen por solicitud. Mientras tanto, conocé cómo se cursa en el campus.'}
+              : 'Creá tu cuenta y, cuando abra la convocatoria, solicitá tu inscripción desde la ficha del programa.'}
           </p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             {primaryAction && (
-              <ButtonLink href={`#${primaryAction.sectionId}`} variant="primary">
+              <ButtonLink href={primaryAction.href} variant="primary">
                 {primaryAction.label}
               </ButtonLink>
             )}
             {secondaryActions.map((action) => (
-              <ButtonLink key={action.sectionId} href={`#${action.sectionId}`} variant="secondary">
+              <ButtonLink key={action.href} href={action.href} variant="secondary">
                 {action.label}
               </ButtonLink>
             ))}

@@ -1,4 +1,9 @@
 import 'server-only'
+import { createSupabasePublicClient } from '@/shared/supabase/public'
+import { listPublishedPrograms } from '@/modules/portal/services'
+import { listPublicTeachers } from '@/modules/portal/institutional'
+import { listPublishedPosts } from '@/modules/portal/posts'
+import { formatHours, programTypeLabels, programTypeOrder } from '@/modules/portal/labels'
 
 export type ProgramPreview = {
   id: string
@@ -44,93 +49,65 @@ export type HomeContent = {
   publications: PublicationPreview[]
 }
 
-const emptyHomeContent: HomeContent = {
-  isDemo: false,
-  programs: [],
-  offerTypes: [],
-  areas: [],
-  teachers: [],
-  publications: [],
+async function listPublicAreas(): Promise<AreaPreview[]> {
+  const supabase = createSupabasePublicClient()
+  const [{ data: areas }, { data: links }] = await Promise.all([
+    supabase.from('subject_areas').select('id, name').eq('is_public', true).order('position_order'),
+    supabase.from('program_subject_areas').select('subject_area_id'),
+  ])
+  return (areas ?? []).map((area) => ({
+    id: area.id,
+    name: area.name,
+    programCount: (links ?? []).filter((link) => link.subject_area_id === area.id).length,
+  }))
 }
 
-const demoHomeContent: HomeContent = {
-  isDemo: true,
-  programs: [
-    {
-      id: 'demo-programa-a',
-      typeLabel: 'Diplomatura',
-      title: 'Programa de ejemplo A',
-      durationLabel: '6 meses',
-      coordinationLabel: 'Coordinación de ejemplo',
-      isEnrollmentOpen: true,
-    },
-    {
-      id: 'demo-programa-b',
-      typeLabel: 'Especialización',
-      title: 'Programa de ejemplo B',
-      durationLabel: '9 meses',
-      coordinationLabel: 'Coordinación de ejemplo',
-      isEnrollmentOpen: true,
-    },
-    {
-      id: 'demo-curso-a',
-      typeLabel: 'Curso',
-      title: 'Curso de ejemplo',
-      durationLabel: '8 semanas',
-      coordinationLabel: 'Docente de ejemplo',
-      isEnrollmentOpen: true,
-    },
-    {
-      id: 'demo-seminario-a',
-      typeLabel: 'Seminario',
-      title: 'Seminario de ejemplo',
-      durationLabel: '4 clases',
-      coordinationLabel: 'Docente de ejemplo',
-      isEnrollmentOpen: true,
-    },
-  ],
-  offerTypes: [
-    { id: 'demo-tipo-programas', label: 'Diplomaturas y especializaciones', programCount: 2 },
-    { id: 'demo-tipo-cursos', label: 'Cursos y seminarios', programCount: 2 },
-  ],
-  areas: [
-    { id: 'demo-area-a', name: 'Área de ejemplo A', programCount: 2 },
-    { id: 'demo-area-b', name: 'Área de ejemplo B', programCount: 1 },
-    { id: 'demo-area-c', name: 'Área de ejemplo C', programCount: 1 },
-  ],
-  teachers: [
-    { id: 'demo-docente-a', name: 'Docente de ejemplo A', specialty: 'Especialidad de ejemplo' },
-    { id: 'demo-docente-b', name: 'Docente de ejemplo B', specialty: 'Especialidad de ejemplo' },
-    { id: 'demo-docente-c', name: 'Docente de ejemplo C', specialty: 'Especialidad de ejemplo' },
-  ],
-  publications: [
-    {
-      id: 'demo-publicacion-a',
-      typeLabel: 'Noticia',
-      title: 'Noticia de ejemplo',
-      summary: 'Resumen de ejemplo de una noticia institucional publicada desde la administración.',
-      publishedAt: '2026-11-20',
-    },
-    {
-      id: 'demo-publicacion-b',
-      typeLabel: 'Investigación',
-      title: 'Investigación de ejemplo',
-      summary: 'Resumen de ejemplo de una investigación publicada desde la administración.',
-      publishedAt: '2026-11-12',
-    },
-    {
-      id: 'demo-publicacion-c',
-      typeLabel: 'Noticia',
-      title: 'Otra noticia de ejemplo',
-      summary: 'Resumen de ejemplo de una noticia institucional publicada desde la administración.',
-      publishedAt: '2026-11-03',
-    },
-  ],
-}
+export async function getHomeContent(): Promise<HomeContent> {
+  const [programs, teachers, news, research, areas] = await Promise.all([
+    listPublishedPrograms(),
+    listPublicTeachers(),
+    listPublishedPosts('news', 3),
+    listPublishedPosts('research', 3),
+    listPublicAreas(),
+  ])
 
-// Los listados reales llegan con sus tablas en M2; hasta entonces solo existe el contenido de demostración opcional.
-export function getHomeContent(): HomeContent {
-  return process.env.DEMO_CONTENT_ENABLED === 'true' ? demoHomeContent : emptyHomeContent
+  const offerTypes = programTypeOrder
+    .map((type) => ({
+      id: type,
+      label: programTypeLabels[type].plural,
+      programCount: programs.filter((program) => program.type === type).length,
+    }))
+    .filter((offer) => offer.programCount > 0)
+
+  const publications = [...news, ...research]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 3)
+    .map((post) => ({
+      id: `${post.kind}-${post.slug}`,
+      typeLabel: post.kind === 'news' ? 'Noticia' : 'Investigación',
+      title: post.title,
+      summary: post.summary,
+      publishedAt: post.publishedAt,
+    }))
+
+  return {
+    isDemo: false,
+    programs: programs.slice(0, 4).map((program) => ({
+      id: program.id,
+      typeLabel: programTypeLabels[program.type].singular,
+      title: program.title,
+      durationLabel: formatHours(program.hours) ?? undefined,
+      isEnrollmentOpen: true,
+    })),
+    offerTypes,
+    areas: areas.filter((area) => area.programCount > 0),
+    teachers: teachers.slice(0, 6).map((teacher) => ({
+      id: teacher.slug,
+      name: teacher.displayName,
+      specialty: teacher.headline ?? '',
+    })),
+    publications,
+  }
 }
 
 export function hasAcademicOffer(content: HomeContent) {

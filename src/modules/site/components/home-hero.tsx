@@ -9,7 +9,6 @@ const MAX_HERO_PROGRAMS = 4
 
 type HomeHeroProps = {
   programs: ProgramPreview[]
-  hasAcademicOffer: boolean
   isDemo: boolean
 }
 
@@ -22,17 +21,10 @@ function selectHeroPrograms(programs: ProgramPreview[]) {
   }
 }
 
-export function HomeHero({ programs, hasAcademicOffer, isDemo }: HomeHeroProps) {
+export function HomeHero({ programs, isDemo }: HomeHeroProps) {
   const { hasOpenEnrollment, heroPrograms } = selectHeroPrograms(programs)
   const hasPrograms = heroPrograms.length > 0
   const hasOddCount = heroPrograms.length % 2 === 1
-  const primaryAction = hasPrograms
-    ? {
-        label: 'Ver programas',
-        sectionId: hasAcademicOffer ? homeSectionIds.offer : homeSectionIds.openPrograms,
-      }
-    : { label: 'Conocé el campus', sectionId: homeSectionIds.campus }
-
   return (
     <section aria-labelledby="inicio-titulo" className="relative isolate overflow-hidden">
       {hasPrograms && (
@@ -57,11 +49,11 @@ export function HomeHero({ programs, hasAcademicOffer, isDemo }: HomeHeroProps) 
             evaluaciones y certificados verificables.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={`#${primaryAction.sectionId}`} variant="primary">
-              {primaryAction.label}
+            <ButtonLink href="/programas" variant="primary">
+              Ver programas
             </ButtonLink>
-            <ButtonLink href={`#${homeSectionIds.enrollment}`} variant="secondary">
-              Inscripciones
+            <ButtonLink href="/inscripciones" variant="secondary">
+              Cómo inscribirme
             </ButtonLink>
           </div>
         </div>
