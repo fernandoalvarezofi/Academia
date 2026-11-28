@@ -65,6 +65,52 @@ export type Database = {
         }
         Relationships: []
       }
+      attempt_answers: {
+        Row: {
+          answered_at: string
+          attempt_id: string
+          is_correct: boolean | null
+          question_id: string
+          selected_option_id: string
+        }
+        Insert: {
+          answered_at?: string
+          attempt_id: string
+          is_correct?: boolean | null
+          question_id: string
+          selected_option_id: string
+        }
+        Update: {
+          answered_at?: string
+          attempt_id?: string
+          is_correct?: boolean | null
+          question_id?: string
+          selected_option_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attempt_answers_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attempt_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attempt_answers_selected_option_id_fkey"
+            columns: ["selected_option_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_options"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_log: {
         Row: {
           action: string
@@ -141,6 +187,54 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      certificates: {
+        Row: {
+          code: string
+          course_hours: number | null
+          course_id: string
+          course_title: string
+          id: string
+          issued_at: string
+          student_id: string
+          student_name: string
+        }
+        Insert: {
+          code: string
+          course_hours?: number | null
+          course_id: string
+          course_title: string
+          id?: string
+          issued_at?: string
+          student_id: string
+          student_name: string
+        }
+        Update: {
+          code?: string
+          course_hours?: number | null
+          course_id?: string
+          course_title?: string
+          id?: string
+          issued_at?: string
+          student_id?: string
+          student_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificates_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       course_modules: {
         Row: {
@@ -872,6 +966,190 @@ export type Database = {
           },
         ]
       }
+      quiz_attempts: {
+        Row: {
+          attempt_number: number
+          deadline_at: string | null
+          id: string
+          passed: boolean | null
+          quiz_id: string
+          score: number | null
+          started_at: string
+          status: Database["public"]["Enums"]["attempt_status"]
+          student_id: string
+          submitted_at: string | null
+        }
+        Insert: {
+          attempt_number: number
+          deadline_at?: string | null
+          id?: string
+          passed?: boolean | null
+          quiz_id: string
+          score?: number | null
+          started_at?: string
+          status?: Database["public"]["Enums"]["attempt_status"]
+          student_id: string
+          submitted_at?: string | null
+        }
+        Update: {
+          attempt_number?: number
+          deadline_at?: string | null
+          id?: string
+          passed?: boolean | null
+          quiz_id?: string
+          score?: number | null
+          started_at?: string
+          status?: Database["public"]["Enums"]["attempt_status"]
+          student_id?: string
+          submitted_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_options: {
+        Row: {
+          course_id: string
+          id: string
+          is_correct: boolean
+          position: number
+          question_id: string
+          text: string
+        }
+        Insert: {
+          course_id: string
+          id?: string
+          is_correct?: boolean
+          position?: number
+          question_id: string
+          text: string
+        }
+        Update: {
+          course_id?: string
+          id?: string
+          is_correct?: boolean
+          position?: number
+          question_id?: string
+          text?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_options_question_id_course_id_fkey"
+            columns: ["question_id", "course_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_questions"
+            referencedColumns: ["id", "course_id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          course_id: string
+          id: string
+          points: number
+          position: number
+          prompt: string
+          quiz_id: string
+          type: Database["public"]["Enums"]["question_type"]
+        }
+        Insert: {
+          course_id: string
+          id?: string
+          points?: number
+          position?: number
+          prompt: string
+          quiz_id: string
+          type: Database["public"]["Enums"]["question_type"]
+        }
+        Update: {
+          course_id?: string
+          id?: string
+          points?: number
+          position?: number
+          prompt?: string
+          quiz_id?: string
+          type?: Database["public"]["Enums"]["question_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_questions_quiz_id_course_id_fkey"
+            columns: ["quiz_id", "course_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id", "course_id"]
+          },
+        ]
+      }
+      quizzes: {
+        Row: {
+          course_id: string
+          created_at: string
+          description: string | null
+          id: string
+          max_attempts: number | null
+          module_id: string | null
+          passing_score: number
+          status: Database["public"]["Enums"]["publication_status"]
+          time_limit_minutes: number | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          max_attempts?: number | null
+          module_id?: string | null
+          passing_score?: number
+          status?: Database["public"]["Enums"]["publication_status"]
+          time_limit_minutes?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          max_attempts?: number | null
+          module_id?: string | null
+          passing_score?: number
+          status?: Database["public"]["Enums"]["publication_status"]
+          time_limit_minutes?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quizzes_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quizzes_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subject_areas: {
         Row: {
           cover_alt: string | null
@@ -1022,6 +1300,7 @@ export type Database = {
         Args: { p_course_id: string; p_student_id: string }
         Returns: string
       }
+      get_attempt_questions: { Args: { p_attempt_id: string }; Returns: Json }
       has_aal2: { Args: never; Returns: boolean }
       has_program_enrollment: {
         Args: { p_program_id: string }
@@ -1037,6 +1316,11 @@ export type Database = {
         Returns: boolean
       }
       is_teacher_of: { Args: { p_course_id: string }; Returns: boolean }
+      issue_certificate_if_eligible: {
+        Args: { p_course_id: string; p_student_id: string }
+        Returns: undefined
+      }
+      quiz_course_id: { Args: { p_quiz_id: string }; Returns: string }
       record_lesson_progress: {
         Args: { p_completed?: boolean; p_lesson_id: string }
         Returns: undefined
@@ -1045,8 +1329,19 @@ export type Database = {
         Args: { p_course_id?: string; p_program_id?: string }
         Returns: string
       }
+      save_attempt_answer: {
+        Args: {
+          p_attempt_id: string
+          p_option_id: string
+          p_question_id: string
+        }
+        Returns: undefined
+      }
+      start_quiz_attempt: { Args: { p_quiz_id: string }; Returns: string }
       storage_course_id: { Args: { p_name: string }; Returns: string }
+      submit_quiz_attempt: { Args: { p_attempt_id: string }; Returns: Json }
       teaches_in_program: { Args: { p_program_id: string }; Returns: boolean }
+      validate_certificate: { Args: { p_code: string }; Returns: Json }
       write_audit: {
         Args: {
           p_action: string
@@ -1059,12 +1354,14 @@ export type Database = {
     }
     Enums: {
       affiliation_kind: "agreement" | "certification"
+      attempt_status: "in_progress" | "submitted" | "expired"
       enrollment_status: "active" | "cancelled"
       lesson_type: "video" | "resource" | "live_session"
       material_kind: "file" | "link"
       post_kind: "news" | "research"
       program_type: "diploma" | "specialization" | "course" | "seminar"
       publication_status: "draft" | "published"
+      question_type: "multiple_choice" | "true_false"
       request_status: "pending" | "approved" | "rejected" | "cancelled"
       signup_source: "self_registration" | "admin_invite" | "oauth_registration"
       user_role: "admin" | "teacher" | "student"
@@ -1196,12 +1493,14 @@ export const Constants = {
   public: {
     Enums: {
       affiliation_kind: ["agreement", "certification"],
+      attempt_status: ["in_progress", "submitted", "expired"],
       enrollment_status: ["active", "cancelled"],
       lesson_type: ["video", "resource", "live_session"],
       material_kind: ["file", "link"],
       post_kind: ["news", "research"],
       program_type: ["diploma", "specialization", "course", "seminar"],
       publication_status: ["draft", "published"],
+      question_type: ["multiple_choice", "true_false"],
       request_status: ["pending", "approved", "rejected", "cancelled"],
       signup_source: ["self_registration", "admin_invite", "oauth_registration"],
       user_role: ["admin", "teacher", "student"],

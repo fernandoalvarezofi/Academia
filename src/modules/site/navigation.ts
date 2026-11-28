@@ -39,6 +39,7 @@ export const footerColumns: NavigationColumn[] = [
       { label: 'Cuerpo docente', href: '/docentes' },
       { label: 'Autoridades académicas', href: '/autoridades' },
       { label: 'Convenios y certificaciones', href: '/convenios-y-certificaciones' },
+      { label: 'Validar un certificado', href: '/certificados' },
     ],
   },
   {

@@ -12,9 +12,13 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       >
         Saltar al contenido
       </a>
-      <SiteHeader navigation={headerNavigation} />
+      <div className="contents print:hidden">
+        <SiteHeader navigation={headerNavigation} />
+      </div>
       <main id="contenido">{children}</main>
-      <SiteFooter columns={footerColumns} />
+      <div className="contents print:hidden">
+        <SiteFooter columns={footerColumns} />
+      </div>
     </>
   )
 }

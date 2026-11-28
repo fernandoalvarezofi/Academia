@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { z } from 'zod'
 import { requireRole } from '@/shared/auth/session'
 import { getCourseView } from '@/modules/progress/lessons'
+import { listStudentQuizzes } from '@/modules/assessments/services'
 import { EmptyState } from '@/shared/ui/empty-state'
 
 export const metadata: Metadata = { title: 'Curso' }
@@ -15,7 +16,10 @@ export default async function CampusCoursePage({ params }: Props) {
   const { courseId } = await params
   const session = await requireRole(['student'], `/campus/cursos/${courseId}`)
   if (!z.uuid().safeParse(courseId).success) notFound()
-  const course = await getCourseView(courseId, session.profile.id)
+  const [course, quizzes] = await Promise.all([
+    getCourseView(courseId, session.profile.id),
+    listStudentQuizzes(courseId, session.profile.id),
+  ])
   if (!course) notFound()
 
   return (
@@ -48,6 +52,32 @@ export default async function CampusCoursePage({ params }: Props) {
           </section>
         ))
       )}
+      {quizzes.length > 0 ? (
+        <section aria-labelledby="evaluaciones" className="rounded-lg border border-line bg-surface">
+          <h2 id="evaluaciones" className="border-b border-line px-5 py-3 text-h4">Evaluaciones</h2>
+          <ul className="divide-y divide-line">
+            {quizzes.map((quiz) => (
+              <li key={quiz.id}>
+                <Link
+                  href={`/campus/cursos/${course.id}/evaluaciones/${quiz.id}` as Route}
+                  className="flex items-center justify-between gap-4 px-5 py-3 text-body hover:bg-raised"
+                >
+                  <span className="text-fg">{quiz.title}</span>
+                  <span className={`text-caption ${quiz.passed ? 'text-status-success-fg' : 'text-fg-muted'}`}>
+                    {quiz.passed
+                      ? `Aprobada · ${quiz.bestScore} %`
+                      : quiz.openAttemptId
+                        ? 'Intento en curso'
+                        : quiz.bestScore !== null
+                          ? `Mejor nota ${quiz.bestScore} %`
+                          : 'Pendiente'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   )
 }

@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import type { Route } from 'next'
 import { notFound } from 'next/navigation'
+import { listCourseQuizzes } from '@/modules/assessments/admin'
+import { createQuizAction } from '@/modules/assessments/actions'
 import { z } from 'zod'
 import { requireRole } from '@/shared/auth/session'
 import { getCourseOutline, listProgramOptions, listTeacherOptions } from '@/modules/courses/admin'
@@ -28,9 +32,10 @@ export default async function EditCoursePage({ params }: Props) {
   const outline = await getCourseOutline(id)
   if (!outline) notFound()
   const isAdmin = session.profile.role === 'admin'
-  const [teacherOptions, programOptions] = isAdmin
-    ? await Promise.all([listTeacherOptions(), listProgramOptions()])
-    : [[], []]
+  const [quizzes, [teacherOptions, programOptions]] = await Promise.all([
+    listCourseQuizzes(id),
+    isAdmin ? Promise.all([listTeacherOptions(), listProgramOptions()]) : Promise.resolve([[], []] as const),
+  ])
 
   return (
     <div className="flex flex-col gap-10">
@@ -139,6 +144,50 @@ export default async function EditCoursePage({ params }: Props) {
           />
           <button type="submit" className={button}>
             Agregar módulo
+          </button>
+        </form>
+      </section>
+
+      <section aria-labelledby="evaluaciones" className="flex flex-col gap-4">
+        <div>
+          <h2 id="evaluaciones" className="text-h3">
+            Evaluaciones
+          </h2>
+          <p className="mt-1 text-body-sm text-fg-secondary">
+            El certificado se emite al aprobar todas las evaluaciones publicadas. Si el curso no tiene evaluaciones, al completar
+            todas las lecciones.
+          </p>
+        </div>
+        {quizzes.length > 0 ? (
+          <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+            {quizzes.map((quiz) => (
+              <li key={quiz.id}>
+                <Link
+                  href={`/admin/cursos/${id}/evaluaciones/${quiz.id}` as Route}
+                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-body-sm hover:bg-raised"
+                >
+                  <span className="text-fg">{quiz.title}</span>
+                  <span className="text-fg-muted">
+                    {quiz.questionCount} preguntas · aprueba con {quiz.passing_score} % ·{' '}
+                    {quiz.status === 'published' ? 'Publicada' : 'Borrador'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <form action={createQuizAction} className="flex gap-2">
+          <input type="hidden" name="courseId" value={id} />
+          <input
+            name="title"
+            required
+            maxLength={200}
+            placeholder="Título de la nueva evaluación"
+            aria-label="Título de la nueva evaluación"
+            className={`${input} flex-1`}
+          />
+          <button type="submit" className={button}>
+            Crear evaluación
           </button>
         </form>
       </section>
