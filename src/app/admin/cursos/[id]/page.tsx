@@ -1,0 +1,140 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { z } from 'zod'
+import { requireRole } from '@/shared/auth/session'
+import { getCourseOutline, listProgramOptions, listTeacherOptions } from '@/modules/courses/admin'
+import {
+  addLessonAction,
+  addModuleAction,
+  assignTeacherAction,
+  linkProgramAction,
+  setLessonStatusAction,
+} from '@/modules/courses/actions'
+import { CourseForm } from '@/modules/courses/components/course-form'
+
+export const metadata: Metadata = { title: 'Editar curso' }
+
+const input = 'min-h-10 rounded-md border border-line-control bg-surface px-3 text-body-sm'
+const button = 'min-h-10 rounded-full px-4 text-label ring-1 ring-line ring-inset hover:bg-raised'
+const lessonTypes = { video: 'Video', resource: 'Recurso', live_session: 'Clase en vivo' } as const
+
+type Props = { params: Promise<{ id: string }> }
+
+export default async function EditCoursePage({ params }: Props) {
+  const { id } = await params
+  const session = await requireRole(['admin', 'teacher'], `/admin/cursos/${id}`)
+  if (!z.uuid().safeParse(id).success) notFound()
+  const outline = await getCourseOutline(id)
+  if (!outline) notFound()
+  const isAdmin = session.profile.role === 'admin'
+  const [teacherOptions, programOptions] = isAdmin
+    ? await Promise.all([listTeacherOptions(), listProgramOptions()])
+    : [[], []]
+
+  return (
+    <div className="flex flex-col gap-10">
+      <h1 className="text-h1-mobile sm:text-h1">{outline.course.title}</h1>
+
+      <section aria-labelledby="datos" className="flex flex-col gap-4">
+        <h2 id="datos" className="text-h3">Datos del curso</h2>
+        <CourseForm course={outline.course} />
+      </section>
+
+      <section aria-labelledby="contenido" className="flex flex-col gap-4">
+        <h2 id="contenido" className="text-h3">Módulos y lecciones</h2>
+        {outline.modules.map((module) => (
+          <div key={module.id} className="rounded-lg border border-line bg-surface">
+            <p className="border-b border-line px-5 py-3 text-h4">
+              {module.position + 1}. {module.title}
+            </p>
+            <ul className="divide-y divide-line">
+              {module.lessons.map((lesson) => (
+                <li key={lesson.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-body-sm">
+                  <span className="text-fg">
+                    {lesson.title} <span className="text-fg-muted">· {lessonTypes[lesson.type]}</span>
+                  </span>
+                  <form action={setLessonStatusAction} className="flex items-center gap-3">
+                    <input type="hidden" name="courseId" value={id} />
+                    <input type="hidden" name="lessonId" value={lesson.id} />
+                    <input type="hidden" name="status" value={lesson.status === 'published' ? 'draft' : 'published'} />
+                    <span className="text-fg-muted">{lesson.status === 'published' ? 'Publicada' : 'Borrador'}</span>
+                    <button type="submit" className="text-link hover:text-link-hover">
+                      {lesson.status === 'published' ? 'Despublicar' : 'Publicar'}
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+            <form action={addLessonAction} className="flex flex-wrap items-end gap-2 border-t border-line px-5 py-4">
+              <input type="hidden" name="courseId" value={id} />
+              <input type="hidden" name="moduleId" value={module.id} />
+              <input name="title" required maxLength={200} placeholder="Título de la lección" aria-label="Título de la lección" className={`${input} flex-1`} />
+              <select name="type" aria-label="Tipo de lección" className={input} defaultValue="video">
+                <option value="video">Video</option>
+                <option value="resource">Recurso</option>
+                <option value="live_session">Clase en vivo</option>
+              </select>
+              <input name="videoId" maxLength={100} placeholder="ID de video (Bunny)" aria-label="ID de video de Bunny Stream" className={input} />
+              <input name="url" maxLength={1000} placeholder="Enlace https de Zoom o Meet" aria-label="Enlace de la clase en vivo" className={input} />
+              <button type="submit" className={button}>Agregar lección</button>
+            </form>
+          </div>
+        ))}
+        <form action={addModuleAction} className="flex gap-2">
+          <input type="hidden" name="courseId" value={id} />
+          <input name="title" required maxLength={200} placeholder="Nombre del nuevo módulo" aria-label="Nombre del nuevo módulo" className={`${input} flex-1`} />
+          <button type="submit" className={button}>Agregar módulo</button>
+        </form>
+      </section>
+
+      {isAdmin ? (
+        <section aria-labelledby="docentes" className="grid gap-8 md:grid-cols-2">
+          <div className="flex flex-col gap-3">
+            <h2 id="docentes" className="text-h3">Docentes</h2>
+            <ul className="text-body-sm text-fg-secondary">
+              {outline.teachers.length === 0 ? (
+                <li>Sin docentes asignados.</li>
+              ) : (
+                outline.teachers.map((teacher) => <li key={teacher.id}>{teacher.fullName}</li>)
+              )}
+            </ul>
+            {teacherOptions.length > 0 ? (
+              <form action={assignTeacherAction} className="flex gap-2">
+                <input type="hidden" name="courseId" value={id} />
+                <select name="teacherId" aria-label="Docente a asignar" className={`${input} flex-1`}>
+                  {teacherOptions.map((teacher) => (
+                    <option key={teacher.id} value={teacher.id}>{teacher.fullName}</option>
+                  ))}
+                </select>
+                <button type="submit" className={button}>Asignar</button>
+              </form>
+            ) : (
+              <p className="text-body-sm text-fg-muted">Para asignar docentes, primero dales el rol de docente en Usuarios.</p>
+            )}
+          </div>
+          <div className="flex flex-col gap-3">
+            <h2 className="text-h3">Programas</h2>
+            <ul className="text-body-sm text-fg-secondary">
+              {outline.programs.length === 0 ? (
+                <li>No forma parte de ningún programa.</li>
+              ) : (
+                outline.programs.map((program) => <li key={program.id}>{program.title}</li>)
+              )}
+            </ul>
+            {programOptions.length > 0 ? (
+              <form action={linkProgramAction} className="flex gap-2">
+                <input type="hidden" name="courseId" value={id} />
+                <select name="programId" aria-label="Programa" className={`${input} flex-1`}>
+                  {programOptions.map((program) => (
+                    <option key={program.id} value={program.id}>{program.title}</option>
+                  ))}
+                </select>
+                <button type="submit" className={button}>Agregar al programa</button>
+              </form>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  )
+}
