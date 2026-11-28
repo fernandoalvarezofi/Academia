@@ -11,7 +11,15 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       areaLabel="Administración académica"
       userName={session.profile.fullName}
       roleLabel={isAdmin ? 'Administrador' : 'Docente'}
-      navigation={[{ href: '/admin', label: 'Panel' }]}
+      navigation={
+        isAdmin
+          ? [
+              { href: '/admin', label: 'Panel' },
+              { href: '/admin/solicitudes', label: 'Solicitudes' },
+              { href: '/admin/programas', label: 'Programas' },
+            ]
+          : [{ href: '/admin', label: 'Mis cursos' }]
+      }
     >
       {children}
     </WorkspaceShell>
