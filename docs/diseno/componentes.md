@@ -10,7 +10,7 @@ Convenciones de este documento:
 - **Deshabilitado**: `text-fg-disabled`, fondo `bg-sunken`, borde `line`, cursor `not-allowed`, sin hover. Se prefiere no deshabilitar y explicar el motivo (ver Botón).
 - Todo elemento interactivo ejecuta una acción real; si la función no existe, el componente no se renderiza (`CLAUDE.md` §8).
 
-Índice: 1 Botón · 2 Enlace · 3 Campo de texto · 4 Área de texto · 5 Campo de contraseña · 6 Código de verificación (2FA) · 7 Select · 8 Combobox de búsqueda · 9 Checkbox · 10 Radio y opción de respuesta · 11 Switch · 12 Buscador · 13 Filtros · 14 Formulario · 15 Tabla de datos · 16 Lista descriptiva · 17 Paginación · 18 Encabezado del sitio público · 19 Barra lateral · 20 Migas de pan · 21 Pestañas · 22 Acordeón · 23 Temario del curso · 24 Menú desplegable · 25 Diálogo · 26 Diálogo de confirmación · 27 Panel lateral · 28 Toast · 29 Alerta en línea · 30 Badge de estado · 31 Reproductor de video · 32 Lista de materiales · 33 Barra de progreso · 34 Temporizador · 35 Carga de archivos · 36 Estado vacío · 37 Skeleton · 38 Indicador de carga · 39 Avatar · 40 Tarjeta de curso · 41 Indicador numérico · 42 Hilo de mensajes · 43 Tooltip · 44 Encabezado de página · 45 Pie de página · 46 Marco de dispositivo · 47 Índice de áreas · 48 Decisión sobre solicitud · 49 Lista de filas con etiqueta · 50 Marco de vista.
+Índice: 1 Botón · 2 Enlace · 3 Campo de texto · 4 Área de texto · 5 Campo de contraseña · 6 Código de verificación (2FA) · 7 Select · 8 Combobox de búsqueda · 9 Checkbox · 10 Radio y opción de respuesta · 11 Switch · 12 Buscador · 13 Filtros · 14 Formulario · 15 Tabla de datos · 16 Lista descriptiva · 17 Paginación · 18 Encabezado del sitio público · 19 Barra lateral · 20 Migas de pan · 21 Pestañas · 22 Acordeón · 23 Temario del curso · 24 Menú desplegable · 25 Diálogo · 26 Diálogo de confirmación · 27 Panel lateral · 28 Toast · 29 Alerta en línea · 30 Badge de estado · 31 Reproductor de video · 32 Lista de materiales · 33 Barra de progreso · 34 Temporizador · 35 Carga de archivos · 36 Estado vacío · 37 Skeleton · 38 Indicador de carga · 39 Avatar · 40 Tarjeta de curso · 41 Indicador numérico · 42 Hilo de mensajes · 43 Tooltip · 44 Encabezado de página · 45 Pie de página · 46 Marco de dispositivo · 47 Bloque de área · 48 Decisión sobre solicitud · 49 Lista de filas con etiqueta · 50 Marco de vista · 51 Selector vertical con vista asociada.
 
 Temas: los valores de los tokens semánticos citados cambian con el tema del entorno (oscuro en el sitio público; claro de trabajo en campus y administración, `sistema-de-diseno.md` §2). Los componentes no tienen variantes por tema.
 
@@ -340,10 +340,13 @@ Uso: catálogo público y "Mis cursos" del campus. Es la única tarjeta del sist
 - Misma estructura. `overline` con tipo y área ("DIPLOMATURA · PROTECCIÓN DE DATOS PERSONALES"; con varias áreas, la primera y "+1"). Título `h4`, resumen de una línea, metadatos en `font-mono` `caption` separados por " · " (cantidad de cursos, duración, modalidad: solo los cargados). Badge de oferta abajo (componente 30: "Inscripción abierta" / "Inscripción cerrada").
 - Sin precios ni aranceles (Propuesta §12).
 
-**Variante compacta** (héroe de la home, `home.md` H-01):
-- Ancho `clamp(8.5rem, 16vw, 11.5rem)`, portada 4:5 `radius-md` con anillo `line` y sombra `shadow-raised`. Portada tipográfica sobre `surface` si falta.
-- Chip `glass` con el tipo arriba a la izquierda sobre la portada; título `h4` y fecha de inicio (Geist Mono `caption`, si existe) debajo de la portada. Sin ícono de reproducción.
+**Variante compacta** (grilla 2×2 del héroe, `home.md` H-01):
+- Portada 4:3 `radius-md` con anillo `line` (1:1 en mobile). Portada tipográfica sobre `surface` si falta.
+- Sobre la portada: chip `glass` con el tipo arriba a la izquierda y chip de duración en Geist Mono abajo a la izquierda (solo si existe). Debajo: título `h4` y docente o coordinación en `body-sm` `fg-secondary`. Sin ícono de reproducción.
 - Hover y foco: elevación de 4 px; la primera tarjeta suma `shadow-glow`.
+
+**Variante publicación** (`home.md` H-05):
+- Imagen 16:9 si existe (sin imagen no hay portada simulada), badge de tipo (Noticia / Investigación), fecha en Geist Mono `caption`, título `h3` como enlace y resumen de dos líneas.
 
 ## 41. Indicador numérico
 
@@ -374,19 +377,19 @@ Sitio público: fondo `canvas` con línea superior `line`, columnas de enlaces (
 
 ## 46. Marco de dispositivo
 
-Reemplaza al selector vertical (la home ya no lo usa). Uso: captura del campus en un teléfono o una notebook (`home.md` H-05).
+Uso: captura del campus en un teléfono o una notebook en páginas informativas; la home usa el marco de vista (componente 50).
 - Teléfono: proporción 9:19,5, `radius-xl`, borde de 1 px `line-strong` sobre `raised`, isla superior de 28 × 8 px, sombra `shadow-raised`. Notebook: pantalla 16:10 con `radius-lg` y base de 6 px `raised`.
 - Dentro, la captura real en tema claro con `alt` que describe la pantalla. Leyenda `caption` `fg-muted` debajo: "Vista de la plataforma con datos de demostración."
 - Sin captura aprobada, el componente no se renderiza.
 
-## 47. Índice de áreas
+## 47. Bloque de área
 
-Reemplaza al bloque de área. Uso: franja de áreas de la home (`home.md` H-02) y encabezado de la página de área (variante de un solo elemento, sin enlace).
-- `nav aria-label="Áreas"` con lista de enlaces separados por líneas verticales `line`, sobre `surface` con líneas superior e inferior.
-- Cada enlace: índice "01" en Geist Mono `caption` `fg-muted` elevado 0,9 em, nombre en Geist 700 a `clamp(1.9rem, 4vw, 3rem)`, tracking -0.04em, cantidad real en `caption` `fg-muted`; padding 24 × 28 px. Nombre accesible "{Área}, {n} programas".
-- Hover y foco: nombre `fg` pleno, subrayado que se dibuja, cantidad en `fg-accent`, flecha de 18 px en `fg-accent` que entra desde abajo a la izquierda, fondo blanco al 4 %.
-- Desborde: desplazamiento horizontal manual con ajuste por elemento y fundido en los bordes; el foco desplaza el elemento a la vista. Nunca en bucle automático.
-- Mobile: lista vertical con filas separadas por `line`.
+Uso: áreas de la home (`home.md` H-03, patrón "escuelas" del video) y, como variante de un solo elemento sin enlace, encabezado de la página de área (P-10b).
+- Un único `<a>` que envuelve el bloque y su línea inferior; nombre accesible "{Área}, {n} programas".
+- Bloque `surface` con `shadow-card`, `radius-lg`, proporción 4:3 (M 1:1). Arriba a la izquierda, índice "01" en Geist Mono `caption` `fg-muted`; abajo a la izquierda, nombre del área en Geist 700 `h2` (M `h3`) con tracking -0.03em; fondo con retícula de líneas `line-subtle`.
+- Debajo del bloque: cantidad real de programas en `body-sm` `fg-secondary` y flecha de 16 px.
+- Hover y foco: elevación de 4 px, `shadow-raised`, índice y flecha en `fg-accent`, subrayado del nombre que se dibuja. Sin cambio de fondo ni colores por área.
+- Más de 6 áreas: fila con desplazamiento manual, ajuste por bloque y botones "Anterior" / "Siguiente" (con `aria-controls`); nunca automático.
 - Un área oculta o sin oferta publicada no se renderiza.
 
 ## 48. Decisión sobre solicitud
@@ -403,19 +406,29 @@ Uso: aprobación y rechazo de solicitudes de inscripción en administración (AD
 
 ## 49. Lista de filas con etiqueta
 
-Uso: características en la home (H-05, H-06, H-07, H-08) y fichas públicas.
+Uso: tipos de oferta y clases en vivo en la home (H-03, H-04) y fichas públicas.
 - `dl` (o `ul` si no hay etiqueta) con línea `line` arriba y entre filas; padding vertical 20 px.
 - Columna de etiqueta de 140 px (D y T): `overline` en Geist Mono, `fg-muted`. Columna de contenido: título `h4` `fg` y texto `body-sm` `fg-secondary`.
 - Variante simple: sin etiqueta, solo texto `body` `fg` por fila (viñetas de H-06).
 - Mobile: la etiqueta pasa arriba del título.
 - Filas no interactivas salvo que contengan un enlace explícito.
+- Variante enlazada (tipos de oferta en `home.md` H-03): cada fila es un enlace con título en Geist 700 `h2`, cantidad real en `caption` `fg-muted` y flecha que avanza 4 px; hover con subrayado que se dibuja y flecha en `fg-accent`.
 
 ## 50. Marco de vista
 
-Uso: capturas de pantallas del campus o la administración en la home (H-06, H-07).
+Uso: capturas de pantallas del campus en la home (H-02, dentro del selector, componente 51).
 - Placa `data-theme="light"` (`surface` claro), `radius-lg`, `shadow-raised`. Barra superior de 40 px con `overline` del nombre de la vista en `fg` y ruta en Geist Mono `caption` `fg-muted` (por ejemplo, `/campus/…/leccion`), separada por `line`.
 - Contenido: captura real con `alt`. Pie de 32 px con la leyenda "Vista de la plataforma con datos de demostración." en Geist Mono `caption` `fg-muted`.
 - Sin captura aprobada, el componente no se renderiza. No se usan maquetas dibujadas que simulen datos.
+
+## 51. Selector vertical con vista asociada
+
+Uso: experiencia del campus en la home (`home.md` H-02, patrón de beneficios del video).
+- Patrón ARIA "tabs" con `aria-orientation="vertical"`: flechas arriba/abajo, Inicio/Fin, activación manual con Enter o Espacio. El `tabpanel` contiene el marco de vista (componente 50) y el texto del ítem.
+- Ítem inactivo: bloque `surface`, `shadow-card`, `radius-lg`, alto 64 px, `overline` en Geist Mono `fg-muted`. Hover: `overline` en `fg` y anillo `line-strong`.
+- Ítem activo: bloque `raised`, alto según contenido, borde izquierdo de 2 px `fg-accent`, `overline` en `fg-accent` y titular `h3` en `fg`. Sin relleno de color de acento.
+- Cambio de captura con fundido de 180 ms (inmediato con movimiento reducido). Sin rotación automática ni activación por desplazamiento.
+- Tablet: `tablist` horizontal. Mobile: sin pestañas; ítems en secuencia con todo su contenido.
 
 ## Reglas transversales de accesibilidad
 

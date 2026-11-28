@@ -1,10 +1,11 @@
 import Link from 'next/link'
+import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
-import { homeNavigation } from '../content'
+import { enrollmentLink, type NavigationItem } from '../navigation'
 import { BrandName } from './brand-name'
 import { SiteMobileMenu } from './site-mobile-menu'
 
-export function SiteHeader() {
+export function SiteHeader({ navigation }: { navigation: NavigationItem[] }) {
   return (
     <header className="sticky top-0 z-10 border-b border-line-subtle glass-header">
       <Container className="flex h-14 items-center justify-between gap-6 md:h-16">
@@ -16,7 +17,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {homeNavigation.map((item) => (
+            {navigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -28,7 +29,17 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <SiteMobileMenu items={homeNavigation} />
+        <div className="flex items-center gap-3">
+          <ButtonLink
+            href={enrollmentLink.href}
+            variant="secondary"
+            size="md"
+            className="hidden sm:inline-flex"
+          >
+            {enrollmentLink.label}
+          </ButtonLink>
+          <SiteMobileMenu items={[...navigation, enrollmentLink]} />
+        </div>
       </Container>
     </header>
   )

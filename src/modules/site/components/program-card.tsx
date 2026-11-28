@@ -1,128 +1,61 @@
-import Image from 'next/image'
-import Link from 'next/link'
-import type { Route } from 'next'
 import { GridPattern } from '@/shared/ui/grid-pattern'
-import { formatDate } from '../format-date'
-
-export type ProgramPreview = {
-  id: string
-  href: Route
-  typeLabel: string
-  areaLabel?: string
-  title: string
-  summary?: string
-  details: string[]
-  isEnrollmentOpen: boolean
-  startsOn?: string
-  cover?: { url: string; alt: string }
-}
-
-type ProgramCoverProps = {
-  program: ProgramPreview
-  aspectClass: string
-  sizes: string
-}
-
-function ProgramCover({ program, aspectClass, sizes }: ProgramCoverProps) {
-  return (
-    <div className={`relative overflow-hidden bg-surface ${aspectClass}`}>
-      {program.cover ? (
-        <Image
-          src={program.cover.url}
-          alt={program.cover.alt}
-          fill
-          sizes={sizes}
-          className="object-cover"
-        />
-      ) : (
-        <>
-          <GridPattern className="text-line-subtle" />
-          <p
-            aria-hidden="true"
-            className="absolute inset-x-4 bottom-4 line-clamp-3 text-h3 text-fg-secondary"
-          >
-            {program.title}
-          </p>
-        </>
-      )}
-    </div>
-  )
-}
-
-function EnrollmentBadge({ isOpen }: { isOpen: boolean }) {
-  return (
-    <span
-      className={`inline-flex items-center self-start rounded-sm px-2 py-0.5 text-caption font-medium ${
-        isOpen
-          ? 'bg-status-success-bg text-status-success-fg'
-          : 'bg-status-neutral-bg text-status-neutral-fg'
-      }`}
-    >
-      {isOpen ? 'Inscripción abierta' : 'Inscripción cerrada'}
-    </span>
-  )
-}
-
-const cardTitleLinkClasses = 'after:absolute after:inset-0 group-hover:underline'
-
-export function ProgramCard({ program }: { program: ProgramPreview }) {
-  const category = [program.typeLabel, program.areaLabel].filter(Boolean).join(' · ')
-
-  return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-surface shadow-card transition duration-300 ease-out-quint focus-within:-translate-y-1 focus-within:shadow-raised hover:-translate-y-1 hover:shadow-raised">
-      <ProgramCover
-        program={program}
-        aspectClass="aspect-video"
-        sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
-      />
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <p className="font-mono text-overline text-fg-muted uppercase">{category}</p>
-        <h3 className="text-h4">
-          <Link href={program.href} className={cardTitleLinkClasses}>
-            {program.title}
-          </Link>
-        </h3>
-        {program.summary && (
-          <p className="line-clamp-1 text-body-sm text-fg-secondary">{program.summary}</p>
-        )}
-        {program.details.length > 0 && (
-          <p className="font-mono text-caption text-fg-muted">{program.details.join(' · ')}</p>
-        )}
-        <div className="mt-auto pt-2">
-          <EnrollmentBadge isOpen={program.isEnrollmentOpen} />
-        </div>
-      </div>
-    </article>
-  )
-}
+import type { ProgramPreview } from '../home-content'
 
 type CompactProgramCardProps = {
   program: ProgramPreview
   isFeatured: boolean
+  isWide: boolean
 }
 
-export function CompactProgramCard({ program, isFeatured }: CompactProgramCardProps) {
+function CoverPlaceholder() {
   return (
-    <article className="group relative w-34 shrink-0 snap-start md:w-46">
+    <div aria-hidden="true" className="absolute inset-0 bg-surface">
+      <GridPattern className="text-line-subtle" />
+      <div className="absolute -right-10 -bottom-12 size-40 rounded-full bg-radial from-selected to-transparent to-70%" />
+      <svg
+        viewBox="0 0 48 56"
+        focusable="false"
+        className="absolute top-1/2 left-1/2 h-1/3 -translate-x-1/2 -translate-y-1/2 text-line-strong"
+      >
+        <path
+          d="M24 2 4 10v16c0 13 8.5 23 20 28 11.5-5 20-15 20-28V10L24 2Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      </svg>
+    </div>
+  )
+}
+
+export function CompactProgramCard({ program, isFeatured, isWide }: CompactProgramCardProps) {
+  return (
+    <article>
       <div
-        className={`relative overflow-hidden rounded-md shadow-raised transition duration-300 ease-out-quint group-focus-within:-translate-y-1 group-hover:-translate-y-1 ${
-          isFeatured ? 'group-focus-within:shadow-glow group-hover:shadow-glow' : ''
+        className={`relative overflow-hidden rounded-md ${isFeatured ? 'shadow-glow' : 'shadow-card'} ${
+          isWide ? 'aspect-video' : 'aspect-square sm:aspect-4/3'
         }`}
       >
-        <ProgramCover program={program} aspectClass="aspect-4/5" sizes="184px" />
-        <span className="absolute top-2 left-2 rounded-sm glass px-2 py-1 font-mono text-overline text-fg uppercase">
-          {program.typeLabel}
-        </span>
+        <CoverPlaceholder />
+        <div className="absolute inset-x-2 top-2 flex">
+          <span className="truncate rounded-sm glass px-2 py-1 font-mono text-overline text-fg uppercase max-sm:tracking-normal">
+            {program.typeLabel}
+          </span>
+        </div>
+        {program.durationLabel && (
+          <span className="absolute bottom-2 left-2 rounded-sm glass px-2 py-1 font-mono text-caption text-fg">
+            {program.durationLabel}
+          </span>
+        )}
       </div>
-      <h3 className="mt-3 text-h4">
-        <Link href={program.href} className={cardTitleLinkClasses}>
-          {program.title}
-        </Link>
-      </h3>
-      {program.startsOn && (
-        <p className="mt-1 font-mono text-caption text-fg-muted">
-          <time dateTime={program.startsOn}>{formatDate(program.startsOn)}</time>
-        </p>
+      <h3 className="mt-3 text-h4 text-fg">{program.title}</h3>
+      {program.coordinationLabel && (
+        <p className="mt-1 text-body-sm text-fg-secondary">{program.coordinationLabel}</p>
+      )}
+      {!program.isEnrollmentOpen && (
+        <span className="mt-2 inline-flex rounded-sm bg-status-neutral-bg px-2 py-0.5 text-caption font-medium text-status-neutral-fg">
+          Inscripción cerrada
+        </span>
       )}
     </article>
   )

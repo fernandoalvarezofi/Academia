@@ -1,85 +1,66 @@
-import type { Route } from 'next'
-
 export const institution = {
   name: 'Academia de Ciberseguridad',
   description:
-    'Academia online de ciberseguridad: cursos y programas con clases grabadas y en vivo, campus del alumno, evaluaciones y certificados verificables.',
+    'Academia online de ciberseguridad: diplomaturas, especializaciones, cursos y seminarios con clases grabadas y en vivo, evaluaciones y certificados verificables.',
 } as const
 
-export const hero = {
-  overline: 'Formación en ciberseguridad',
-  valueProposition: 'Formación técnica, de punta a punta.',
-  summary:
-    'Cursos y programas con clases grabadas y en vivo, materiales, evaluaciones y certificados verificables, desde la computadora, la tablet o el celular.',
+export const homeSectionIds = {
+  openPrograms: 'inscripciones-abiertas',
+  campus: 'campus',
+  offer: 'oferta',
+  live: 'en-vivo',
+  news: 'novedades',
+  enrollment: 'inscripciones',
 } as const
 
-export const homeSections = {
-  platform: { id: 'plataforma', label: 'Plataforma' },
-  campus: { id: 'campus', label: 'Campus' },
-  classes: { id: 'clases', label: 'Clases' },
-  certificates: { id: 'certificados', label: 'Certificados' },
-} as const
+export type HomeSectionId = (typeof homeSectionIds)[keyof typeof homeSectionIds]
 
-export const homeNavigation = Object.values(homeSections).map((section) => ({
-  label: section.label,
-  href: `/#${section.id}` as Route,
-}))
-
-export const platformEnvironments = [
+export const campusBenefitRows = [
   {
-    title: 'Sitio público y catálogo',
-    description: 'Oferta formativa, cursos, programas, docentes e información institucional.',
+    viewName: 'Inicio del campus',
+    preview: 'campusHome',
+    previewLabel:
+      'Vista simplificada del inicio del campus con datos de demostración: curso para retomar con su avance, mensaje de un docente y lista de cursos.',
+    lead: 'Un campus que recuerda tu avance.',
+    detail:
+      'Progreso por lección y por curso, la siguiente clase a un clic y mensajes privados con tus docentes, con aviso por correo.',
+    benefits: [
+      { tag: 'Progreso', title: 'Retomá donde dejaste', icon: 'progress' },
+      { tag: 'Cercano', title: 'Consultá a tus docentes', icon: 'messages' },
+    ],
   },
   {
-    title: 'Campus del alumno',
-    description:
-      'Clases, materiales, evaluaciones, progreso, certificados y mensajería con docentes.',
+    viewName: 'Lección',
+    preview: 'lesson',
+    previewLabel:
+      'Vista simplificada de una lección con datos de demostración: video, materiales descargables y temario con el avance.',
+    lead: 'Todo lo de la clase, en una sola pantalla.',
+    detail:
+      'Videos protegidos con calidad adaptable a tu conexión, clases en vivo por Zoom o Meet con su grabación y los materiales de cada lección.',
+    benefits: [
+      { tag: 'Adaptable', title: 'Clases grabadas y en vivo', icon: 'video' },
+      { tag: 'Completo', title: 'Materiales en cada clase', icon: 'materials' },
+    ],
   },
   {
-    title: 'Administración académica',
-    description: 'Usuarios, docentes, cursos, contenidos, evaluaciones y reportes.',
+    viewName: 'Evaluación y certificado',
+    preview: 'assessment',
+    previewLabel:
+      'Vista simplificada de un cuestionario con tiempo límite y de un certificado aprobado con su código, con datos de demostración.',
+    lead: 'Aprobá y certificá sin trámites.',
+    detail:
+      'Cuestionarios con corrección automática, intentos, tiempo límite y nota mínima. Al aprobar, un certificado con código único y validación pública.',
+    benefits: [
+      { tag: 'Interactivo', title: 'Evaluá lo que aprendiste', icon: 'quiz' },
+      { tag: 'Verificable', title: 'Certificados verificables', icon: 'certificate' },
+    ],
   },
 ] as const
 
-export const practicalEnvironment = {
-  title: 'Entorno práctico',
-  stage: 'Etapa posterior',
-  description:
-    'Desafíos y laboratorios aislados, con infraestructura propia, en una etapa posterior.',
-} as const
+export type CampusBenefitIcon = (typeof campusBenefitRows)[number]['benefits'][number]['icon']
 
-export const campusFeatures = [
-  {
-    label: 'Progreso',
-    title: 'Retomá donde dejaste',
-    description: 'Avance por lección y por curso, y acceso directo a la siguiente clase.',
-  },
-  {
-    label: 'Materiales',
-    title: 'Todo en cada clase',
-    description: 'PDF, documentos, presentaciones e imágenes junto al video.',
-  },
-  {
-    label: 'Evaluaciones',
-    title: 'Corrección automática',
-    description: 'Cuestionarios con intentos, tiempo límite y nota mínima.',
-  },
-  {
-    label: 'Consultas',
-    title: 'Hablá con tus docentes',
-    description: 'Mensajes privados desde cada curso o lección, con aviso por correo.',
-  },
-] as const
-
-export const classFeatures = [
-  'Videos con calidad adaptable a tu conexión.',
-  'Protegidos: se ven solo dentro del campus.',
-  'Clases en vivo por Zoom o Meet, con el enlace en tu curso.',
-  'La grabación queda publicada como lección.',
-] as const
-
-export const certificateFeatures = [
-  'Emisión automática al aprobar el curso.',
-  'Código único en cada certificado.',
-  'Página pública de validación.',
+export const liveClassRows = [
+  'El enlace de cada clase en vivo se publica en tu curso.',
+  'La grabación queda disponible como lección.',
+  'Videos con calidad adaptable, protegidos dentro del campus.',
 ] as const

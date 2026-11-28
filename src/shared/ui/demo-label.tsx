@@ -1,5 +1,3 @@
-export const DEMO_CAPTION = 'Vista de la plataforma con datos de demostración.'
-
 export function DemoBadge({ className = '' }: { className?: string }) {
   return (
     <span

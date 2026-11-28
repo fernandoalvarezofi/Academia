@@ -1,14 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import type { Route } from 'next'
 import { Menu, X } from 'lucide-react'
 import { useRef, useState } from 'react'
-
-type NavigationItem = {
-  label: string
-  href: Route
-}
+import type { NavigationItem } from '../navigation'
 
 const MENU_ID = 'menu-movil'
 const menuButtonClasses =

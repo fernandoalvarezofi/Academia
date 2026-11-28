@@ -1,33 +1,39 @@
 import type { Metadata } from 'next'
-import { AreasIndex } from '@/modules/site/components/areas-index'
-import { CampusShowcase } from '@/modules/site/components/campus-showcase'
-import { CertificatesShowcase } from '@/modules/site/components/certificates-showcase'
-import { ClassesShowcase } from '@/modules/site/components/classes-showcase'
+import { AcademicOffer } from '@/modules/site/components/academic-offer'
+import { CampusBento } from '@/modules/site/components/campus-bento'
 import { ClosingCall } from '@/modules/site/components/closing-call'
-import { FacultyPreview } from '@/modules/site/components/faculty-preview'
 import { HomeHero } from '@/modules/site/components/home-hero'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
-import { PlatformEnvironments } from '@/modules/site/components/platform-environments'
-import { ProgramOffer } from '@/modules/site/components/program-offer'
+import { LiveAndFaculty } from '@/modules/site/components/live-and-faculty'
+import { getHomeContent, hasAcademicOffer } from '@/modules/site/home-content'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-// Áreas, programas, docentes y publicaciones llegan con sus tablas en M1/M2; hasta entonces esas secciones no se renderizan.
 export default function HomePage() {
+  const content = getHomeContent()
+  const isAcademicOfferVisible = hasAcademicOffer(content)
+
   return (
     <>
-      <HomeHero openPrograms={[]} />
-      <AreasIndex areas={[]} />
-      <ProgramOffer programs={[]} />
-      <PlatformEnvironments />
-      <CampusShowcase />
-      <ClassesShowcase />
-      <CertificatesShowcase />
-      <FacultyPreview teachers={[]} />
-      <LatestPublications publications={[]} />
-      <ClosingCall />
+      <HomeHero
+        programs={content.programs}
+        hasAcademicOffer={isAcademicOfferVisible}
+        isDemo={content.isDemo}
+      />
+      <CampusBento />
+      <AcademicOffer
+        offerTypes={content.offerTypes}
+        areas={content.areas}
+        isDemo={content.isDemo}
+      />
+      <LiveAndFaculty teachers={content.teachers} isDemo={content.isDemo} />
+      <LatestPublications publications={content.publications} isDemo={content.isDemo} />
+      <ClosingCall
+        hasOpenPrograms={content.programs.some((program) => program.isEnrollmentOpen)}
+        hasAcademicOffer={isAcademicOfferVisible}
+      />
     </>
   )
 }
