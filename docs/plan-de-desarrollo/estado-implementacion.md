@@ -31,9 +31,9 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 | Panel del estudiante con cursos, avance y retomar | 🟡 |
 | Mis solicitudes | 🟡 |
 | Cursos y módulos, clases y materiales (vista de lección, video Bunny, descarga firmada) | ⬜ |
-| Evaluaciones (cuestionarios, intentos, tiempo límite, corrección automática) | ⬜ |
+| Evaluaciones (cuestionarios, intentos, tiempo límite, corrección automática) | ✅ verificado en staging con 30 casos de permisos y flujo |
 | Seguimiento del progreso por lección | 🟡 (base y función listas; falta la vista de lección) |
-| Certificados con código único y validación pública | ⬜ |
+| Certificados con código único y validación pública | ✅ |
 | Historial académico | ⬜ |
 | Mensajería alumno-docente y aviso por correo | ⬜ |
 
@@ -53,7 +53,7 @@ Estados: ✅ funcionando y verificado en ejecución · 🟡 construido, falta pr
 
 1. Usuarios y cursos en la administración (habilita a los docentes).
 2. Vista de lección para el alumno con progreso y materiales.
-3. Evaluaciones y certificados con validación pública.
+3. ~~Evaluaciones y certificados con validación pública.~~ Hecho.
 4. Contenido institucional en la administración.
 5. Mensajería, correos, historial y reportes.
 6. Endurecimiento: funciones auxiliares a esquema privado, captcha, monitoreo, respaldos.
