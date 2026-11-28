@@ -10,7 +10,13 @@ export type ThreadSummary = {
   unread: boolean
 }
 
-export type ThreadMessage = { id: string; body: string; createdAt: string; authorLabel: string; own: boolean }
+export type ThreadMessage = {
+  id: string
+  body: string
+  createdAt: string
+  authorLabel: string
+  own: boolean
+}
 
 export type ThreadDetail = {
   id: string
@@ -33,7 +39,9 @@ export async function listThreads(): Promise<ThreadSummary[]> {
   const [{ data, error }, unread] = await Promise.all([
     supabase
       .from('message_threads')
-      .select('id, last_message_at, courses ( title ), profiles!message_threads_student_id_fkey ( full_name ), messages ( body, created_at )')
+      .select(
+        'id, last_message_at, courses ( title ), profiles!message_threads_student_id_fkey ( full_name ), messages ( body, created_at )',
+      )
       .order('last_message_at', { ascending: false })
       .order('created_at', { referencedTable: 'messages', ascending: false })
       .limit(1, { referencedTable: 'messages' })
@@ -56,7 +64,9 @@ export async function getThread(threadId: string, viewerId: string): Promise<Thr
   const supabase = await createSupabaseServerClient()
   const { data: thread } = await supabase
     .from('message_threads')
-    .select('id, course_id, student_id, courses ( title ), profiles!message_threads_student_id_fkey ( full_name )')
+    .select(
+      'id, course_id, student_id, courses ( title ), profiles!message_threads_student_id_fkey ( full_name )',
+    )
     .eq('id', threadId)
     .maybeSingle()
   if (!thread) return null
@@ -82,7 +92,11 @@ export async function getThread(threadId: string, viewerId: string): Promise<Thr
       createdAt: message.created_at,
       own: message.author_id === viewerId,
       authorLabel:
-        message.author_id === viewerId ? 'Vos' : message.author_id === thread.student_id ? (studentName ?? 'Alumno') : 'Equipo docente',
+        message.author_id === viewerId
+          ? 'Vos'
+          : message.author_id === thread.student_id
+            ? (studentName ?? 'Alumno')
+            : 'Equipo docente',
     })),
   }
 }

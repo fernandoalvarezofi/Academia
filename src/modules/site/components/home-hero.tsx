@@ -4,6 +4,7 @@ import { DemoBadge } from '@/shared/ui/demo-label'
 import { homeSectionIds } from '../content'
 import type { ProgramPreview } from '../home-content'
 import { CompactProgramCard } from './program-card'
+import { PlatformHighlights } from './platform-highlights'
 
 const MAX_HERO_PROGRAMS = 4
 
@@ -27,20 +28,20 @@ export function HomeHero({ programs, isDemo }: HomeHeroProps) {
   const hasOddCount = heroPrograms.length % 2 === 1
   return (
     <section aria-labelledby="inicio-titulo" className="relative isolate overflow-hidden">
-      {hasPrograms && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/3 right-0 -z-10 size-160 translate-x-1/3 rounded-full bg-radial from-selected to-transparent to-70% blur-3xl"
-        />
-      )}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-40 left-1/2 size-[42rem] -translate-x-1/2 rounded-full bg-radial from-tone-teal/20 to-transparent to-70% blur-2xl" />
+        <div className="absolute top-1/3 -right-40 size-[34rem] rounded-full bg-radial from-tone-indigo/20 to-transparent to-70% blur-2xl" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-line" />
+      </div>
       <Container className="grid gap-14 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-12 lg:items-center lg:gap-6">
-        <div className={hasPrograms ? 'lg:col-span-6 lg:pr-6' : 'lg:col-span-8'}>
-          <p className="font-mono text-overline text-fg-accent uppercase">
-            Formación en ciberseguridad
+        <div className="lg:col-span-6 lg:pr-6">
+          <p className="inline-flex items-center gap-2 rounded-full bg-raised px-3 py-1.5 text-label text-fg-secondary ring-1 ring-line">
+            <span aria-hidden="true" className="size-2 rounded-full bg-tone-teal" />
+            Academia de ciberseguridad
           </p>
           <h1
             id="inicio-titulo"
-            className={`mt-6 text-h1-mobile sm:text-display-mobile md:text-display ${hasPrograms ? 'lg:text-h1 xl:text-display' : ''}`}
+            className="mt-6 text-h1-mobile sm:text-display-mobile md:text-display lg:text-h1 xl:text-display"
           >
             Formación en ciberseguridad, <span className="text-fg-accent">de punta a punta.</span>
           </h1>
@@ -81,6 +82,7 @@ export function HomeHero({ programs, isDemo }: HomeHeroProps) {
             </ul>
           </div>
         )}
+        {!hasPrograms && <PlatformHighlights />}
       </Container>
     </section>
   )
