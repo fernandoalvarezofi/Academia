@@ -10,7 +10,10 @@ export default async function CampusLayout({ children }: { children: ReactNode }
       areaLabel="Campus"
       userName={session.profile.fullName}
       roleLabel="Alumno"
-      navigation={[{ href: '/campus', label: 'Mi panel' }]}
+      navigation={[
+        { href: '/campus', label: 'Mi panel' },
+        { href: '/campus/solicitudes', label: 'Mis solicitudes' },
+      ]}
     >
       {children}
     </WorkspaceShell>

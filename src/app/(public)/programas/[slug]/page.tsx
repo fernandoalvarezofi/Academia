@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Container } from '@/shared/ui/container'
-import { ButtonLink } from '@/shared/ui/button-link'
+import { EnrollmentBox } from '@/modules/enrollments/components/enrollment-box'
 import { getPublishedProgram } from '@/modules/portal/services'
 import { formatHours, programTypeLabels } from '@/modules/portal/labels'
 
@@ -40,9 +40,7 @@ export default async function ProgramPage({ params }: Props) {
                 <dd className="text-fg">{program.courses.length}</dd>
               </div>
             </dl>
-            <ButtonLink href="/inscripciones" variant="primary" size="md">
-              Cómo inscribirme
-            </ButtonLink>
+            <EnrollmentBox programId={program.id} slug={program.slug} />
           </aside>
         </Container>
       </section>
