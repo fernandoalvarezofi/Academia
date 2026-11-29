@@ -1,13 +1,14 @@
 import Link from 'next/link'
 import { Container } from '@/shared/ui/container'
-import { enrollmentLink, signInLink, type NavigationItem } from '../navigation'
+import { enrollmentLink, signInLink, type MenuGroup } from '../navigation'
 import { BrandName } from './brand-name'
+import { MegaMenu } from './mega-menu'
 import { ScrollAwareHeader } from './scroll-aware-header'
 import { SiteMobileMenu } from './site-mobile-menu'
 
 const onBrand = 'text-white group-data-[scrolled=true]:text-fg'
 
-export function SiteHeader({ navigation }: { navigation: NavigationItem[] }) {
+export function SiteHeader({ groups }: { groups: MenuGroup[] }) {
   return (
     <ScrollAwareHeader className="sticky top-0 z-10 border-b border-white/10 bg-glass-brand backdrop-blur-[16px] backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 ease-standard data-[scrolled=true]:border-line data-[scrolled=true]:bg-glass-header data-[scrolled=true]:shadow-[0_8px_24px_-18px_rgb(21_30_29/0.35)]">
       <Container className="flex h-14 items-center justify-between gap-6 md:h-16">
@@ -17,20 +18,7 @@ export function SiteHeader({ navigation }: { navigation: NavigationItem[] }) {
         >
           <BrandName />
         </Link>
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`relative inline-flex min-h-10 items-center text-label ${onBrand} after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out-quint hover:after:scale-x-100 focus-visible:after:scale-x-100`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <MegaMenu groups={groups} />
         <div className="flex items-center gap-3">
           <Link
             href={enrollmentLink.href}
@@ -44,7 +32,7 @@ export function SiteHeader({ navigation }: { navigation: NavigationItem[] }) {
           >
             {signInLink.label}
           </Link>
-          <SiteMobileMenu items={[...navigation, enrollmentLink, signInLink]} />
+          <SiteMobileMenu groups={groups} extraLinks={[enrollmentLink, signInLink]} />
         </div>
       </Container>
     </ScrollAwareHeader>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { SiteFooter } from '@/modules/site/components/site-footer'
 import { SiteHeader } from '@/modules/site/components/site-header'
-import { footerColumns, headerNavigation } from '@/modules/site/navigation'
+import { footerColumns, menuGroups } from '@/modules/site/navigation'
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
@@ -13,7 +13,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         Saltar al contenido
       </a>
       <div className="contents print:hidden">
-        <SiteHeader navigation={headerNavigation} />
+        <SiteHeader groups={menuGroups} />
       </div>
       <main id="contenido">{children}</main>
       <div className="contents print:hidden">
