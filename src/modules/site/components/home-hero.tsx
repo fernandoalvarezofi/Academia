@@ -45,7 +45,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
                       className="aspect-[16/10]"
                     />
                     <span className="flex flex-col items-center gap-2 px-2 pt-3 pb-4 text-center">
-                      <span className="font-display text-caption font-extrabold tracking-wide uppercase">
+                      <span className="font-display text-caption font-extrabold tracking-tight uppercase">
                         {programTypeLabels[type].plural}
                       </span>
                       <span
