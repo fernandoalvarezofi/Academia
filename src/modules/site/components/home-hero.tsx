@@ -5,7 +5,6 @@ import { Award, BookOpen, GraduationCap, Mic, type LucideIcon } from 'lucide-rea
 import { programTypeLabels, programTypeOrder, type ProgramType } from '@/modules/portal/labels'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
-import { LightSweep } from '@/shared/ui/light-sweep'
 import { CircuitArt, type ArtTone } from './circuit-art'
 
 const programTypeArt: Record<ProgramType, { tone: ArtTone; icon: LucideIcon; dark: boolean }> = {
@@ -61,7 +60,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-3xl surface-dark p-6 shadow-[0_24px_60px_-28px_rgb(21_30_29/0.35)] ring-1 ring-line sm:p-8">
+          <div className="rounded-3xl surface-dark p-6 shadow-[0_24px_60px_-28px_rgb(21_30_29/0.35)] ring-1 ring-line sm:p-8">
             <p className="text-h3 text-fg">
               {registrationEnabled ? 'Creá tu cuenta y empezá hoy' : 'Empezá tu formación'}
             </p>
@@ -91,7 +90,6 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
                 Ingresá
               </Link>
             </p>
-            <LightSweep />
           </div>
         </div>
       </Container>
