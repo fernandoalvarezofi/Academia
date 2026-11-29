@@ -34,7 +34,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-3xl bg-surface p-6 shadow-[0_24px_60px_-28px_rgb(21_30_29/0.35)] ring-1 ring-line sm:p-8">
+          <div className="rounded-3xl surface-dark p-6 shadow-[0_24px_60px_-28px_rgb(21_30_29/0.35)] ring-1 ring-line sm:p-8">
             <p className="text-h3 text-fg">
               {registrationEnabled ? 'Creá tu cuenta y empezá hoy' : 'Empezá tu formación'}
             </p>

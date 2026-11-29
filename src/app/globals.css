@@ -256,6 +256,23 @@
   }
 }
 
+@utility surface-dark {
+  --color-fg: var(--color-white);
+  --color-fg-secondary: var(--color-brand-100);
+  --color-fg-muted: var(--color-night-300);
+  --color-line: rgb(255 255 255 / 0.16);
+  --color-line-strong: rgb(255 255 255 / 0.4);
+  --color-raised: rgb(255 255 255 / 0.08);
+  --color-action: var(--color-white);
+  --color-action-hover: var(--color-brand-50);
+  --color-fg-on-action: var(--color-brand-900);
+  --color-link: var(--color-accent-300);
+  --color-link-hover: var(--color-white);
+  --color-focus: var(--color-accent-300);
+  background-color: var(--color-brand-900);
+  color: var(--color-fg);
+}
+
 @utility glass-header {
   background-color: var(--color-glass-header);
   backdrop-filter: blur(var(--blur-header)) saturate(1.4);
