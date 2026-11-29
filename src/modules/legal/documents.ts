@@ -134,11 +134,15 @@ export const termsOfUse: LegalDocument = {
     },
     {
       title: 'Datos personales',
-      paragraphs: ['El tratamiento de tus datos se rige por la política de privacidad de la academia.'],
+      paragraphs: [
+        'El tratamiento de tus datos se rige por la política de privacidad de la academia.',
+      ],
     },
     {
       title: 'Cambios en los términos',
-      paragraphs: ['Podemos actualizar estos términos. La versión vigente es siempre la publicada en esta página.'],
+      paragraphs: [
+        'Podemos actualizar estos términos. La versión vigente es siempre la publicada en esta página.',
+      ],
     },
   ],
 }

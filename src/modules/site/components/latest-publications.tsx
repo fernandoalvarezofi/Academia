@@ -1,6 +1,8 @@
+import Link from 'next/link'
+import type { Route } from 'next'
+import { ChevronRight, Newspaper } from 'lucide-react'
 import { Container } from '@/shared/ui/container'
 import { DemoBadge } from '@/shared/ui/demo-label'
-import { SectionIntro } from '@/shared/ui/section-intro'
 import { homeSectionIds } from '../content'
 import { formatDate } from '../format-date'
 import type { PublicationPreview } from '../home-content'
@@ -16,46 +18,55 @@ export function LatestPublications({ publications, isDemo }: LatestPublicationsP
   if (publications.length === 0) return null
 
   return (
-    <section
-      id={homeSectionIds.news}
-      aria-labelledby="novedades-titulo"
-      className="py-20 md:py-28 lg:py-32"
-    >
+    <section id={homeSectionIds.news} aria-labelledby="novedades-titulo" className="bg-subtle py-16 md:py-24">
       <Container>
-        <div className="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
-          <SectionIntro
-            overline="Novedades"
-            titleId="novedades-titulo"
-            title="Noticias e investigaciones"
-          />
-          {isDemo && <DemoBadge className="self-start md:self-auto" />}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="novedades-titulo" className="text-h2-mobile text-fg md:text-h2">
+              Noticias
+            </h2>
+            <p className="mt-3 text-body-lg text-fg-secondary">Novedades e investigaciones de la academia</p>
+          </div>
+          {isDemo && <DemoBadge />}
         </div>
-        <ul className="lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-4">
+        <ul className="mt-10 grid gap-8 md:grid-cols-3">
           {publications.slice(0, MAX_PUBLICATIONS).map((publication) => (
-            <li
-              key={publication.id}
-              className="border-b border-line py-6 lg:rounded-lg lg:border-0 lg:bg-surface lg:p-6 lg:shadow-card"
-            >
-              <article>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex rounded-sm bg-status-neutral-bg px-2 py-0.5 text-caption font-medium text-status-neutral-fg">
-                    {publication.typeLabel}
+            <li key={publication.id}>
+              <Link href={publication.href as Route} className="group flex flex-col gap-4">
+                <span className="relative block aspect-[7/6] overflow-hidden bg-brand-900">
+                  {publication.coverUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- portada servida desde el Storage público de Supabase
+                    <img
+                      src={publication.coverUrl}
+                      alt={publication.coverAlt ?? ''}
+                      className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <span aria-hidden="true" className="flex size-full items-center justify-center text-brand-100">
+                      <Newspaper className="size-14" strokeWidth={1.5} />
+                    </span>
+                  )}
+                </span>
+                <span className="flex flex-col gap-2">
+                  <span className="text-caption text-fg-muted">
+                    {publication.typeLabel} · <time dateTime={publication.publishedAt}>{formatDate(publication.publishedAt)}</time>
                   </span>
-                  <time
-                    dateTime={publication.publishedAt}
-                    className="font-mono text-caption text-fg-muted"
-                  >
-                    {formatDate(publication.publishedAt)}
-                  </time>
-                </div>
-                <h3 className="mt-4 text-h3 text-fg">{publication.title}</h3>
-                <p className="mt-2 line-clamp-2 text-body-sm text-fg-secondary">
-                  {publication.summary}
-                </p>
-              </article>
+                  <span className="text-h4 text-fg group-hover:underline">{publication.title}</span>
+                  <span className="line-clamp-4 text-body-sm text-fg-secondary">{publication.summary}</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
+        <div className="mt-10 flex justify-end">
+          <Link
+            href="/noticias"
+            className="inline-flex min-h-12 items-center gap-2 bg-brand-900 px-6 text-label text-white transition-colors duration-150 hover:bg-brand-800"
+          >
+            Ver más noticias
+            <ChevronRight aria-hidden="true" size={18} />
+          </Link>
+        </div>
       </Container>
     </section>
   )

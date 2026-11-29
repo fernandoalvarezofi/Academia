@@ -34,6 +34,9 @@ export type TeacherPreview = {
 
 export type PublicationPreview = {
   id: string
+  href: string
+  coverUrl: string | null
+  coverAlt: string | null
   typeLabel: string
   title: string
   summary: string
@@ -84,6 +87,9 @@ export async function getHomeContent(): Promise<HomeContent> {
     .slice(0, 3)
     .map((post) => ({
       id: `${post.kind}-${post.slug}`,
+      href: `${post.kind === 'news' ? '/noticias' : '/investigaciones'}/${post.slug}`,
+      coverUrl: post.coverUrl,
+      coverAlt: post.coverAlt,
       typeLabel: post.kind === 'news' ? 'Noticia' : 'Investigación',
       title: post.title,
       summary: post.summary,

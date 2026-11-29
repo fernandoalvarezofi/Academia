@@ -2,12 +2,8 @@ import type { Metadata } from 'next'
 import { getServerEnv } from '@/shared/config/server-env'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
-import {
-  CommunitySection,
-  GoalsSection,
-  LearningPathSection,
-  SchoolsSection,
-} from '@/modules/site/components/home-sections'
+import { GoalsSection, LearningPathSection } from '@/modules/site/components/home-sections'
+import { CertificateHighlight, MissionBand, ProgramsMosaic } from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
 import { getHomeContent } from '@/modules/site/home-content'
 
@@ -28,8 +24,9 @@ export default async function HomePage() {
         signInSlot={env.GOOGLE_AUTH_ENABLED ? <GoogleSignIn next="/campus" label="Continuar con Google" /> : undefined}
       />
       <LearningPathSection />
-      <SchoolsSection />
-      <CommunitySection />
+      <ProgramsMosaic />
+      <MissionBand />
+      <CertificateHighlight />
       <LatestPublications publications={content.publications} isDemo={content.isDemo} />
       <GoalsSection registrationEnabled={env.REGISTRATION_ENABLED} />
     </>
