@@ -28,20 +28,13 @@ const nodes = [
   [60, 90],
 ] as const
 
-type CircuitArtProps = {
-  tone: ArtTone
-  icon: LucideIcon
-  className?: string
-  animated?: boolean
-  iconClassName?: string
-}
+type CircuitArtProps = { tone: ArtTone; icon: LucideIcon; className?: string; animated?: boolean }
 
 export function CircuitArt({
   tone,
   icon: Icon,
   className = '',
   animated = false,
-  iconClassName = 'size-16 md:size-20',
 }: CircuitArtProps) {
   const colors = artTones[tone]
   return (
@@ -107,7 +100,7 @@ export function CircuitArt({
         </>
       ) : (
         <Icon
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-sm ${iconClassName}`}
+          className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 drop-shadow-sm md:size-20"
           strokeWidth={1.5}
         />
       )}

@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Route } from 'next'
 import {
@@ -142,42 +143,48 @@ export function LearningPathSection() {
   )
 }
 
-const goals: { label: string; detail: string; href: Route; icon: LucideIcon }[] = [
+const goals: { label: string; detail: string; href: Route; icon: LucideIcon; photo: string }[] = [
   {
     label: 'Obtener una diplomatura',
     detail: 'Formación integral',
     href: '/programas?tipo=diplomaturas' as Route,
     icon: GraduationCap,
+    photo: '/images/metas/diplomatura.webp',
   },
   {
     label: 'Especializarme',
     detail: 'Profundizá en un área',
     href: '/programas?tipo=especializaciones' as Route,
     icon: Target,
+    photo: '/images/metas/especializacion.webp',
   },
   {
     label: 'Actualizarme con un curso',
     detail: 'Formación breve',
     href: '/programas?tipo=cursos' as Route,
     icon: BookOpen,
+    photo: '/images/metas/curso.webp',
   },
   {
     label: 'Asistir a seminarios',
     detail: 'Temas puntuales',
     href: '/programas?tipo=seminarios' as Route,
     icon: Presentation,
+    photo: '/images/metas/seminarios.webp',
   },
   {
     label: 'Conocer a los docentes',
     detail: 'Quiénes enseñan',
     href: '/docentes',
     icon: Users,
+    photo: '/images/metas/docentes.webp',
   },
   {
     label: 'Validar un certificado',
     detail: 'Con su código único',
     href: '/certificados',
     icon: BadgeCheck,
+    photo: '/images/metas/certificado.webp',
   },
 ]
 
@@ -195,16 +202,18 @@ export function GoalsSection({ registrationEnabled }: { registrationEnabled: boo
               <li key={goal.label}>
                 <Link
                   href={goal.href}
-                  className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-900 p-4 text-left text-white shadow-raised ring-1 ring-white/10 transition duration-200 ease-out-quint hover:-translate-y-1 hover:shadow-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-5"
+                  className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-brand-900 p-4 text-left text-white shadow-raised ring-1 ring-white/10 transition duration-200 ease-out-quint hover:-translate-y-1 hover:shadow-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-5"
                 >
-                  <CircuitAccent
-                    index={index}
-                    className="text-accent-300 opacity-25 group-hover:opacity-60"
+                  <Image
+                    src={goal.photo}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 180px, (min-width: 640px) 33vw, 50vw"
+                    className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <Icon
+                  <span
                     aria-hidden="true"
-                    strokeWidth={1}
-                    className="absolute -right-5 -bottom-5 -z-10 size-28 text-white/5 transition-transform duration-300 group-hover:scale-110"
+                    className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900 via-brand-900/75 to-brand-900/35"
                   />
                   <span className="flex items-start justify-between">
                     <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent-400/15 text-accent-300 ring-1 ring-accent-300/30">
