@@ -2,12 +2,26 @@ import type { NextConfig } from 'next'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 
-// CSP base sin directivas de scripts ni estilos: la política completa con nonce está pendiente (plan-de-seguridad.md §8.1).
+const supabaseOrigin = supabaseUrl ? new URL(supabaseUrl).origin : ''
+const supabaseSocket = supabaseOrigin.replace(/^http/, 'ws')
+const isDevelopment = process.env.NODE_ENV === 'development'
+
+// Sin nonce todavía: Next necesita 'unsafe-inline' para sus scripts de hidratación (plan-de-seguridad.md §8.1).
 const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${supabaseOrigin}`,
+  "font-src 'self'",
+  `connect-src 'self' ${supabaseOrigin} ${supabaseSocket}`,
+  'frame-src https://iframe.mediadelivery.net',
+  "media-src 'self' blob:",
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  `form-action 'self' ${supabaseOrigin} https://accounts.google.com`,
+  ...(isDevelopment ? [] : ['upgrade-insecure-requests']),
 ].join('; ')
 
 const securityHeaders = [
