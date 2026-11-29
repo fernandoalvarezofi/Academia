@@ -44,8 +44,8 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
                       iconClassName="size-9 transition-transform duration-200 group-hover:scale-110"
                       className="aspect-[16/10]"
                     />
-                    <span className="flex flex-col items-center gap-2 px-2 pt-3 pb-4 text-center">
-                      <span className="font-display text-caption font-extrabold tracking-tight uppercase">
+                    <span className="flex flex-col items-center gap-2 px-1 pt-3 pb-4 text-center">
+                      <span className="font-display text-overline font-extrabold tracking-normal uppercase">
                         {programTypeLabels[type].plural}
                       </span>
                       <span
