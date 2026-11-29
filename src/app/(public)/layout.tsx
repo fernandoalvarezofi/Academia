@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CircuitBackground } from '@/modules/site/components/circuit-background'
 import { SiteFooter } from '@/modules/site/components/site-footer'
 import { SiteHeader } from '@/modules/site/components/site-header'
 import { footerColumns, menuGroups } from '@/modules/site/navigation'
@@ -15,7 +16,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
       <div className="contents print:hidden">
         <SiteHeader groups={menuGroups} />
       </div>
-      <main id="contenido">{children}</main>
+      <CircuitBackground />
+      <main id="contenido" className="[--color-canvas:transparent] [--color-subtle:rgb(246_249_248/0.72)]">
+        {children}
+      </main>
       <div className="contents print:hidden">
         <SiteFooter columns={footerColumns} />
       </div>
