@@ -1,7 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Route } from 'next'
-import { BadgeCheck, CirclePlay, GraduationCap, Lock, Radio, ShieldCheck, Sparkle, type LucideIcon } from 'lucide-react'
+import {
+  BadgeCheck,
+  CirclePlay,
+  GraduationCap,
+  Lock,
+  Radio,
+  ShieldCheck,
+  Sparkle,
+  type LucideIcon,
+} from 'lucide-react'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
 import { CircuitArt } from './circuit-art'
@@ -29,18 +38,21 @@ const learningBlocks: { title: string; tag: string; tone: string; icon: LucideIc
 
 export function LearningPathSection() {
   return (
-    <section aria-labelledby="camino-titulo" className="bg-canvas py-16 md:py-24">
+    <section aria-labelledby="camino-titulo" className="bg-canvas pt-2 pb-16 md:pt-4 md:pb-24">
       <Container>
-        <div className="relative mb-12 overflow-hidden rounded-2xl shadow-raised md:mb-16 md:rounded-3xl">
+        <div className="relative -mx-2 mb-12 overflow-hidden rounded-2xl shadow-raised md:-mx-5 md:mb-16 md:rounded-3xl lg:-mx-8">
           <Image
             src="/brand/banner-cliclex.png"
             width={2252}
             height={466}
             alt="¡Únete a la lucha contra el ciberdelito y fortalece las nuevas tecnologías! Laboratorio de Lucha contra el Ciberdelito y Fortalecimiento de las Nuevas Tecnologías"
-            sizes="(min-width: 1280px) 1200px, 100vw"
+            sizes="(min-width: 1152px) 1120px, 100vw"
             className="h-auto w-full"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-light-sweep">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-light-sweep"
+          >
             <div className="absolute inset-y-[-25%] left-[10%] w-4/5 -skew-x-20 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
             <div className="absolute inset-y-[-25%] left-[42%] w-[16%] -skew-x-20 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
           </div>
@@ -53,24 +65,35 @@ export function LearningPathSection() {
             {learningBlocks.map((block) => {
               const Icon = block.icon
               return (
-                <li key={block.title} className={`flex flex-1 flex-col justify-between gap-4 rounded-2xl p-5 ${block.tone}`}>
+                <li
+                  key={block.title}
+                  className={`flex flex-1 flex-col justify-between gap-4 rounded-2xl p-5 ${block.tone}`}
+                >
                   <span className="flex items-start justify-between gap-3">
                     <span className="font-display text-h4">{block.title}</span>
                     <Icon aria-hidden="true" size={24} strokeWidth={2} className="shrink-0" />
                   </span>
-                  <span className="self-start rounded-full bg-white/85 px-3 py-1 text-caption font-semibold text-ink-900">{block.tag}</span>
+                  <span className="self-start rounded-full bg-white/85 px-3 py-1 text-caption font-semibold text-ink-900">
+                    {block.tag}
+                  </span>
                 </li>
               )
             })}
           </ul>
           <div className="lg:col-span-6">
             <div className="h-full rounded-[2rem] bg-ink-900 p-2.5 shadow-raised">
-              <CircuitArt animated tone="yellow" icon={GraduationCap} className="aspect-[16/10] h-full rounded-[1.5rem] lg:aspect-auto" />
+              <CircuitArt
+                animated
+                tone="yellow"
+                icon={GraduationCap}
+                className="aspect-[16/10] h-full rounded-[1.5rem] lg:aspect-auto"
+              />
             </div>
           </div>
           <div className="flex min-h-56 flex-col justify-between gap-8 rounded-3xl bg-sunken p-7 lg:col-span-3">
             <p className="font-display text-h3 text-fg">
-              Una experiencia de aprendizaje que avanza con tus metas, lección por lección, hasta el certificado
+              Una experiencia de aprendizaje que avanza con tus metas, lección por lección, hasta el
+              certificado
             </p>
             <span aria-hidden="true" className="flex items-center gap-2">
               <ShieldCheck className="size-8 text-brand-700" strokeWidth={2} />

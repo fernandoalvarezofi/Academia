@@ -10,7 +10,7 @@ type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
   return (
     <section aria-labelledby="inicio-titulo" className="bg-canvas">
-      <Container className="grid gap-12 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-12 lg:items-center lg:gap-10">
+      <Container className="grid gap-12 pt-14 pb-10 md:pt-20 md:pb-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="lg:col-span-7">
           <h1 id="inicio-titulo" className="text-display-mobile text-fg md:text-display">
             Aprendé <span className="text-brand-600">ciberseguridad</span> con docentes expertos.
