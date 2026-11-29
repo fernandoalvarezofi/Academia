@@ -20,6 +20,32 @@ import { Container } from '@/shared/ui/container'
 import { CircuitArt } from './circuit-art'
 import { CliclexBanner } from './cliclex-banner'
 
+const accentTraces = ['M0 70h40l14-14h30l12 12h44', 'M96 0v24l-12 12v24', 'M140 0v40l12 12v40']
+
+function CircuitAccent({ index, className }: { index: number; className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 180 110"
+      className={`absolute -top-2 -right-6 -z-10 w-40 transition-opacity duration-200 ${className}`}
+    >
+      <g fill="none" stroke="currentColor" strokeWidth="1.2">
+        {accentTraces.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
+      <circle
+        cx="84"
+        cy="56"
+        r="3"
+        fill="currentColor"
+        className="[transform-origin:center] animate-node-pulse [transform-box:fill-box]"
+        style={{ animationDelay: `${index * 0.4}s` }}
+      />
+    </svg>
+  )
+}
+
 const learningBlocks: { title: string; tag: string; tone: string; icon: LucideIcon }[] = [
   {
     title: 'Aprendé a tu ritmo',
@@ -51,19 +77,37 @@ export function LearningPathSection() {
         </h2>
         <div className="mt-8 grid gap-5 lg:grid-cols-12 lg:items-stretch">
           <ul className="flex flex-col gap-3 lg:col-span-3">
-            {learningBlocks.map((block) => {
+            {learningBlocks.map((block, index) => {
               const Icon = block.icon
               return (
                 <li
                   key={block.title}
-                  className={`flex flex-1 flex-col justify-between gap-4 rounded-2xl p-5 ${block.tone}`}
+                  className={`group relative isolate flex flex-1 flex-col justify-between gap-5 overflow-hidden rounded-2xl p-5 shadow-raised ring-1 ring-black/5 transition duration-200 ease-out-quint hover:-translate-y-1 ${block.tone}`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-gradient-to-br from-white/20 via-transparent to-black/10"
+                  />
+                  <CircuitAccent index={index} className="opacity-30 group-hover:opacity-60" />
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    className="absolute -right-4 -bottom-6 -z-10 size-28 opacity-10 transition-transform duration-300 group-hover:scale-110"
+                  />
                   <span className="flex items-start justify-between gap-3">
-                    <span className="font-display text-h4">{block.title}</span>
-                    <Icon aria-hidden="true" size={24} strokeWidth={2} className="shrink-0" />
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/20 ring-1 ring-white/40 backdrop-blur-sm">
+                      <Icon aria-hidden="true" className="size-5" strokeWidth={2} />
+                    </span>
+                    <span className="font-mono text-caption opacity-70">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </span>
-                  <span className="self-start rounded-full bg-white/85 px-3 py-1 text-caption font-semibold text-ink-900">
-                    {block.tag}
+                  <span className="flex flex-col items-start gap-3">
+                    <span className="font-display text-h4 leading-tight">{block.title}</span>
+                    <span className="shadow-sm inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-caption font-semibold text-ink-900">
+                      <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-600" />
+                      {block.tag}
+                    </span>
                   </span>
                 </li>
               )
@@ -137,8 +181,6 @@ const goals: { label: string; detail: string; href: Route; icon: LucideIcon }[] 
   },
 ]
 
-const goalTraces = ['M0 70h40l14-14h30l12 12h44', 'M96 0v24l-12 12v24', 'M140 0v40l12 12v40']
-
 export function GoalsSection({ registrationEnabled }: { registrationEnabled: boolean }) {
   return (
     <section aria-labelledby="metas-titulo" className="bg-subtle py-16 md:py-24">
@@ -155,25 +197,10 @@ export function GoalsSection({ registrationEnabled }: { registrationEnabled: boo
                   href={goal.href}
                   className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-900 p-4 text-left text-white shadow-raised ring-1 ring-white/10 transition duration-200 ease-out-quint hover:-translate-y-1 hover:shadow-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-5"
                 >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 180 110"
-                    className="absolute -top-2 -right-6 -z-10 w-40 text-accent-300 opacity-25 transition-opacity duration-200 group-hover:opacity-60"
-                  >
-                    <g fill="none" stroke="currentColor" strokeWidth="1.2">
-                      {goalTraces.map((d) => (
-                        <path key={d} d={d} />
-                      ))}
-                    </g>
-                    <circle
-                      cx="84"
-                      cy="56"
-                      r="3"
-                      fill="currentColor"
-                      className="[transform-origin:center] animate-node-pulse [transform-box:fill-box]"
-                      style={{ animationDelay: `${index * 0.4}s` }}
-                    />
-                  </svg>
+                  <CircuitAccent
+                    index={index}
+                    className="text-accent-300 opacity-25 group-hover:opacity-60"
+                  />
                   <Icon
                     aria-hidden="true"
                     strokeWidth={1}
