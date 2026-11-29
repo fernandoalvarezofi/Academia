@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { programTypeLabels, programTypeOrder } from '@/modules/portal/labels'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
+import { LightSweep } from '@/shared/ui/light-sweep'
 
 type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 
@@ -34,7 +35,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="rounded-3xl surface-dark p-6 shadow-[0_24px_60px_-28px_rgb(21_30_29/0.35)] ring-1 ring-line sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl surface-dark p-6 shadow-[0_24px_60px_-28px_rgb(21_30_29/0.35)] ring-1 ring-line sm:p-8">
             <p className="text-h3 text-fg">
               {registrationEnabled ? 'Creá tu cuenta y empezá hoy' : 'Empezá tu formación'}
             </p>
@@ -64,6 +65,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
                 Ingresá
               </Link>
             </p>
+            <LightSweep />
           </div>
         </div>
       </Container>
