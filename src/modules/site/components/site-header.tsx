@@ -14,7 +14,7 @@ export function SiteHeader({ groups }: { groups: MenuGroup[] }) {
       <Container className="flex h-14 items-center justify-between gap-6 md:h-16">
         <Link
           href="/"
-          className={`max-w-32 text-caption leading-tight font-bold tracking-tight sm:max-w-none sm:text-h4 ${onBrand} [&_b]:text-brand-100 group-data-[scrolled=true]:[&_b]:text-fg-accent`}
+          className={`max-w-44 text-caption leading-tight font-semibold tracking-tight sm:max-w-none sm:text-body-sm ${onBrand} [&_b]:text-brand-100 group-data-[scrolled=true]:[&_b]:text-fg-accent`}
         >
           <BrandName />
         </Link>
