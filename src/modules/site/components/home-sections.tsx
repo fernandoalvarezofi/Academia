@@ -12,15 +12,14 @@ import {
   Radio,
   ShieldCheck,
   Sparkle,
-  Target,
+  ClipboardList,
+  Landmark,
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
 import { CircuitArt } from './circuit-art'
-import { CliclexBanner } from './cliclex-banner'
 
 const accentTraces = ['M0 70h40l14-14h30l12 12h44', 'M96 0v24l-12 12v24', 'M140 0v40l12 12v40']
 
@@ -71,9 +70,8 @@ const learningBlocks: { title: string; tag: string; tone: string; icon: LucideIc
 
 export function LearningPathSection() {
   return (
-    <section aria-labelledby="camino-titulo" className="bg-canvas pt-2 pb-16 md:pt-4 md:pb-24">
+    <section aria-labelledby="camino-titulo" className="bg-canvas pt-8 pb-16 md:pt-12 md:pb-24">
       <Container>
-        <CliclexBanner />
         <h2 id="camino-titulo" className="max-w-xl text-h2-mobile text-fg md:text-h2">
           Un camino de aprendizaje pensado para vos
         </h2>
@@ -146,18 +144,18 @@ export function LearningPathSection() {
 
 const goals: { label: string; detail: string; href: Route; icon: LucideIcon; photo: string }[] = [
   {
-    label: 'Obtener una diplomatura',
-    detail: 'Formación integral',
-    href: '/programas?tipo=diplomaturas' as Route,
-    icon: GraduationCap,
-    photo: '/images/metas/diplomatura.webp',
+    label: 'Cómo inscribirme',
+    detail: 'Paso a paso',
+    href: '/inscripciones',
+    icon: ClipboardList,
+    photo: '/images/metas/inscripcion.webp',
   },
   {
-    label: 'Especializarme',
-    detail: 'Profundizá en un área',
-    href: '/programas?tipo=especializaciones' as Route,
-    icon: Target,
-    photo: '/images/metas/especializacion.webp',
+    label: 'Conocer la institución',
+    detail: 'Quiénes somos',
+    href: '/autoridades',
+    icon: Landmark,
+    photo: '/images/metas/institucion.webp',
   },
   {
     label: 'Actualizarme con un curso',
@@ -189,9 +187,7 @@ const goals: { label: string; detail: string; href: Route; icon: LucideIcon; pho
   },
 ]
 
-type GoalsSectionProps = { registrationEnabled: boolean; newsletterSlot?: ReactNode }
-
-export function GoalsSection({ registrationEnabled, newsletterSlot }: GoalsSectionProps) {
+export function GoalsSection({ registrationEnabled }: { registrationEnabled: boolean }) {
   return (
     <section aria-labelledby="metas-titulo" className="bg-subtle py-16 md:py-24">
       <Container className="flex flex-col items-center gap-10 text-center">
@@ -249,7 +245,6 @@ export function GoalsSection({ registrationEnabled, newsletterSlot }: GoalsSecti
             Comenzar
           </ButtonLink>
         </div>
-        {newsletterSlot ? <div className="mt-6 w-full">{newsletterSlot}</div> : null}
       </Container>
     </section>
   )

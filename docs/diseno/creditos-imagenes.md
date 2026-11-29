@@ -12,8 +12,7 @@ Bajo la [Unsplash License](https://unsplash.com/license): uso comercial gratuito
 | `programas/especializaciones.webp` | Mini tarjeta del inicio: Especializaciones | Jefferson Santos | https://unsplash.com/photos/person-using-laptop-computers-9SoCnyQmkzI |
 | `programas/cursos.webp` | Mini tarjeta del inicio: Cursos | Soundtrap | https://unsplash.com/photos/person-writing-in-notebook-at-home-office-ddwbTn5HDdQ |
 | `programas/seminarios.webp` | Mini tarjeta del inicio: Seminarios | AMONWAT DUMKRUT | https://unsplash.com/photos/speaker-addressing-an-audience-in-a-modern-auditorium-b2A9qeDTLCs |
-| `metas/diplomatura.webp` | Meta: Obtener una diplomatura | Ethan Gowans | https://unsplash.com/photos/graduation-ceremony-with-students-in-blue-caps-and-gowns-NXnX56qv2c0 |
-| `metas/especializacion.webp` | Meta: Especializarme | Jakub Żerdzicki | https://unsplash.com/photos/coding-on-dual-monitors-S8E1yLUNAw8 |
+| `metas/institucion.webp` | Meta: Conocer la institución | Ethan Gowans | https://unsplash.com/photos/graduation-ceremony-with-students-in-blue-caps-and-gowns-NXnX56qv2c0 |
 | `metas/curso.webp` | Meta: Actualizarme con un curso | Windows | https://unsplash.com/photos/person-studying-with-laptop-and-books-v94mlgvsza4 |
 | `metas/seminarios.webp` | Meta: Asistir a seminarios | Marwen Larafa | https://unsplash.com/photos/speaker-addressing-a-large-audience-in-a-theater-Y-SvKc0Kmn8 |
 | `metas/docentes.webp` | Meta: Conocer a los docentes | Vitaly Gariev | https://unsplash.com/photos/professor-teaching-students-in-a-lecture-hall-1oefhxwrgP4 |
@@ -28,3 +27,4 @@ Bajo la [Pexels License](https://www.pexels.com/license/): uso gratuito, sin atr
 | Archivo | Uso | Autor | Página original |
 |---|---|---|---|
 | `noticias/banda.webp` | Banda "Actualidad en ciberseguridad" del inicio | Tima Miroshnichenko | https://www.pexels.com/photo/close-up-view-of-system-hacking-5380792/ |
+| `metas/inscripcion.webp` | Meta: Cómo inscribirme (recortada a manos y teclado, sin la pantalla) | MART PRODUCTION | https://www.pexels.com/photo/a-person-in-white-long-sleeve-shirt-using-gray-laptop-7709285/ |

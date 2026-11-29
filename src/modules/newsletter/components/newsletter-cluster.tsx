@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { Container } from '@/shared/ui/container'
 
 function NewsletterComingSoon() {
   return (
@@ -77,12 +78,19 @@ function MailIllustration() {
   )
 }
 
-export function NewsletterCluster() {
+export function NewsletterSection() {
   return (
-    <section
-      aria-labelledby="boletin-titulo"
-      className="grid w-full overflow-hidden rounded-2xl text-left shadow-raised md:grid-cols-2"
-    >
+    <section aria-labelledby="boletin-titulo" className="bg-canvas py-16 md:py-24">
+      <Container>
+        <NewsletterCluster />
+      </Container>
+    </section>
+  )
+}
+
+function NewsletterCluster() {
+  return (
+    <div className="grid w-full overflow-hidden rounded-2xl text-left shadow-raised md:grid-cols-2">
       <div className="flex flex-col justify-center gap-6 bg-brand-900 px-6 py-10 text-white sm:px-10 md:py-12 lg:px-14">
         <span
           aria-hidden="true"
@@ -98,6 +106,6 @@ export function NewsletterCluster() {
       <div className="flex items-center justify-center bg-cream-50 px-6 py-10 md:px-10">
         <MailIllustration />
       </div>
-    </section>
+    </div>
   )
 }

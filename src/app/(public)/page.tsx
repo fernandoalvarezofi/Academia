@@ -10,7 +10,8 @@ import {
 } from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
 import { NewsBand } from '@/modules/site/components/news-band'
-import { NewsletterCluster } from '@/modules/newsletter/components/newsletter-cluster'
+import { CliclexBanner } from '@/modules/site/components/cliclex-banner'
+import { NewsletterSection } from '@/modules/newsletter/components/newsletter-cluster'
 import { getHomeContent } from '@/modules/site/home-content'
 
 export const metadata: Metadata = {
@@ -34,15 +35,14 @@ export default async function HomePage() {
         }
       />
       <LearningPathSection />
-      <ProgramsMosaic />
-      <MissionBand />
       <CertificateHighlight />
+      <ProgramsMosaic />
+      <CliclexBanner />
+      <MissionBand />
+      <GoalsSection registrationEnabled={env.REGISTRATION_ENABLED} />
       <NewsBand />
       <LatestPublications publications={content.publications} isDemo={content.isDemo} />
-      <GoalsSection
-        registrationEnabled={env.REGISTRATION_ENABLED}
-        newsletterSlot={<NewsletterCluster />}
-      />
+      <NewsletterSection />
     </>
   )
 }

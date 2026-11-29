@@ -1,4 +1,5 @@
 import { getImageProps } from 'next/image'
+import { Container } from '@/shared/ui/container'
 import { LightSweep } from '@/shared/ui/light-sweep'
 
 const alt =
@@ -25,16 +26,23 @@ export function CliclexBanner() {
   })
 
   return (
-    <div className="relative -mx-2 mb-12 overflow-hidden rounded-2xl shadow-raised md:-mx-5 md:mb-16 md:rounded-3xl lg:-mx-8">
-      <picture>
-        <source
-          media="(min-width: 768px)"
-          srcSet={wideSrcSet}
-          sizes="(min-width: 1152px) 1120px, 100vw"
-        />
-        <img {...mobileProps} srcSet={mobileSrcSet} alt={alt} className="block h-auto w-full" />
-      </picture>
-      <LightSweep />
-    </div>
+    <section
+      aria-label="Laboratorio de Lucha contra el Ciberdelito"
+      className="bg-canvas py-12 md:py-16"
+    >
+      <Container>
+        <div className="relative -mx-2 overflow-hidden rounded-2xl shadow-raised md:-mx-5 md:rounded-3xl lg:-mx-8">
+          <picture>
+            <source
+              media="(min-width: 768px)"
+              srcSet={wideSrcSet}
+              sizes="(min-width: 1152px) 1120px, 100vw"
+            />
+            <img {...mobileProps} srcSet={mobileSrcSet} alt={alt} className="block h-auto w-full" />
+          </picture>
+          <LightSweep />
+        </div>
+      </Container>
+    </section>
   )
 }
