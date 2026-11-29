@@ -8,7 +8,7 @@ export function ProgramsHero({ title }: { title: string }) {
   return (
     <Container className="pt-6 sm:pt-10">
       <section className="relative -mx-2 flex overflow-hidden rounded-2xl bg-cream-50 shadow-raised md:-mx-5 md:rounded-3xl lg:-mx-8">
-        <div className="relative flex min-h-36 w-[72%] items-center bg-brand-900 sm:min-h-48 md:w-[70%] lg:min-h-64">
+        <div className="relative flex min-h-40 w-[72%] items-center bg-brand-900 sm:min-h-48 md:w-[70%] lg:min-h-64">
           <svg
             aria-hidden="true"
             viewBox="0 0 60 400"
@@ -23,7 +23,7 @@ export function ProgramsHero({ title }: { title: string }) {
           >
             <X className="size-4 sm:size-5 lg:size-6" strokeWidth={3.5} />
           </span>
-          <h1 className="px-5 font-display text-h4 font-extrabold tracking-tight text-white uppercase sm:px-10 sm:text-h2-mobile md:text-h1-mobile lg:px-14 lg:text-h1">
+          <h1 className="px-5 font-display text-h2-mobile font-extrabold tracking-tight text-white uppercase sm:px-10 sm:text-h1-mobile lg:px-14 lg:text-h1">
             {title}
           </h1>
         </div>
