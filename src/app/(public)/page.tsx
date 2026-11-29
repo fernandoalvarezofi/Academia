@@ -9,6 +9,7 @@ import {
   ProgramsMosaic,
 } from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
+import { NewsBand } from '@/modules/site/components/news-band'
 import { NewsletterCluster } from '@/modules/newsletter/components/newsletter-cluster'
 import { getHomeContent } from '@/modules/site/home-content'
 
@@ -36,6 +37,7 @@ export default async function HomePage() {
       <ProgramsMosaic />
       <MissionBand />
       <CertificateHighlight />
+      <NewsBand />
       <LatestPublications publications={content.publications} isDemo={content.isDemo} />
       <GoalsSection
         registrationEnabled={env.REGISTRATION_ENABLED}
