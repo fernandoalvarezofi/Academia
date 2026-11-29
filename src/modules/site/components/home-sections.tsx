@@ -27,7 +27,7 @@ const learningBlocks: { title: string; tag: string; tone: string; icon: LucideIc
   {
     title: 'Clases en vivo con tus docentes',
     tag: 'Cercano',
-    tone: 'bg-block-green text-ink-900',
+    tone: 'bg-block-green text-white',
     icon: Radio,
   },
   {
@@ -78,7 +78,7 @@ export function LearningPathSection() {
 
 const schoolCards: { type: ProgramType; icon: LucideIcon; tone: string; text: string }[] = [
   { type: 'diploma', icon: GraduationCap, tone: 'bg-block-blue', text: 'text-white' },
-  { type: 'specialization', icon: Award, tone: 'bg-block-green', text: 'text-ink-900' },
+  { type: 'specialization', icon: Award, tone: 'bg-block-green', text: 'text-white' },
   { type: 'course', icon: BookOpen, tone: 'bg-block-pink', text: 'text-ink-900' },
   { type: 'seminar', icon: Mic, tone: 'bg-block-yellow', text: 'text-ink-900' },
 ]
@@ -150,7 +150,7 @@ const communityCards: { title: string; text: string; icon: LucideIcon; tone: str
     title: 'Certificados verificables',
     text: 'Al aprobar recibís un certificado con código único que cualquiera puede validar.',
     icon: BadgeCheck,
-    tone: 'bg-block-green text-ink-900',
+    tone: 'bg-block-green text-white',
   },
 ]
 

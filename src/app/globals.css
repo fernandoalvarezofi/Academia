@@ -49,12 +49,6 @@
   --color-info-400: #8ab4f8;
   --color-info-50: #eef2fc;
   --color-info-600: #1f47b8;
-  --color-tone-teal: #2fd4c5;
-  --color-tone-indigo: #8b8cff;
-  --color-tone-amber: #f6b44b;
-  --color-tone-rose: #f47ca6;
-  --color-tone-sky: #5cb8ff;
-  --color-tone-lime: #a3e36a;
 
   --color-ink-900: #151e1d;
   --color-ink-700: #2b3232;
@@ -82,7 +76,8 @@
   --color-selected: var(--color-brand-50);
   --color-overlay: rgb(21 30 29 / 0.55);
   --color-glass: rgb(255 255 255 / 0.8);
-  --color-glass-header: rgb(255 255 255 / 0.9);
+  --color-glass-header: rgb(255 255 255 / 0.82);
+  --color-glass-brand: rgb(0 46 46 / 0.82);
   --color-fg: var(--color-ink-900);
   --color-fg-secondary: var(--color-ink-600);
   --color-fg-muted: var(--color-ink-500);
@@ -119,7 +114,7 @@
   --color-status-neutral-fg: var(--color-ink-600);
 
   --color-block-blue: #4f7cff;
-  --color-block-green: #2fe0a8;
+  --color-block-green: var(--color-brand-600);
   --color-block-yellow: #ffd23f;
   --color-block-pink: #ff8ad8;
   --color-block-orange: #ff7a45;

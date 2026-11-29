@@ -6,8 +6,10 @@ import { useRef, useState } from 'react'
 import type { NavigationItem } from '../navigation'
 
 const MENU_ID = 'menu-movil'
-const menuButtonClasses =
-  'inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-label text-fg ring-1 ring-line-strong ring-inset transition-colors duration-120 ease-standard hover:bg-raised'
+const menuButtonBase =
+  'inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-label ring-1 ring-inset transition-colors duration-120 ease-standard'
+const openButtonClasses = `${menuButtonBase} text-white ring-white/40 hover:bg-white/10 group-data-[scrolled=true]:text-fg group-data-[scrolled=true]:ring-line-strong group-data-[scrolled=true]:hover:bg-sunken`
+const closeButtonClasses = `${menuButtonBase} text-fg ring-line-strong hover:bg-sunken`
 
 export function SiteMobileMenu({ items }: { items: readonly NavigationItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -30,7 +32,7 @@ export function SiteMobileMenu({ items }: { items: readonly NavigationItem[] }) 
         aria-expanded={isOpen}
         aria-controls={MENU_ID}
         onClick={openMenu}
-        className={menuButtonClasses}
+        className={openButtonClasses}
       >
         <Menu aria-hidden="true" size={18} strokeWidth={1.5} />
         Menú
@@ -43,7 +45,7 @@ export function SiteMobileMenu({ items }: { items: readonly NavigationItem[] }) 
         className="m-0 h-dvh max-h-none w-full max-w-none glass p-0 text-fg backdrop:bg-overlay"
       >
         <div className="flex h-14 items-center justify-end px-4 md:h-16 md:px-8">
-          <button type="button" onClick={closeMenu} className={menuButtonClasses}>
+          <button type="button" onClick={closeMenu} className={closeButtonClasses}>
             <X aria-hidden="true" size={18} strokeWidth={1.5} />
             Cerrar
           </button>
