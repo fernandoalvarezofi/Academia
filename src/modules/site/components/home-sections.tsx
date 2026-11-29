@@ -1,40 +1,36 @@
 import Link from 'next/link'
 import type { Route } from 'next'
-import { Lock, ShieldCheck, Sparkle } from 'lucide-react'
+import { BadgeCheck, CirclePlay, Radio, type LucideIcon } from 'lucide-react'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
-import { CampusHomePreview, PreviewPanel } from './campus-previews'
+
+const learningBlocks: { title: string; tag: string; tone: string; icon: LucideIcon }[] = [
+  { title: 'Aprendé a tu ritmo', tag: 'Flexible', tone: 'bg-block-blue text-white', icon: CirclePlay },
+  { title: 'Clases en vivo con tus docentes', tag: 'Cercano', tone: 'bg-block-green text-white', icon: Radio },
+  { title: 'Evaluá lo que aprendiste', tag: 'Práctico', tone: 'bg-block-yellow text-ink-900', icon: BadgeCheck },
+]
 
 export function LearningPathSection() {
   return (
     <section aria-labelledby="camino-titulo" className="bg-canvas py-16 md:py-24">
-      <Container className="grid gap-5 lg:grid-cols-12 lg:items-center">
-        <div className="relative flex min-h-64 flex-col justify-between gap-8 rounded-3xl bg-brand-900 p-7 text-white lg:col-span-3">
-          <Sparkle aria-hidden="true" className="absolute top-6 right-6 size-10 text-brand-100" strokeWidth={1.5} fill="currentColor" />
-          <h2 id="camino-titulo" className="max-w-[12ch] font-display text-h2-mobile md:text-h2">
-            Tu ruta de aprendizaje
-          </h2>
-          <span className="self-start rounded-full bg-white/15 px-4 py-2 text-label">A tu ritmo</span>
-        </div>
-        <div className="lg:col-span-6">
-          <div className="rounded-[2rem] bg-ink-900 p-2.5 shadow-raised">
-            <PreviewPanel viewName="Inicio del campus" label="Vista de demostración del inicio del campus">
-              <CampusHomePreview />
-            </PreviewPanel>
-          </div>
-        </div>
-        <div className="flex min-h-64 flex-col justify-between gap-8 rounded-3xl bg-sunken p-7 lg:col-span-3">
-          <p className="font-display text-h3 text-fg">
-            Un campus que acompaña tu avance, lección por lección, hasta el certificado
-          </p>
-          <span aria-hidden="true" className="flex items-center gap-2">
-            <ShieldCheck className="size-8 text-brand-700" strokeWidth={2} />
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-block-blue text-white">
-              <Lock className="size-4" strokeWidth={2.5} />
-            </span>
-            <Sparkle className="size-8 text-block-yellow" fill="currentColor" strokeWidth={1} />
-          </span>
-        </div>
+      <Container>
+        <h2 id="camino-titulo" className="max-w-xl text-h2-mobile text-fg md:text-h2">
+          Un camino de aprendizaje pensado para vos
+        </h2>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {learningBlocks.map((block) => {
+            const Icon = block.icon
+            return (
+              <li key={block.title} className={`flex min-h-48 flex-col justify-between gap-6 rounded-3xl p-7 ${block.tone}`}>
+                <span className="flex items-start justify-between gap-4">
+                  <span className="font-display text-h3">{block.title}</span>
+                  <Icon aria-hidden="true" size={30} strokeWidth={2} className="shrink-0" />
+                </span>
+                <span className="self-start rounded-full bg-white/85 px-4 py-1.5 text-label text-ink-900">{block.tag}</span>
+              </li>
+            )
+          })}
+        </ul>
       </Container>
     </section>
   )
