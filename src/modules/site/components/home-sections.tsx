@@ -50,7 +50,7 @@ export function LearningPathSection() {
           </ul>
           <div className="lg:col-span-6">
             <div className="h-full rounded-[2rem] bg-ink-900 p-2.5 shadow-raised">
-              <CircuitArt tone="yellow" icon={GraduationCap} className="aspect-[16/10] h-full rounded-[1.5rem] lg:aspect-auto" />
+              <CircuitArt animated tone="yellow" icon={GraduationCap} className="aspect-[16/10] h-full rounded-[1.5rem] lg:aspect-auto" />
             </div>
           </div>
           <div className="flex min-h-56 flex-col justify-between gap-8 rounded-3xl bg-sunken p-7 lg:col-span-3">
