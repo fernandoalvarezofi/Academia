@@ -16,8 +16,8 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
             Aprendé <span className="text-brand-600">ciberseguridad</span> con docentes expertos.
           </h1>
           <p className="mt-6 max-w-xl text-body-lg text-fg-secondary">
-            La academia online de ciberseguridad: diplomaturas, especializaciones, cursos y seminarios con clases en vivo,
-            evaluaciones y certificados verificables.
+            La academia online de ciberseguridad: diplomaturas, especializaciones, cursos y
+            seminarios con clases en vivo, evaluaciones y certificados verificables.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tipos de programa">
             {programTypeOrder.map((type) => (

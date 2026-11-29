@@ -64,10 +64,13 @@
   --color-paper-100: #eef3f2;
   --color-paper-200: #dfe7e6;
   --color-paper-300: #c9d3d2;
-  --color-brand-500: #13c9a0;
-  --color-brand-600: #0a9e7d;
-  --color-brand-700: #087a61;
-  --color-brand-50: #e3f8f2;
+  --color-brand-900: #002e2e;
+  --color-brand-800: #014645;
+  --color-brand-700: #0b5f5c;
+  --color-brand-600: #0f7a75;
+  --color-brand-500: #17a39b;
+  --color-brand-100: #d3e7e5;
+  --color-brand-50: #eaf4f3;
 
   --color-canvas: var(--color-white);
   --color-subtle: var(--color-paper-50);
@@ -86,16 +89,16 @@
   --color-fg-disabled: var(--color-paper-300);
   --color-fg-inverse: var(--color-white);
   --color-fg-accent: var(--color-brand-700);
-  --color-fg-on-action: var(--color-ink-900);
+  --color-fg-on-action: var(--color-white);
   --color-fg-on-danger: var(--color-white);
   --color-link: var(--color-brand-700);
-  --color-link-hover: var(--color-ink-900);
+  --color-link-hover: var(--color-brand-900);
   --color-line: var(--color-paper-200);
   --color-line-strong: var(--color-paper-300);
   --color-line-subtle: var(--color-paper-100);
   --color-line-control: var(--color-ink-500);
-  --color-action: var(--color-brand-500);
-  --color-action-hover: var(--color-brand-600);
+  --color-action: var(--color-brand-900);
+  --color-action-hover: var(--color-brand-800);
   --color-action-danger: var(--color-danger-600);
   --color-action-danger-hover: var(--color-danger-700);
   --color-focus: var(--color-brand-700);
