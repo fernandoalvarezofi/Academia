@@ -84,7 +84,7 @@ export function LearningPathSection() {
             <div className="h-full rounded-[2rem] bg-ink-900 p-2.5 shadow-raised">
               <CircuitArt
                 animated
-                tone="yellow"
+                tone="brand"
                 icon={GraduationCap}
                 className="aspect-[16/10] h-full rounded-[1.5rem] lg:aspect-auto"
               />
