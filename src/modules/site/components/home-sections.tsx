@@ -50,19 +50,19 @@ const learningBlocks: { title: string; tag: string; tone: string; icon: LucideIc
   {
     title: 'Aprendé a tu ritmo',
     tag: 'Flexible',
-    tone: 'bg-block-blue text-white',
+    tone: 'bg-navy-800 text-white',
     icon: CirclePlay,
   },
   {
     title: 'Clases en vivo con tus docentes',
     tag: 'Cercano',
-    tone: 'bg-block-green text-white',
+    tone: 'bg-brand-600 text-white',
     icon: Radio,
   },
   {
     title: 'Evaluá lo que aprendiste',
     tag: 'Práctico',
-    tone: 'bg-block-yellow text-ink-900',
+    tone: 'bg-gold-400 text-ink-900',
     icon: BadgeCheck,
   },
 ]
@@ -117,7 +117,7 @@ export function LearningPathSection() {
             <div className="h-full rounded-[2rem] bg-ink-900 p-2.5 shadow-raised">
               <CircuitArt
                 animated
-                tone="brand"
+                tone="petrol"
                 icon={GraduationCap}
                 className="aspect-[16/10] h-full rounded-[1.5rem] lg:aspect-auto"
               />
@@ -130,10 +130,10 @@ export function LearningPathSection() {
             </p>
             <span aria-hidden="true" className="flex items-center gap-2">
               <ShieldCheck className="size-8 text-brand-700" strokeWidth={2} />
-              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-block-blue text-white">
+              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-navy-800 text-white">
                 <Lock className="size-4" strokeWidth={2.5} />
               </span>
-              <Sparkle className="size-8 text-block-yellow" fill="currentColor" strokeWidth={1} />
+              <Sparkle className="size-8 text-gold-400" fill="currentColor" strokeWidth={1} />
             </span>
           </div>
         </div>

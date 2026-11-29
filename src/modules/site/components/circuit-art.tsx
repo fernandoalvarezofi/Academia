@@ -1,14 +1,13 @@
 import type { LucideIcon } from 'lucide-react'
 
-export type ArtTone = 'brand' | 'blue' | 'yellow' | 'pink' | 'green' | 'violet'
+export type ArtTone = 'petrol' | 'teal' | 'navy' | 'gold' | 'mint'
 
 const artTones: Record<ArtTone, { bg: string; ink: string }> = {
-  brand: { bg: 'from-brand-800 to-brand-900', ink: 'text-brand-100' },
-  blue: { bg: 'from-block-blue to-[#3557d6]', ink: 'text-white' },
-  yellow: { bg: 'from-block-yellow to-[#f2b705]', ink: 'text-ink-900' },
-  pink: { bg: 'from-block-pink to-[#e45fbd]', ink: 'text-ink-900' },
-  green: { bg: 'from-brand-500 to-brand-700', ink: 'text-white' },
-  violet: { bg: 'from-block-violet to-[#6a3ae0]', ink: 'text-white' },
+  petrol: { bg: 'from-brand-800 to-brand-900', ink: 'text-brand-100' },
+  teal: { bg: 'from-brand-600 to-brand-700', ink: 'text-white' },
+  navy: { bg: 'from-navy-700 to-navy-900', ink: 'text-white' },
+  gold: { bg: 'from-gold-300 to-gold-600', ink: 'text-ink-900' },
+  mint: { bg: 'from-brand-50 to-brand-100', ink: 'text-brand-800' },
 }
 
 const traces = [

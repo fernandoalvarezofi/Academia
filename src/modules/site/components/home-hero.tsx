@@ -9,10 +9,10 @@ import { LightSweep } from '@/shared/ui/light-sweep'
 import { CircuitArt, type ArtTone } from './circuit-art'
 
 const programTypeArt: Record<ProgramType, { tone: ArtTone; icon: LucideIcon; dark: boolean }> = {
-  diploma: { tone: 'blue', icon: GraduationCap, dark: false },
-  specialization: { tone: 'yellow', icon: Award, dark: true },
-  course: { tone: 'pink', icon: BookOpen, dark: true },
-  seminar: { tone: 'violet', icon: Mic, dark: false },
+  diploma: { tone: 'navy', icon: GraduationCap, dark: false },
+  specialization: { tone: 'teal', icon: Award, dark: true },
+  course: { tone: 'petrol', icon: BookOpen, dark: true },
+  seminar: { tone: 'mint', icon: Mic, dark: false },
 }
 
 type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }

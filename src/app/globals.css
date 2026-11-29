@@ -28,11 +28,11 @@
   --color-mist-500: #646e75;
   --color-mist-600: #4b555c;
   --color-mist-900: #111518;
-  --color-accent-300: #6fe3da;
-  --color-accent-400: #30d5c8;
-  --color-accent-50: #e6f3f2;
-  --color-accent-600: #08706b;
-  --color-accent-700: #065a56;
+  --color-accent-300: #8fd3d9;
+  --color-accent-400: #4fb3bd;
+  --color-accent-50: #e8f4f5;
+  --color-accent-600: #1f6a72;
+  --color-accent-700: #17565d;
   --color-success-400: #4ade80;
   --color-success-50: #edf7f0;
   --color-success-600: #15803d;
@@ -50,22 +50,28 @@
   --color-info-50: #eef2fc;
   --color-info-600: #1f47b8;
 
-  --color-ink-900: #151e1d;
-  --color-ink-700: #2b3232;
-  --color-ink-600: #3b4a49;
+  --color-ink-900: #202b2a;
+  --color-ink-700: #2e3a39;
+  --color-ink-600: #3d4b4a;
   --color-ink-500: #5e6b6a;
   --color-cream-50: #f4f1eb;
-  --color-paper-50: #f6f9f8;
-  --color-paper-100: #eef3f2;
-  --color-paper-200: #dfe7e6;
-  --color-paper-300: #c9d3d2;
-  --color-brand-900: #002e2e;
-  --color-brand-800: #014645;
-  --color-brand-700: #0b5f5c;
-  --color-brand-600: #0f7a75;
-  --color-brand-500: #17a39b;
-  --color-brand-100: #d3e7e5;
-  --color-brand-50: #eaf4f3;
+  --color-paper-50: #f7f8f6;
+  --color-paper-100: #eef1ee;
+  --color-paper-200: #dfe5e2;
+  --color-paper-300: #c9d2cf;
+  --color-brand-900: #003b36;
+  --color-brand-800: #0b4d47;
+  --color-brand-700: #1f6a72;
+  --color-brand-600: #267c85;
+  --color-brand-500: #3a959e;
+  --color-brand-100: #d3e6e6;
+  --color-brand-50: #eaf3f3;
+  --color-navy-700: #34507a;
+  --color-navy-800: #263d59;
+  --color-navy-900: #1a2a3e;
+  --color-gold-300: #e4bd85;
+  --color-gold-400: #d6a45d;
+  --color-gold-600: #b5843d;
 
   --color-canvas: var(--color-white);
   --color-subtle: var(--color-paper-50);
@@ -75,10 +81,10 @@
   --color-inverse: var(--color-ink-900);
   --color-media: var(--color-black);
   --color-selected: var(--color-brand-50);
-  --color-overlay: rgb(21 30 29 / 0.55);
+  --color-overlay: rgb(32 43 42 / 0.55);
   --color-glass: rgb(255 255 255 / 0.8);
   --color-glass-header: rgb(255 255 255 / 0.82);
-  --color-glass-brand: rgb(0 46 46 / 0.97);
+  --color-glass-brand: rgb(0 59 54 / 0.97);
   --color-fg: var(--color-ink-900);
   --color-fg-secondary: var(--color-ink-600);
   --color-fg-muted: var(--color-ink-500);
@@ -113,13 +119,6 @@
   --color-status-info-icon: var(--color-info-600);
   --color-status-neutral-bg: var(--color-paper-100);
   --color-status-neutral-fg: var(--color-ink-600);
-
-  --color-block-blue: #4f7cff;
-  --color-block-green: var(--color-brand-600);
-  --color-block-yellow: #ffd23f;
-  --color-block-pink: #ff8ad8;
-  --color-block-orange: #ff7a45;
-  --color-block-violet: #8f5cff;
 
   --text-display: 4.5rem;
   --text-display--line-height: 1;
@@ -190,7 +189,7 @@
   --shadow-raised: 0 0 0 1px var(--color-line), 0 20px 44px -24px rgb(0 0 0 / 0.55);
   --shadow-popover: 0 0 0 1px var(--color-line), 0 24px 60px -24px rgb(0 0 0 / 0.7);
   --shadow-dialog: 0 0 0 1px var(--color-line), 0 32px 80px -24px rgb(0 0 0 / 0.8);
-  --shadow-glow: 0 0 0 1px rgb(48 213 200 / 0.45), 0 0 32px -8px rgb(48 213 200 / 0.4);
+  --shadow-glow: 0 0 0 1px rgb(79 179 189 / 0.45), 0 0 32px -8px rgb(79 179 189 / 0.4);
 
   --blur-header: 16px;
   --blur-glass: 20px;

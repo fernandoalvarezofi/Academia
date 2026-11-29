@@ -22,14 +22,14 @@ const featuredPrograms: MosaicItem[] = [
     label: 'Diplomaturas',
     href: '/programas?tipo=diplomaturas' as Route,
     icon: GraduationCap,
-    tone: 'blue',
+    tone: 'navy',
     dark: false,
   },
   {
     label: 'Especializaciones',
     href: '/programas?tipo=especializaciones' as Route,
     icon: Award,
-    tone: 'yellow',
+    tone: 'teal',
     dark: true,
   },
 ]
@@ -39,18 +39,18 @@ const compactPrograms: MosaicItem[] = [
     label: 'Cursos',
     href: '/programas?tipo=cursos' as Route,
     icon: BookOpen,
-    tone: 'pink',
+    tone: 'petrol',
     dark: true,
   },
   {
     label: 'Seminarios',
     href: '/programas?tipo=seminarios' as Route,
     icon: Mic,
-    tone: 'violet',
+    tone: 'mint',
     dark: false,
   },
-  { label: 'Cuerpo docente', href: '/docentes', icon: Users, tone: 'green', dark: false },
-  { label: 'Certificados', href: '/certificados', icon: BadgeCheck, tone: 'brand', dark: true },
+  { label: 'Cuerpo docente', href: '/docentes', icon: Users, tone: 'navy', dark: false },
+  { label: 'Certificados', href: '/certificados', icon: BadgeCheck, tone: 'gold', dark: true },
 ]
 
 function MosaicLabel({ label, dark }: { label: string; dark: boolean }) {
@@ -142,7 +142,7 @@ export function MissionBand() {
             </Link>
           </div>
         </div>
-        <CircuitArt tone="green" icon={ShieldCheck} className="min-h-64 lg:min-h-0" />
+        <CircuitArt tone="gold" icon={ShieldCheck} className="min-h-64 lg:min-h-0" />
       </div>
     </section>
   )
