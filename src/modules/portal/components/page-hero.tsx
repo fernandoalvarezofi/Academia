@@ -4,7 +4,7 @@ import { Container } from '@/shared/ui/container'
 const brushEdge =
   'M0 0H34L40 30H56L58 52L44 56L46 90H60L58 118L48 122L50 170H57L55 200L46 204L48 250H58L56 280L44 286L42 330L52 334L50 370L38 376L36 400H0Z'
 
-export function ProgramsHero({ title }: { title: string }) {
+export function PageHero({ title, eyebrow }: { title: string; eyebrow?: string }) {
   return (
     <Container className="pt-6 sm:pt-10">
       <section className="relative -mx-2 flex overflow-hidden rounded-2xl bg-cream-50 shadow-raised md:-mx-5 md:rounded-3xl lg:-mx-8">
@@ -23,9 +23,14 @@ export function ProgramsHero({ title }: { title: string }) {
           >
             <X className="size-4 sm:size-5 lg:size-6" strokeWidth={3.5} />
           </span>
-          <h1 className="px-5 font-display text-h2-mobile font-extrabold tracking-tight text-white uppercase sm:px-10 sm:text-h1-mobile lg:px-14 lg:text-h1">
-            {title}
-          </h1>
+          <div className="px-5 py-6 sm:px-10 lg:px-14">
+            {eyebrow ? (
+              <p className="mb-2 font-mono text-overline text-accent-300 uppercase">{eyebrow}</p>
+            ) : null}
+            <h1 className="font-display text-h2-mobile font-extrabold tracking-tight break-words text-white uppercase sm:text-h1-mobile lg:text-h1">
+              {title}
+            </h1>
+          </div>
         </div>
         <div className="flex flex-1 items-center justify-center pl-4 sm:pl-8 lg:pl-12">
           <span

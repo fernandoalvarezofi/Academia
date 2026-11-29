@@ -4,7 +4,7 @@ import type { Route } from 'next'
 import { Container } from '@/shared/ui/container'
 import { PortalEmptyState } from '@/modules/portal/components/page-intro'
 import { ProgramGrid } from '@/modules/portal/components/program-grid'
-import { ProgramsHero } from '@/modules/portal/components/programs-hero'
+import { PageHero } from '@/modules/portal/components/page-hero'
 import { listPublishedPrograms } from '@/modules/portal/services'
 import { programTypeFromSlug, programTypeLabels, programTypeOrder } from '@/modules/portal/labels'
 
@@ -32,7 +32,7 @@ export default async function ProgramsPage({ searchParams }: Props) {
 
   return (
     <>
-      <ProgramsHero title="Programas académicos" />
+      <PageHero title="Programas académicos" />
       <Container className="pt-8 sm:pt-10">
         <p className="max-w-2xl text-body-lg text-fg-secondary">
           Diplomaturas, especializaciones, cursos y seminarios con clases grabadas y en vivo,

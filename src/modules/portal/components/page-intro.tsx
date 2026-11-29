@@ -1,18 +1,22 @@
 import type { ReactNode } from 'react'
 import { Container } from '@/shared/ui/container'
+import { PageHero } from './page-hero'
 
 type PageIntroProps = { eyebrow: string; title: string; description?: string; children?: ReactNode }
 
 export function PageIntro({ eyebrow, title, description, children }: PageIntroProps) {
   return (
-    <section className="border-b border-line-subtle">
-      <Container className="py-14 sm:py-20">
-        <p className="font-mono text-overline uppercase text-fg-accent">{eyebrow}</p>
-        <h1 className="mt-3 max-w-3xl text-display-mobile text-fg sm:text-display">{title}</h1>
-        {description ? <p className="mt-4 max-w-2xl text-body-lg text-fg-secondary">{description}</p> : null}
-        {children ? <div className="mt-8">{children}</div> : null}
-      </Container>
-    </section>
+    <>
+      <PageHero eyebrow={eyebrow} title={title} />
+      {description || children ? (
+        <Container className="pt-8 sm:pt-10">
+          {description ? (
+            <p className="max-w-2xl text-body-lg text-fg-secondary">{description}</p>
+          ) : null}
+          {children ? <div className="mt-6">{children}</div> : null}
+        </Container>
+      ) : null}
+    </>
   )
 }
 
