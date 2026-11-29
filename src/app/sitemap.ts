@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getSiteUrl } from '@/shared/config/site-url'
+import { listPublicTeachers } from '@/modules/portal/institutional'
 import { postKindLabels } from '@/modules/portal/labels'
 import { listPublishedPosts } from '@/modules/portal/posts'
 import { listPublishedPrograms } from '@/modules/portal/services'
@@ -10,6 +11,7 @@ const staticPaths = [
   '/',
   '/programas',
   '/inscripciones',
+  '/preguntas-frecuentes',
   '/docentes',
   '/autoridades',
   '/convenios-y-certificaciones',
@@ -23,8 +25,9 @@ const staticPaths = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl()
   const url = (path: string) => new URL(path, site).toString()
-  const [programs, news, research] = await Promise.all([
+  const [programs, teachers, news, research] = await Promise.all([
     listPublishedPrograms(),
+    listPublicTeachers(),
     listPublishedPosts('news', 500),
     listPublishedPosts('research', 500),
   ])
@@ -32,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticPaths.map((path) => ({ url: url(path) })),
     ...programs.map((program) => ({ url: url(`/programas/${program.slug}`) })),
+    ...teachers.map((teacher) => ({ url: url(`/docentes/${teacher.slug}`) })),
     ...[...news, ...research].map((post) => ({
       url: url(`${postKindLabels[post.kind].path}/${post.slug}`),
       lastModified: post.publishedAt || undefined,

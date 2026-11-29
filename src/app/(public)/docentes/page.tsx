@@ -1,4 +1,5 @@
-import type { Metadata } from 'next'
+import type { Metadata, Route } from 'next'
+import Link from 'next/link'
 import { Container } from '@/shared/ui/container'
 import { PageIntro, PortalEmptyState } from '@/modules/portal/components/page-intro'
 import { PersonCard } from '@/modules/portal/components/person-card'
@@ -23,7 +24,12 @@ export default async function TeachersPage() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {teachers.map((teacher) => (
               <li key={teacher.slug}>
-                <PersonCard name={teacher.displayName} role={teacher.headline} bio={teacher.bio} photoUrl={teacher.photoUrl} />
+                <Link
+                  href={`/docentes/${teacher.slug}` as Route}
+                  className="block h-full rounded-xl transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  <PersonCard name={teacher.displayName} role={teacher.headline} bio={teacher.bio} photoUrl={teacher.photoUrl} />
+                </Link>
               </li>
             ))}
           </ul>
