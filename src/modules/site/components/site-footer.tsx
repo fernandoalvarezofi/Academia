@@ -11,7 +11,7 @@ export function SiteFooter({ columns }: { columns: NavigationColumn[] }) {
     <footer className="bg-brand-900 text-white">
       <Container className="grid gap-12 py-16 md:grid-cols-12 md:gap-6 md:py-20">
         <div className="md:col-span-12 lg:col-span-4">
-          <p className="text-h4 font-bold tracking-tight text-white [&_span]:text-brand-100">
+          <p className="text-h4 font-bold tracking-tight text-white [&_b]:text-brand-100">
             <BrandName />
           </p>
           <p className="mt-3 max-w-sm text-body-sm text-white/70">{institution.description}</p>
