@@ -68,7 +68,7 @@ export function MegaMenu({ groups }: { groups: MenuGroup[] }) {
               <div
                 id={panelId}
                 hidden={!isOpen}
-                className="absolute inset-x-0 top-full border-y border-white/10 bg-glass-brand text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.45)] backdrop-blur-[16px] backdrop-saturate-150 group-data-[scrolled=true]:border-line group-data-[scrolled=true]:bg-glass-header group-data-[scrolled=true]:text-fg"
+                className="absolute inset-x-0 top-full border-y border-white/10 bg-brand-900/97 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.45)] backdrop-blur-[24px] backdrop-saturate-150 group-data-[scrolled=true]:border-line group-data-[scrolled=true]:bg-white/97 group-data-[scrolled=true]:text-fg"
               >
                 <div className="mx-auto grid w-full max-w-site gap-10 px-4 py-8 md:px-8 lg:grid-cols-12 lg:px-12">
                   <div className="lg:col-span-4">
