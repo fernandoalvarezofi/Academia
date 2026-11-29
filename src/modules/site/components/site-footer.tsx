@@ -8,24 +8,24 @@ export function SiteFooter({ columns }: { columns: NavigationColumn[] }) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-line bg-canvas">
+    <footer className="bg-brand-900 text-white">
       <Container className="grid gap-12 py-16 md:grid-cols-12 md:gap-6 md:py-20">
         <div className="md:col-span-12 lg:col-span-4">
-          <p className="text-h4 font-bold tracking-tight text-fg">
+          <p className="text-h4 font-bold tracking-tight text-white [&_span]:text-brand-100">
             <BrandName />
           </p>
-          <p className="mt-3 max-w-sm text-body-sm text-fg-secondary">{institution.description}</p>
+          <p className="mt-3 max-w-sm text-body-sm text-white/70">{institution.description}</p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:col-span-12 lg:col-span-7 lg:col-start-6">
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
-              <h2 className="font-mono text-overline text-fg-muted uppercase">{column.title}</h2>
+              <h2 className="font-mono text-overline text-brand-100 uppercase">{column.title}</h2>
               <ul className="mt-4 space-y-3">
                 {column.items.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="text-body-sm text-fg-secondary underline-offset-4 transition-colors duration-120 ease-standard hover:text-fg hover:underline"
+                      className="text-body-sm text-white/75 underline-offset-4 transition-colors duration-120 ease-standard hover:text-white hover:underline"
                     >
                       {item.label}
                     </Link>
@@ -36,9 +36,9 @@ export function SiteFooter({ columns }: { columns: NavigationColumn[] }) {
           ))}
         </div>
       </Container>
-      <div className="border-t border-line">
+      <div className="border-t border-white/10">
         <Container className="py-6">
-          <p className="text-caption text-fg-muted">
+          <p className="text-caption text-white/60">
             © {currentYear} {institution.name}
           </p>
         </Container>

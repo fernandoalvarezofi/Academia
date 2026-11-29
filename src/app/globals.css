@@ -77,7 +77,7 @@
   --color-overlay: rgb(21 30 29 / 0.55);
   --color-glass: rgb(255 255 255 / 0.8);
   --color-glass-header: rgb(255 255 255 / 0.82);
-  --color-glass-brand: rgb(0 46 46 / 0.82);
+  --color-glass-brand: rgb(0 46 46 / 0.94);
   --color-fg: var(--color-ink-900);
   --color-fg-secondary: var(--color-ink-600);
   --color-fg-muted: var(--color-ink-500);
