@@ -141,7 +141,17 @@ export function SignUpForm() {
             aria-invalid={state.fieldErrors?.privacy ? true : undefined}
             className="mt-0.5 size-4 accent-action"
           />
-          <span>Acepto la política de privacidad y el tratamiento de mis datos personales.</span>
+          <span>
+            Acepto la{' '}
+            <a href="/privacidad" target="_blank" rel="noopener" className="text-link underline underline-offset-2 hover:text-link-hover">
+              política de privacidad
+            </a>
+            , los{' '}
+            <a href="/terminos" target="_blank" rel="noopener" className="text-link underline underline-offset-2 hover:text-link-hover">
+              términos de uso
+            </a>{' '}
+            y el tratamiento de mis datos personales.
+          </span>
         </label>
         {state.fieldErrors?.privacy ? (
           <p className="text-body-sm text-status-danger-fg">{state.fieldErrors.privacy}</p>

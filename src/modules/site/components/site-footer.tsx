@@ -37,10 +37,18 @@ export function SiteFooter({ columns }: { columns: NavigationColumn[] }) {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="py-6">
+        <Container className="flex flex-wrap items-center justify-between gap-4 py-6">
           <p className="text-caption text-white/60">
             © {currentYear} {institution.name}
           </p>
+          <ul className="flex gap-6 text-caption">
+            <li>
+              <Link href="/privacidad" className="text-white/70 hover:text-white hover:underline">Política de privacidad</Link>
+            </li>
+            <li>
+              <Link href="/terminos" className="text-white/70 hover:text-white hover:underline">Términos de uso</Link>
+            </li>
+          </ul>
         </Container>
       </div>
     </footer>

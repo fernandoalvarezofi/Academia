@@ -24,7 +24,17 @@ export default async function AcceptPrivacyPage({ searchParams }: Props) {
         {next ? <input type="hidden" name="next" value={next} /> : null}
         <label className="flex items-start gap-3 text-body-sm text-fg-secondary">
           <input type="checkbox" name="privacy" required className="mt-0.5 size-4 accent-action" />
-          <span>Acepto la política de privacidad y el tratamiento de mis datos personales.</span>
+          <span>
+            Acepto la{' '}
+            <a href="/privacidad" target="_blank" rel="noopener" className="text-link underline underline-offset-2 hover:text-link-hover">
+              política de privacidad
+            </a>
+            , los{' '}
+            <a href="/terminos" target="_blank" rel="noopener" className="text-link underline underline-offset-2 hover:text-link-hover">
+              términos de uso
+            </a>{' '}
+            y el tratamiento de mis datos personales.
+          </span>
         </label>
         <SubmitButton pendingLabel="Guardando…">Continuar</SubmitButton>
       </form>
