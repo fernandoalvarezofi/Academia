@@ -1,13 +1,18 @@
 import Link from 'next/link'
 import type { Route } from 'next'
 import {
+  ArrowUpRight,
   BadgeCheck,
+  BookOpen,
   CirclePlay,
   GraduationCap,
   Lock,
+  Presentation,
   Radio,
   ShieldCheck,
   Sparkle,
+  Target,
+  Users,
   type LucideIcon,
 } from 'lucide-react'
 import { ButtonLink } from '@/shared/ui/button-link'
@@ -93,13 +98,21 @@ export function LearningPathSection() {
   )
 }
 
-const goals: { label: string; href: Route }[] = [
-  { label: 'Obtener una diplomatura', href: '/programas?tipo=diplomaturas' as Route },
-  { label: 'Especializarme', href: '/programas?tipo=especializaciones' as Route },
-  { label: 'Actualizarme con un curso', href: '/programas?tipo=cursos' as Route },
-  { label: 'Asistir a seminarios', href: '/programas?tipo=seminarios' as Route },
-  { label: 'Conocer a los docentes', href: '/docentes' },
-  { label: 'Validar un certificado', href: '/certificados' },
+const goals: { label: string; href: Route; icon: LucideIcon }[] = [
+  {
+    label: 'Obtener una diplomatura',
+    href: '/programas?tipo=diplomaturas' as Route,
+    icon: GraduationCap,
+  },
+  { label: 'Especializarme', href: '/programas?tipo=especializaciones' as Route, icon: Target },
+  { label: 'Actualizarme con un curso', href: '/programas?tipo=cursos' as Route, icon: BookOpen },
+  {
+    label: 'Asistir a seminarios',
+    href: '/programas?tipo=seminarios' as Route,
+    icon: Presentation,
+  },
+  { label: 'Conocer a los docentes', href: '/docentes', icon: Users },
+  { label: 'Validar un certificado', href: '/certificados', icon: BadgeCheck },
 ]
 
 export function GoalsSection({ registrationEnabled }: { registrationEnabled: boolean }) {
@@ -109,17 +122,29 @@ export function GoalsSection({ registrationEnabled }: { registrationEnabled: boo
         <h2 id="metas-titulo" className="max-w-2xl text-h2-mobile text-fg md:text-h2">
           Transformá tus metas en tu siguiente logro profesional
         </h2>
-        <ul className="flex max-w-3xl flex-wrap justify-center gap-3">
-          {goals.map((goal) => (
-            <li key={goal.label}>
-              <Link
-                href={goal.href}
-                className="inline-flex min-h-12 items-center rounded-full bg-surface px-5 text-label text-fg ring-1 ring-line transition-colors duration-150 hover:ring-brand-500"
-              >
-                {goal.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {goals.map((goal) => {
+            const Icon = goal.icon
+            return (
+              <li key={goal.label}>
+                <Link
+                  href={goal.href}
+                  className="group flex aspect-square flex-col justify-between rounded-2xl bg-brand-900 p-4 text-left text-white shadow-raised transition-colors duration-150 hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-5"
+                >
+                  <span className="flex items-start justify-between">
+                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white/10 text-accent-300">
+                      <Icon aria-hidden="true" className="size-5" strokeWidth={2} />
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-5 text-brand-100 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </span>
+                  <span className="font-display text-h4 leading-tight">{goal.label}</span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
         <div className="flex flex-col items-center gap-6 pt-6">
           <p className="max-w-xl font-display text-h2-mobile text-fg md:text-h2">
