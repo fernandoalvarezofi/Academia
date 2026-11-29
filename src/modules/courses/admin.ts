@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from '@/shared/supabase/server'
 import type { Tables } from '@/shared/supabase/database.types'
 
 export type AdminCourse = Pick<Tables<'courses'>, 'id' | 'slug' | 'title' | 'summary' | 'description' | 'level' | 'hours' | 'status' | 'updated_at'>
-export type OutlineLesson = Pick<Tables<'lessons'>, 'id' | 'title' | 'type' | 'position' | 'status' | 'bunny_video_id' | 'external_url'>
+export type OutlineLesson = Pick<Tables<'lessons'>, 'id' | 'title' | 'type' | 'position' | 'status' | 'bunny_video_id' | 'external_url' | 'scheduled_at'>
 export type OutlineModule = { id: string; title: string; position: number; lessons: OutlineLesson[] }
 export type CourseOutline = {
   course: AdminCourse
@@ -31,7 +31,7 @@ export async function getCourseOutline(courseId: string): Promise<CourseOutline 
     supabase.from('course_modules').select('id, title, position').eq('course_id', courseId).order('position'),
     supabase
       .from('lessons')
-      .select('id, module_id, title, type, position, status, bunny_video_id, external_url')
+      .select('id, module_id, title, type, position, status, bunny_video_id, external_url, scheduled_at')
       .eq('course_id', courseId)
       .order('position'),
     supabase.from('course_teachers').select('teacher_id, profiles ( full_name )').eq('course_id', courseId),

@@ -4,6 +4,8 @@ import { getStudentDashboard } from '@/modules/progress/services'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { EmptyState } from '@/shared/ui/empty-state'
+import { UpcomingLiveClasses } from '@/modules/live-classes/components/upcoming-live-classes'
+import { listUpcomingLiveClasses } from '@/modules/live-classes/services'
 
 export const metadata: Metadata = { title: 'Mi panel' }
 
@@ -11,7 +13,10 @@ const dateFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' })
 
 export default async function CampusDashboardPage() {
   const session = await requireRole(['student'], '/campus')
-  const { courses, resume } = await getStudentDashboard(session.profile.id)
+  const [{ courses, resume }, liveClasses] = await Promise.all([
+    getStudentDashboard(session.profile.id),
+    listUpcomingLiveClasses(),
+  ])
   const firstName = session.profile.fullName.split(' ')[0]
 
   return (
@@ -22,16 +27,34 @@ export default async function CampusDashboardPage() {
       </header>
 
       {resume ? (
-        <section aria-labelledby="resume-title" className="rounded-lg border border-line bg-surface p-5">
-          <p id="resume-title" className="font-mono text-overline uppercase text-fg-muted">
-            Seguí donde dejaste
-          </p>
-          <p className="mt-2 text-h4 text-fg">{resume.lessonTitle}</p>
-          <p className="text-body-sm text-fg-secondary">
-            {resume.courseTitle} · visto el {dateFormat.format(new Date(resume.lastViewedAt))}
-          </p>
+        <section aria-labelledby="resume-title">
+          <Link
+            href={`/campus/cursos/${resume.courseId}/lecciones/${resume.lessonId}` as Route}
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-surface p-5 hover:border-line-strong"
+          >
+            <span>
+              <span id="resume-title" className="block font-mono text-overline uppercase text-fg-muted">
+                Seguí donde dejaste
+              </span>
+              <span className="mt-2 block text-h4 text-fg">{resume.lessonTitle}</span>
+              <span className="block text-body-sm text-fg-secondary">
+                {resume.courseTitle} · visto el {dateFormat.format(new Date(resume.lastViewedAt))}
+              </span>
+            </span>
+            <span className="inline-flex min-h-10 items-center rounded-full bg-action px-4 text-label text-fg-on-action group-hover:bg-action-hover">
+              Continuar
+            </span>
+          </Link>
         </section>
       ) : null}
+
+      <UpcomingLiveClasses
+        classes={liveClasses.map((item) => ({
+          ...item,
+          href: `/campus/cursos/${item.courseId}/lecciones/${item.lessonId}` as Route,
+        }))}
+        emptyText="No tenés clases en vivo programadas en tus cursos."
+      />
 
       <section aria-labelledby="courses-title" className="flex flex-col gap-4">
         <h2 id="courses-title" className="text-h3">

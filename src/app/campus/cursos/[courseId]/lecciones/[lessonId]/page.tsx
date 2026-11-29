@@ -8,11 +8,13 @@ import { createSupabaseServerClient } from '@/shared/supabase/server'
 import { getLessonView } from '@/modules/progress/lessons'
 import { completeLessonAction } from '@/modules/progress/actions'
 import { isLiveRoomEnabled } from '@/modules/live-classes/room'
+import { liveStatus } from '@/modules/live-classes/status'
+import { LiveStatusBadge } from '@/modules/live-classes/components/live-status-badge'
+import { academyDateTime } from '@/shared/time/academy-time'
 import { SubmitButton } from '@/shared/ui/submit-button'
 
 export const metadata: Metadata = { title: 'Lección' }
 
-const scheduleFormat = new Intl.DateTimeFormat('es-AR', { dateStyle: 'full', timeStyle: 'short' })
 
 type Props = { params: Promise<{ courseId: string; lessonId: string }> }
 
@@ -67,10 +69,13 @@ export default async function LessonPage({ params }: Props) {
 
       {lesson.type === 'live_session' && (liveRoomEnabled || lesson.external_url) ? (
         <div className="rounded-lg border border-line bg-surface p-5">
-          <p className="text-h4">Clase en vivo</p>
+          <p className="flex flex-wrap items-center gap-3 text-h4">
+            Clase en vivo
+            <LiveStatusBadge status={liveStatus(lesson.scheduled_at, new Date())} />
+          </p>
           {lesson.scheduled_at ? (
             <p className="mt-1 text-body-sm text-fg-secondary">
-              {scheduleFormat.format(new Date(lesson.scheduled_at))}
+              {academyDateTime.format(new Date(lesson.scheduled_at))}
             </p>
           ) : null}
           <div className="mt-3 flex flex-wrap gap-3">

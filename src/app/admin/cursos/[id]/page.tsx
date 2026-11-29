@@ -12,8 +12,10 @@ import {
   addModuleAction,
   assignTeacherAction,
   linkProgramAction,
+  setLessonScheduleAction,
   setLessonStatusAction,
 } from '@/modules/courses/actions'
+import { isoToLocalInput } from '@/shared/time/academy-time'
 import { CourseForm } from '@/modules/courses/components/course-form'
 import { MaterialUploader } from '@/modules/courses/components/material-uploader'
 import { isLiveRoomEnabled } from '@/modules/live-classes/room'
@@ -102,6 +104,28 @@ export default async function EditCoursePage({ params }: Props) {
                       {lesson.status === 'published' ? 'Despublicar' : 'Publicar'}
                     </button>
                   </form>
+                  {lesson.type === 'live_session' ? (
+                    <form
+                      action={setLessonScheduleAction}
+                      className="flex w-full flex-wrap items-center gap-2"
+                    >
+                      <input type="hidden" name="courseId" value={id} />
+                      <input type="hidden" name="lessonId" value={lesson.id} />
+                      <label htmlFor={`horario-${lesson.id}`} className="text-fg-muted">
+                        Horario (hora de Argentina)
+                      </label>
+                      <input
+                        id={`horario-${lesson.id}`}
+                        type="datetime-local"
+                        name="scheduledAt"
+                        defaultValue={isoToLocalInput(lesson.scheduled_at)}
+                        className={input}
+                      />
+                      <button type="submit" className={button}>
+                        Guardar horario
+                      </button>
+                    </form>
+                  ) : null}
                   <div className="w-full">
                     <MaterialUploader courseId={id} lessonId={lesson.id} />
                   </div>
@@ -142,8 +166,14 @@ export default async function EditCoursePage({ params }: Props) {
               <input
                 name="url"
                 maxLength={1000}
-                placeholder="Enlace https de Zoom o Meet"
-                aria-label="Enlace de la clase en vivo"
+                placeholder="Enlace alternativo (opcional)"
+                aria-label="Enlace alternativo de la clase en vivo"
+                className={input}
+              />
+              <input
+                type="datetime-local"
+                name="scheduledAt"
+                aria-label="Horario de la clase en vivo, hora de Argentina"
                 className={input}
               />
               <button type="submit" className={button}>

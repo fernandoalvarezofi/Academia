@@ -5,6 +5,9 @@ import { requireRole } from '@/shared/auth/session'
 import { getAdminIndicators } from '@/modules/reports/services'
 import { getTeacherCourses } from '@/modules/courses/services'
 import { EmptyState } from '@/shared/ui/empty-state'
+import { UpcomingLiveClasses } from '@/modules/live-classes/components/upcoming-live-classes'
+import { isLiveRoomEnabled } from '@/modules/live-classes/room'
+import { listUpcomingLiveClasses } from '@/modules/live-classes/services'
 
 export const metadata: Metadata = { title: 'Panel de administración' }
 
@@ -14,13 +17,26 @@ export default async function AdminDashboardPage() {
   const session = await requireRole(['admin', 'teacher'], '/admin')
 
   if (session.profile.role === 'teacher') {
-    const courses = await getTeacherCourses(session.profile.id)
+    const [courses, liveClasses] = await Promise.all([
+      getTeacherCourses(session.profile.id),
+      listUpcomingLiveClasses(),
+    ])
+    const liveRoomEnabled = isLiveRoomEnabled()
     return (
       <div className="flex flex-col gap-8">
         <header>
           <p className="font-mono text-overline text-fg-muted uppercase">Docente</p>
           <h1 className="mt-2 text-h1-mobile sm:text-h1">Mis cursos</h1>
         </header>
+        <UpcomingLiveClasses
+          classes={liveClasses.map((item) => ({
+            ...item,
+            href: (liveRoomEnabled
+              ? `/admin/cursos/${item.courseId}/aula/${item.lessonId}`
+              : `/admin/cursos/${item.courseId}`) as Route,
+          }))}
+          emptyText="No tenés clases en vivo programadas. Cargá el horario en cada lección de tipo «Clase en vivo»."
+        />
         {courses.length === 0 ? (
           <EmptyState
             title="Todavía no tenés cursos asignados"

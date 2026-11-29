@@ -6,6 +6,7 @@ import type { Route } from 'next'
 import { z } from 'zod'
 import { assertRole, AuthorizationError } from '@/shared/auth/session'
 import { createSupabaseServerClient } from '@/shared/supabase/server'
+import { localInputToIso } from '@/shared/time/academy-time'
 import { invalidFormState, type FormState } from '@/modules/auth/form-state'
 
 const optionalText = (max: number) => z.string().trim().max(max).transform((value) => (value === '' ? null : value))
@@ -82,13 +83,14 @@ const lessonSchema = z.object({
   type: z.enum(['video', 'resource', 'live_session']),
   videoId: z.string().trim().max(100).optional(),
   url: z.string().trim().max(1000).optional(),
+  scheduledAt: z.string().trim().max(16).optional(),
 })
 
 export async function addLessonAction(formData: FormData): Promise<void> {
   const { courseId, supabase } = await managedCourse(formData)
   const parsed = lessonSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return
-  const { moduleId, title, type, videoId, url } = parsed.data
+  const { moduleId, title, type, videoId, url, scheduledAt } = parsed.data
   if (type === 'live_session' && url && !url.startsWith('https://')) return
 
   const { count } = await supabase.from('lessons').select('id', { count: 'exact', head: true }).eq('module_id', moduleId)
@@ -100,7 +102,21 @@ export async function addLessonAction(formData: FormData): Promise<void> {
     position: count ?? 0,
     bunny_video_id: type === 'video' && videoId ? videoId : null,
     external_url: type === 'live_session' && url ? url : null,
+    scheduled_at: type === 'live_session' ? localInputToIso(scheduledAt) : null,
   })
+  refresh(courseId)
+}
+
+export async function setLessonScheduleAction(formData: FormData): Promise<void> {
+  const { courseId, supabase } = await managedCourse(formData)
+  const lessonId = z.uuid().parse(formData.get('lessonId'))
+  const value = z.string().trim().max(16).parse(formData.get('scheduledAt') ?? '')
+  await supabase
+    .from('lessons')
+    .update({ scheduled_at: localInputToIso(value) })
+    .eq('id', lessonId)
+    .eq('course_id', courseId)
+    .eq('type', 'live_session')
   refresh(courseId)
 }
 

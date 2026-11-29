@@ -13,6 +13,8 @@ export type StudentCourseProgress = {
 }
 
 export type ResumePoint = {
+  courseId: string
+  lessonId: string
   courseTitle: string
   lessonTitle: string
   lastViewedAt: string
@@ -74,7 +76,13 @@ export async function getStudentDashboard(studentId: string): Promise<StudentDas
     courses,
     resume:
       latest && latestLesson && latestCourse
-        ? { courseTitle: latestCourse.title, lessonTitle: latestLesson.title, lastViewedAt: latest.last_viewed_at }
+        ? {
+            courseId: latest.course_id,
+            lessonId: latest.lesson_id,
+            courseTitle: latestCourse.title,
+            lessonTitle: latestLesson.title,
+            lastViewedAt: latest.last_viewed_at,
+          }
         : null,
   }
 }
