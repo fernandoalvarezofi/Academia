@@ -98,22 +98,46 @@ export function LearningPathSection() {
   )
 }
 
-const goals: { label: string; href: Route; icon: LucideIcon }[] = [
+const goals: { label: string; detail: string; href: Route; icon: LucideIcon }[] = [
   {
     label: 'Obtener una diplomatura',
+    detail: 'Formación integral',
     href: '/programas?tipo=diplomaturas' as Route,
     icon: GraduationCap,
   },
-  { label: 'Especializarme', href: '/programas?tipo=especializaciones' as Route, icon: Target },
-  { label: 'Actualizarme con un curso', href: '/programas?tipo=cursos' as Route, icon: BookOpen },
+  {
+    label: 'Especializarme',
+    detail: 'Profundizá en un área',
+    href: '/programas?tipo=especializaciones' as Route,
+    icon: Target,
+  },
+  {
+    label: 'Actualizarme con un curso',
+    detail: 'Formación breve',
+    href: '/programas?tipo=cursos' as Route,
+    icon: BookOpen,
+  },
   {
     label: 'Asistir a seminarios',
+    detail: 'Temas puntuales',
     href: '/programas?tipo=seminarios' as Route,
     icon: Presentation,
   },
-  { label: 'Conocer a los docentes', href: '/docentes', icon: Users },
-  { label: 'Validar un certificado', href: '/certificados', icon: BadgeCheck },
+  {
+    label: 'Conocer a los docentes',
+    detail: 'Quiénes enseñan',
+    href: '/docentes',
+    icon: Users,
+  },
+  {
+    label: 'Validar un certificado',
+    detail: 'Con su código único',
+    href: '/certificados',
+    icon: BadgeCheck,
+  },
 ]
+
+const goalTraces = ['M0 70h40l14-14h30l12 12h44', 'M96 0v24l-12 12v24', 'M140 0v40l12 12v40']
 
 export function GoalsSection({ registrationEnabled }: { registrationEnabled: boolean }) {
   return (
@@ -123,24 +147,56 @@ export function GoalsSection({ registrationEnabled }: { registrationEnabled: boo
           Transformá tus metas en tu siguiente logro profesional
         </h2>
         <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {goals.map((goal) => {
+          {goals.map((goal, index) => {
             const Icon = goal.icon
             return (
               <li key={goal.label}>
                 <Link
                   href={goal.href}
-                  className="group flex aspect-square flex-col justify-between rounded-2xl bg-brand-900 p-4 text-left text-white shadow-raised transition-colors duration-150 hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-5"
+                  className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-900 p-4 text-left text-white shadow-raised ring-1 ring-white/10 transition duration-200 ease-out-quint hover:-translate-y-1 hover:shadow-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-5"
                 >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 180 110"
+                    className="absolute -top-2 -right-6 -z-10 w-40 text-accent-300 opacity-25 transition-opacity duration-200 group-hover:opacity-60"
+                  >
+                    <g fill="none" stroke="currentColor" strokeWidth="1.2">
+                      {goalTraces.map((d) => (
+                        <path key={d} d={d} />
+                      ))}
+                    </g>
+                    <circle
+                      cx="84"
+                      cy="56"
+                      r="3"
+                      fill="currentColor"
+                      className="[transform-origin:center] animate-node-pulse [transform-box:fill-box]"
+                      style={{ animationDelay: `${index * 0.4}s` }}
+                    />
+                  </svg>
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1}
+                    className="absolute -right-5 -bottom-5 -z-10 size-28 text-white/5 transition-transform duration-300 group-hover:scale-110"
+                  />
                   <span className="flex items-start justify-between">
-                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white/10 text-accent-300">
+                    <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent-400/15 text-accent-300 ring-1 ring-accent-300/30">
                       <Icon aria-hidden="true" className="size-5" strokeWidth={2} />
                     </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="size-5 text-brand-100 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
+                    <span className="font-mono text-caption text-brand-100/70">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </span>
-                  <span className="font-display text-h4 leading-tight">{goal.label}</span>
+                  <span className="flex flex-col gap-1">
+                    <span className="font-display text-h4 leading-tight">{goal.label}</span>
+                    <span className="flex items-center justify-between gap-2 text-caption text-brand-100">
+                      {goal.detail}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-accent-300 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </span>
+                  </span>
                 </Link>
               </li>
             )
