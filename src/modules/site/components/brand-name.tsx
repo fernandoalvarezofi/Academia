@@ -5,7 +5,7 @@ export function BrandName() {
     <span className="inline-flex items-center gap-2">
       <i
         aria-hidden="true"
-        className="inline-block h-[1.5em] w-[2.22em] shrink-0 bg-current [mask:url(/brand/logo-mark.png)_center/contain_no-repeat]"
+        className="inline-block h-[1.7em] w-[2.1em] shrink-0 bg-current [mask:url(/brand/logo.png)_center/contain_no-repeat]"
       />
       <span>
         {institution.name}
