@@ -1,24 +1,18 @@
 import Link from 'next/link'
 import type { Route } from 'next'
 import type { ReactNode } from 'react'
-import {
-  ArrowUpRight,
-  BookOpen,
-  GraduationCap,
-  Presentation,
-  Target,
-  type LucideIcon,
-} from 'lucide-react'
+import { Award, BookOpen, GraduationCap, Mic, type LucideIcon } from 'lucide-react'
 import { programTypeLabels, programTypeOrder, type ProgramType } from '@/modules/portal/labels'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
 import { LightSweep } from '@/shared/ui/light-sweep'
+import { CircuitArt, type ArtTone } from './circuit-art'
 
-const programTypeIcons: Record<ProgramType, LucideIcon> = {
-  diploma: GraduationCap,
-  specialization: Target,
-  course: BookOpen,
-  seminar: Presentation,
+const programTypeArt: Record<ProgramType, { tone: ArtTone; icon: LucideIcon; dark: boolean }> = {
+  diploma: { tone: 'blue', icon: GraduationCap, dark: false },
+  specialization: { tone: 'yellow', icon: Award, dark: true },
+  course: { tone: 'pink', icon: BookOpen, dark: true },
+  seminar: { tone: 'violet', icon: Mic, dark: false },
 }
 
 type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
@@ -35,23 +29,30 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
             La academia online de ciberseguridad: diplomaturas, especializaciones, cursos y
             seminarios con clases en vivo, evaluaciones y certificados verificables.
           </p>
-          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tipos de programa">
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Tipos de programa">
             {programTypeOrder.map((type) => {
-              const Icon = programTypeIcons[type]
+              const art = programTypeArt[type]
               return (
                 <li key={type}>
                   <Link
                     href={`/programas?tipo=${programTypeLabels[type].slug}` as Route}
-                    className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-surface py-1.5 pr-3.5 pl-1.5 text-label text-fg shadow-raised ring-1 ring-line transition duration-200 ease-out-quint hover:-translate-y-0.5 hover:bg-brand-900 hover:text-white hover:ring-brand-900"
+                    className={`group flex h-full flex-col overflow-hidden rounded-xl ring-1 ring-line transition duration-200 ease-out-quint hover:-translate-y-1 hover:shadow-raised ${art.dark ? 'bg-brand-900 text-white' : 'bg-surface text-fg'}`}
                   >
-                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-brand-900 text-accent-300 transition-colors duration-200 group-hover:bg-accent-400/20">
-                      <Icon aria-hidden="true" className="size-4" strokeWidth={2} />
-                    </span>
-                    {programTypeLabels[type].plural}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="-ml-1 size-0 text-accent-300 transition-all duration-200 group-hover:ml-0 group-hover:size-4"
+                    <CircuitArt
+                      tone={art.tone}
+                      icon={art.icon}
+                      iconClassName="size-9 transition-transform duration-200 group-hover:scale-110"
+                      className="aspect-[16/10]"
                     />
+                    <span className="flex flex-col items-center gap-2 px-2 pt-3 pb-4 text-center">
+                      <span className="font-display text-caption font-extrabold tracking-wide uppercase">
+                        {programTypeLabels[type].plural}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`h-0.5 w-6 transition-all duration-200 group-hover:w-10 ${art.dark ? 'bg-white' : 'bg-brand-900'}`}
+                      />
+                    </span>
                   </Link>
                 </li>
               )

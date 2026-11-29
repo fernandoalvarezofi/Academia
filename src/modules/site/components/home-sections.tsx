@@ -104,7 +104,7 @@ export function LearningPathSection() {
                   </span>
                   <span className="flex flex-col items-start gap-3">
                     <span className="font-display text-h4 leading-tight">{block.title}</span>
-                    <span className="shadow-sm inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-caption font-semibold text-ink-900">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-caption font-semibold text-ink-900">
                       <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-600" />
                       {block.tag}
                     </span>

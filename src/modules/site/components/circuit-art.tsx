@@ -29,13 +29,32 @@ const nodes = [
   [60, 90],
 ] as const
 
-type CircuitArtProps = { tone: ArtTone; icon: LucideIcon; className?: string; animated?: boolean }
+type CircuitArtProps = {
+  tone: ArtTone
+  icon: LucideIcon
+  className?: string
+  animated?: boolean
+  iconClassName?: string
+}
 
-export function CircuitArt({ tone, icon: Icon, className = '', animated = false }: CircuitArtProps) {
+export function CircuitArt({
+  tone,
+  icon: Icon,
+  className = '',
+  animated = false,
+  iconClassName = 'size-16 md:size-20',
+}: CircuitArtProps) {
   const colors = artTones[tone]
   return (
-    <div aria-hidden="true" className={`relative overflow-hidden bg-gradient-to-br ${colors.bg} ${colors.ink} ${className}`}>
-      <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+    <div
+      aria-hidden="true"
+      className={`relative overflow-hidden bg-gradient-to-br ${colors.bg} ${colors.ink} ${className}`}
+    >
+      <svg
+        viewBox="0 0 200 200"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 size-full"
+      >
         <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.25">
           {traces.map((d) => (
             <path key={d} d={d} />
@@ -50,7 +69,10 @@ export function CircuitArt({ tone, icon: Icon, className = '', animated = false 
                 pathLength={200}
                 strokeDasharray="18 182"
                 className="animate-circuit-flow"
-                style={{ animationDelay: `${index * -0.7}s`, animationDuration: `${3 + (index % 3) * 0.8}s` }}
+                style={{
+                  animationDelay: `${index * -0.7}s`,
+                  animationDuration: `${3 + (index % 3) * 0.8}s`,
+                }}
               />
             ))}
           </g>
@@ -63,7 +85,11 @@ export function CircuitArt({ tone, icon: Icon, className = '', animated = false 
               cy={cy}
               r="3"
               opacity={animated ? undefined : 0.25}
-              className={animated ? 'animate-node-pulse [transform-box:fill-box] [transform-origin:center]' : undefined}
+              className={
+                animated
+                  ? '[transform-origin:center] animate-node-pulse [transform-box:fill-box]'
+                  : undefined
+              }
               style={animated ? { animationDelay: `${index * 0.4}s` } : undefined}
             />
           ))}
@@ -72,16 +98,19 @@ export function CircuitArt({ tone, icon: Icon, className = '', animated = false 
       <div className="absolute -right-10 -bottom-10 size-40 rounded-full bg-white/10" />
       {animated ? (
         <>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-white/25 to-transparent" />
           <div className="absolute top-1/2 left-1/2 size-32 animate-float md:size-36">
-            <span className="absolute inset-0 rounded-full bg-white/30 animate-pulse-ring" />
+            <span className="absolute inset-0 animate-pulse-ring rounded-full bg-white/30" />
             <span className="absolute inset-0 flex items-center justify-center rounded-full bg-white/40 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.35)] ring-1 ring-white/60 backdrop-blur-md">
               <Icon className="size-14 md:size-16" strokeWidth={1.5} />
             </span>
           </div>
         </>
       ) : (
-        <Icon className="absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 drop-shadow-sm md:size-20" strokeWidth={1.5} />
+        <Icon
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 drop-shadow-sm ${iconClassName}`}
+          strokeWidth={1.5}
+        />
       )}
     </div>
   )
