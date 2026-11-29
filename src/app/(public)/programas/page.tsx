@@ -2,14 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { Container } from '@/shared/ui/container'
-import { PageIntro, PortalEmptyState } from '@/modules/portal/components/page-intro'
+import { PortalEmptyState } from '@/modules/portal/components/page-intro'
 import { ProgramGrid } from '@/modules/portal/components/program-grid'
+import { ProgramsHero } from '@/modules/portal/components/programs-hero'
 import { listPublishedPrograms } from '@/modules/portal/services'
 import { programTypeFromSlug, programTypeLabels, programTypeOrder } from '@/modules/portal/labels'
 
 export const metadata: Metadata = {
   title: 'Programas académicos',
-  description: 'Diplomaturas, especializaciones, cursos y seminarios de formación en ciberseguridad.',
+  description:
+    'Diplomaturas, especializaciones, cursos y seminarios de formación en ciberseguridad.',
 }
 
 type Props = { searchParams: Promise<{ tipo?: string }> }
@@ -30,12 +32,13 @@ export default async function ProgramsPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageIntro
-        eyebrow="Oferta académica"
-        title="Programas académicos"
-        description="Diplomaturas, especializaciones, cursos y seminarios con clases grabadas y en vivo, evaluaciones y certificados verificables."
-      >
-        <nav aria-label="Filtrar por tipo de programa">
+      <ProgramsHero title="Programas académicos" />
+      <Container className="pt-8 sm:pt-10">
+        <p className="max-w-2xl text-body-lg text-fg-secondary">
+          Diplomaturas, especializaciones, cursos y seminarios con clases grabadas y en vivo,
+          evaluaciones y certificados verificables.
+        </p>
+        <nav aria-label="Filtrar por tipo de programa" className="mt-6">
           <ul className="flex flex-wrap gap-2">
             {filters.map((filter) => (
               <li key={filter.label}>
@@ -50,8 +53,8 @@ export default async function ProgramsPage({ searchParams }: Props) {
             ))}
           </ul>
         </nav>
-      </PageIntro>
-      <Container className="py-12 sm:py-16">
+      </Container>
+      <Container className="py-10 sm:py-12">
         {programs.length === 0 ? (
           <PortalEmptyState
             title="Todavía no hay programas publicados"
