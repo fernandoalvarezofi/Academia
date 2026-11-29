@@ -203,6 +203,7 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-ring: pulse-ring 2.8s ease-out infinite;
   --animate-sheen: sheen 7s ease-in-out infinite;
+  --animate-light-sweep: light-sweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 
   @keyframes circuit-flow {
     from { stroke-dashoffset: 200; }
@@ -223,6 +224,10 @@
   @keyframes sheen {
     0%, 60% { transform: translateX(-120%) skewX(-18deg); }
     100% { transform: translateX(220%) skewX(-18deg); }
+  }
+  @keyframes light-sweep {
+    0%, 55% { transform: translateX(-100%); }
+    100% { transform: translateX(400%); }
   }
 }
 

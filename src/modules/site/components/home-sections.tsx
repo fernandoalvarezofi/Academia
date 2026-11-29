@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { BadgeCheck, CirclePlay, GraduationCap, Lock, Radio, ShieldCheck, Sparkle, type LucideIcon } from 'lucide-react'
@@ -30,6 +31,20 @@ export function LearningPathSection() {
   return (
     <section aria-labelledby="camino-titulo" className="bg-canvas py-16 md:py-24">
       <Container>
+        <div className="relative mb-12 overflow-hidden rounded-2xl shadow-raised md:mb-16 md:rounded-3xl">
+          <Image
+            src="/brand/banner-cliclex.png"
+            width={2252}
+            height={466}
+            alt="¡Únete a la lucha contra el ciberdelito y fortalece las nuevas tecnologías! Laboratorio de Lucha contra el Ciberdelito y Fortalecimiento de las Nuevas Tecnologías"
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            className="h-auto w-full"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-light-sweep">
+            <div className="absolute inset-y-[-25%] left-[10%] w-4/5 -skew-x-20 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+            <div className="absolute inset-y-[-25%] left-[42%] w-[16%] -skew-x-20 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+          </div>
+        </div>
         <h2 id="camino-titulo" className="max-w-xl text-h2-mobile text-fg md:text-h2">
           Un camino de aprendizaje pensado para vos
         </h2>
