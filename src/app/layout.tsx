@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Bricolage_Grotesque, Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { institution } from '@/modules/site/content'
+import { getServerEnv } from '@/shared/config/server-env'
 import { getSiteUrl } from '@/shared/config/site-url'
 import './globals.css'
 
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
   title: { default: institution.name, template: `%s · ${institution.name}` },
   description: institution.description,
   applicationName: institution.name,
+  robots: getServerEnv().SITE_INDEXING_ENABLED ? undefined : { index: false, follow: false },
   openGraph: {
     siteName: institution.name,
     title: institution.name,
