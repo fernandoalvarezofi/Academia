@@ -3,8 +3,13 @@ import { getServerEnv } from '@/shared/config/server-env'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
 import { GoalsSection, LearningPathSection } from '@/modules/site/components/home-sections'
-import { CertificateHighlight, MissionBand, ProgramsMosaic } from '@/modules/site/components/home-showcase'
+import {
+  CertificateHighlight,
+  MissionBand,
+  ProgramsMosaic,
+} from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
+import { NewsletterCluster } from '@/modules/newsletter/components/newsletter-cluster'
 import { getHomeContent } from '@/modules/site/home-content'
 
 export const metadata: Metadata = {
@@ -21,14 +26,21 @@ export default async function HomePage() {
     <>
       <HomeHero
         registrationEnabled={env.REGISTRATION_ENABLED}
-        signInSlot={env.GOOGLE_AUTH_ENABLED ? <GoogleSignIn next="/campus" label="Continuar con Google" /> : undefined}
+        signInSlot={
+          env.GOOGLE_AUTH_ENABLED ? (
+            <GoogleSignIn next="/campus" label="Continuar con Google" />
+          ) : undefined
+        }
       />
       <LearningPathSection />
       <ProgramsMosaic />
       <MissionBand />
       <CertificateHighlight />
       <LatestPublications publications={content.publications} isDemo={content.isDemo} />
-      <GoalsSection registrationEnabled={env.REGISTRATION_ENABLED} />
+      <GoalsSection
+        registrationEnabled={env.REGISTRATION_ENABLED}
+        newsletterSlot={<NewsletterCluster />}
+      />
     </>
   )
 }

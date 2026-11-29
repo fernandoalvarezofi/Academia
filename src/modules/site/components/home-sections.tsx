@@ -16,6 +16,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
 import { CircuitArt } from './circuit-art'
@@ -188,7 +189,9 @@ const goals: { label: string; detail: string; href: Route; icon: LucideIcon; pho
   },
 ]
 
-export function GoalsSection({ registrationEnabled }: { registrationEnabled: boolean }) {
+type GoalsSectionProps = { registrationEnabled: boolean; newsletterSlot?: ReactNode }
+
+export function GoalsSection({ registrationEnabled, newsletterSlot }: GoalsSectionProps) {
   return (
     <section aria-labelledby="metas-titulo" className="bg-subtle py-16 md:py-24">
       <Container className="flex flex-col items-center gap-10 text-center">
@@ -246,6 +249,7 @@ export function GoalsSection({ registrationEnabled }: { registrationEnabled: boo
             Comenzar
           </ButtonLink>
         </div>
+        {newsletterSlot ? <div className="mt-6 w-full">{newsletterSlot}</div> : null}
       </Container>
     </section>
   )
