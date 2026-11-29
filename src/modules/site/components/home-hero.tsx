@@ -1,10 +1,25 @@
 import Link from 'next/link'
 import type { Route } from 'next'
 import type { ReactNode } from 'react'
-import { programTypeLabels, programTypeOrder } from '@/modules/portal/labels'
+import {
+  ArrowUpRight,
+  BookOpen,
+  GraduationCap,
+  Presentation,
+  Target,
+  type LucideIcon,
+} from 'lucide-react'
+import { programTypeLabels, programTypeOrder, type ProgramType } from '@/modules/portal/labels'
 import { ButtonLink } from '@/shared/ui/button-link'
 import { Container } from '@/shared/ui/container'
 import { LightSweep } from '@/shared/ui/light-sweep'
+
+const programTypeIcons: Record<ProgramType, LucideIcon> = {
+  diploma: GraduationCap,
+  specialization: Target,
+  course: BookOpen,
+  seminar: Presentation,
+}
 
 type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 
@@ -20,17 +35,27 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
             La academia online de ciberseguridad: diplomaturas, especializaciones, cursos y
             seminarios con clases en vivo, evaluaciones y certificados verificables.
           </p>
-          <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tipos de programa">
-            {programTypeOrder.map((type) => (
-              <li key={type}>
-                <Link
-                  href={`/programas?tipo=${programTypeLabels[type].slug}` as Route}
-                  className="inline-flex min-h-10 items-center rounded-full bg-sunken px-4 text-label text-fg transition-colors duration-150 hover:bg-paper-200"
-                >
-                  {programTypeLabels[type].plural}
-                </Link>
-              </li>
-            ))}
+          <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Tipos de programa">
+            {programTypeOrder.map((type) => {
+              const Icon = programTypeIcons[type]
+              return (
+                <li key={type}>
+                  <Link
+                    href={`/programas?tipo=${programTypeLabels[type].slug}` as Route}
+                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full bg-surface py-1.5 pr-4 pl-1.5 text-label text-fg shadow-raised ring-1 ring-line transition duration-200 ease-out-quint hover:-translate-y-0.5 hover:bg-brand-900 hover:text-white hover:ring-brand-900"
+                  >
+                    <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand-900 text-accent-300 transition-colors duration-200 group-hover:bg-accent-400/20">
+                      <Icon aria-hidden="true" className="size-4" strokeWidth={2} />
+                    </span>
+                    {programTypeLabels[type].plural}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="-ml-1 size-0 text-accent-300 transition-all duration-200 group-hover:ml-0 group-hover:size-4"
+                    />
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
         </div>
 
