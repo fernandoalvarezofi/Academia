@@ -16,6 +16,7 @@ import {
 } from '@/modules/courses/actions'
 import { CourseForm } from '@/modules/courses/components/course-form'
 import { MaterialUploader } from '@/modules/courses/components/material-uploader'
+import { isLiveRoomEnabled } from '@/modules/live-classes/room'
 
 export const metadata: Metadata = { title: 'Editar curso' }
 
@@ -32,6 +33,7 @@ export default async function EditCoursePage({ params }: Props) {
   const outline = await getCourseOutline(id)
   if (!outline) notFound()
   const isAdmin = session.profile.role === 'admin'
+  const liveRoomEnabled = isLiveRoomEnabled()
   const [quizzes, [teacherOptions, programOptions]] = await Promise.all([
     listCourseQuizzes(id),
     isAdmin
@@ -76,6 +78,14 @@ export default async function EditCoursePage({ params }: Props) {
                   <span className="text-fg">
                     {lesson.title}{' '}
                     <span className="text-fg-muted">· {lessonTypes[lesson.type]}</span>
+                    {lesson.type === 'live_session' && liveRoomEnabled ? (
+                      <Link
+                        href={`/admin/cursos/${id}/aula/${lesson.id}` as Route}
+                        className="ml-3 text-label text-link hover:text-link-hover"
+                      >
+                        Abrir aula virtual
+                      </Link>
+                    ) : null}
                   </span>
                   <form action={setLessonStatusAction} className="flex items-center gap-3">
                     <input type="hidden" name="courseId" value={id} />

@@ -12,6 +12,18 @@ const serverEnvSchema = z.object({
   BUNNY_STREAM_TOKEN_KEY: optionalString,
   EMAIL_API_KEY: optionalString,
   EMAIL_FROM: optionalString,
+  LIVE_ROOM_DOMAIN: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z
+      .string()
+      .regex(/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/)
+      .optional(),
+  ),
+  LIVE_ROOM_APP_ID: optionalString,
+  LIVE_ROOM_APP_SECRET: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z.string().min(32).optional(),
+  ),
 })
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>

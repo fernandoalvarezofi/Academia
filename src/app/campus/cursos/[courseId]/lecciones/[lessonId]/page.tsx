@@ -7,6 +7,7 @@ import { requireRole } from '@/shared/auth/session'
 import { createSupabaseServerClient } from '@/shared/supabase/server'
 import { getLessonView } from '@/modules/progress/lessons'
 import { completeLessonAction } from '@/modules/progress/actions'
+import { isLiveRoomEnabled } from '@/modules/live-classes/room'
 import { SubmitButton } from '@/shared/ui/submit-button'
 
 export const metadata: Metadata = { title: 'Lección' }
@@ -27,6 +28,7 @@ export default async function LessonPage({ params }: Props) {
   await supabase.rpc('record_lesson_progress', { p_lesson_id: lessonId, p_completed: false })
 
   const { lesson } = view
+  const liveRoomEnabled = isLiveRoomEnabled()
   const paragraphs = (lesson.description ?? '')
     .split(/\n{2,}/)
     .map((text) => text.trim())
@@ -63,7 +65,7 @@ export default async function LessonPage({ params }: Props) {
         )
       ) : null}
 
-      {lesson.type === 'live_session' && lesson.external_url ? (
+      {lesson.type === 'live_session' && (liveRoomEnabled || lesson.external_url) ? (
         <div className="rounded-lg border border-line bg-surface p-5">
           <p className="text-h4">Clase en vivo</p>
           {lesson.scheduled_at ? (
@@ -71,14 +73,30 @@ export default async function LessonPage({ params }: Props) {
               {scheduleFormat.format(new Date(lesson.scheduled_at))}
             </p>
           ) : null}
-          <a
-            href={lesson.external_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-10 items-center rounded-full bg-action px-4 text-label text-fg-on-action hover:bg-action-hover"
-          >
-            Entrar a la clase
-          </a>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {liveRoomEnabled ? (
+              <Link
+                href={`/campus/cursos/${courseId}/lecciones/${lessonId}/aula` as Route}
+                className="inline-flex min-h-10 items-center rounded-full bg-action px-4 text-label text-fg-on-action hover:bg-action-hover"
+              >
+                Entrar al aula virtual
+              </Link>
+            ) : null}
+            {lesson.external_url ? (
+              <a
+                href={lesson.external_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  liveRoomEnabled
+                    ? 'inline-flex min-h-10 items-center rounded-full px-4 text-label text-fg ring-1 ring-line-strong ring-inset hover:bg-raised'
+                    : 'inline-flex min-h-10 items-center rounded-full bg-action px-4 text-label text-fg-on-action hover:bg-action-hover'
+                }
+              >
+                {liveRoomEnabled ? 'Enlace alternativo' : 'Entrar a la clase'}
+              </a>
+            ) : null}
+          </div>
         </div>
       ) : null}
 
