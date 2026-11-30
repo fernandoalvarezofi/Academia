@@ -33,7 +33,7 @@ export default async function AttendancePage({ params }: Props) {
         <h1 className="mt-2 text-h1-mobile sm:text-h1">Asistencia: {sheet.lesson.title}</h1>
         <p className="mt-1 max-w-prose text-body-sm text-fg-secondary">
           {sheet.lesson.scheduled_at
-            ? `${academyDateTime.format(new Date(sheet.lesson.scheduled_at))}. `
+            ? `Clase del ${academyDateTime.format(new Date(sheet.lesson.scheduled_at))} (hora de Argentina) · `
             : ''}
           Los alumnos que entran al aula virtual quedan presentes solos. Revisá la lista y corregí
           lo que haga falta: lo que guardes vos prevalece sobre el registro automático.

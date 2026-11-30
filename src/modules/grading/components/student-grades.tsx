@@ -58,6 +58,11 @@ function CourseGrades({ course }: { course: StudentCourseGrades }) {
                     {componentKindLabels[item.kind]}
                     {item.required ? ' · obligatoria' : ''}
                   </span>
+                  {item.feedback ? (
+                    <span className="mt-1 block border-l-2 border-line-strong pl-2 text-body-sm text-fg-secondary">
+                      Devolución: {item.feedback}
+                    </span>
+                  ) : null}
                 </td>
                 <td className="py-1.5 text-fg-secondary">
                   {totalWeight > 0 ? `${Math.round((item.weight / totalWeight) * 100)} %` : '—'}

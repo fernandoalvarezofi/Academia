@@ -55,7 +55,7 @@ export type StudentCourseGrades = {
   scaleMax: number
   passingGrade: number
   minAttendancePercent: number | null
-  components: ComponentResult[]
+  components: (ComponentResult & { feedback: string | null })[]
   attendancePercent: number | null
   provisionalGrade: number | null
   provisionalCondition: GradeCondition
@@ -359,8 +359,14 @@ export async function listGradeCorrections(filter: CorrectionFilter): Promise<Gr
 
 export async function getMyCourseGrades(): Promise<StudentCourseGrades[]> {
   const supabase = await createSupabaseServerClient()
-  const { data, error } = await supabase.rpc('get_my_course_grades')
-  if (error) throw new Error(LOAD_ERROR)
+  const [{ data, error }, feedback] = await Promise.all([
+    supabase.rpc('get_my_course_grades'),
+    supabase.from('component_grades').select('component_id, feedback').not('feedback', 'is', null),
+  ])
+  if (error || feedback.error) throw new Error(LOAD_ERROR)
+  const feedbackByComponent = new Map(
+    (feedback.data ?? []).map((row) => [row.component_id, row.feedback]),
+  )
   return (data ?? []).map((row) => ({
     courseId: row.course_id,
     courseTitle: row.course_title,
@@ -368,7 +374,10 @@ export async function getMyCourseGrades(): Promise<StudentCourseGrades[]> {
     scaleMax: Number(row.scale_max),
     passingGrade: Number(row.passing_grade),
     minAttendancePercent: row.min_attendance_percent ?? null,
-    components: parseComponents(row.components),
+    components: parseComponents(row.components).map((component) => ({
+      ...component,
+      feedback: feedbackByComponent.get(component.id) ?? null,
+    })),
     attendancePercent: nullableNumber(row.attendance_percent),
     provisionalGrade: nullableNumber(row.provisional_grade),
     provisionalCondition: row.provisional_condition,
