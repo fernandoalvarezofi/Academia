@@ -88,10 +88,14 @@ export default async function ProgramPage({ params }: Props) {
   const hours = formatHours(program.hours)
   const facts: { icon: LucideIcon; label: string }[] = [
     { icon: Layers, label: labels.singular },
-    {
-      icon: BookOpen,
-      label: `${program.courses.length} ${program.courses.length === 1 ? 'curso' : 'cursos'}`,
-    },
+    ...(program.courses.length > 0
+      ? [
+          {
+            icon: BookOpen,
+            label: `${program.courses.length} ${program.courses.length === 1 ? 'curso' : 'cursos'}`,
+          },
+        ]
+      : []),
     ...(lessonTotal > 0 ? [{ icon: CirclePlay, label: `${lessonTotal} clases` }] : []),
     ...(hours ? [{ icon: Clock, label: hours }] : []),
     { icon: Fingerprint, label: 'Certificado verificable' },
