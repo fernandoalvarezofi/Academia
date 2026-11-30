@@ -17,10 +17,14 @@ type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
   return (
     <section aria-labelledby="inicio-titulo" className="bg-canvas">
-      <div className="relative isolate overflow-hidden bg-brand-900 text-white">
+      <div className="relative isolate overflow-hidden bg-ink-900 text-white">
         <div
           aria-hidden="true"
-          className="absolute top-0 right-0 -z-10 h-full w-2/3 bg-[radial-gradient(ellipse_at_top_right,rgb(94_234_212/0.18),transparent_60%)]"
+          className="absolute top-10 left-1/4 -z-10 size-96 rounded-full bg-brand-600/50 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute right-1/4 bottom-0 -z-10 size-80 rounded-full bg-accent-300/20 blur-3xl"
         />
         <Container className="grid items-center gap-14 pt-14 pb-20 lg:grid-cols-2 lg:gap-16 lg:pt-20 lg:pb-24">
           <div>
@@ -96,9 +100,9 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
                 sizes="(min-width: 1024px) 45vw, 90vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-900/50 via-transparent to-transparent" />
             </div>
-            <div className="absolute -bottom-10 -left-4 hidden aspect-[4/3] w-[42%] overflow-hidden rounded-3xl shadow-raised ring-4 ring-brand-900 sm:block lg:-left-10">
+            <div className="absolute -bottom-10 -left-4 hidden aspect-[4/3] w-[42%] overflow-hidden rounded-3xl shadow-raised ring-4 ring-ink-900 sm:block lg:-left-10">
               <Image
                 src="/images/home/aula-magna.jpg"
                 alt=""
