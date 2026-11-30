@@ -12,6 +12,7 @@ const staticPaths = [
   '/programas',
   '/inscripciones',
   '/preguntas-frecuentes',
+  '/contacto',
   '/docentes',
   '/autoridades',
   '/convenios-y-certificaciones',

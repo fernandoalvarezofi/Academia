@@ -4,6 +4,8 @@ import { Reveal } from '@/shared/ui/reveal'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
 import { HomePathSection } from '@/modules/site/components/home-path'
+import { HomeAxes } from '@/modules/site/components/home-axes'
+import { HomeAlliances } from '@/modules/site/components/home-alliances'
 import { HomeProgramsGallery } from '@/modules/site/components/home-programs-gallery'
 import { CertificateHighlight, MissionBand } from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
@@ -36,6 +38,9 @@ export default async function HomePage() {
         <HomeProgramsGallery />
       </Reveal>
       <Reveal>
+        <HomeAxes />
+      </Reveal>
+      <Reveal>
         <HomePathSection />
       </Reveal>
       <Reveal>
@@ -44,6 +49,7 @@ export default async function HomePage() {
       <Reveal>
         <MissionBand />
       </Reveal>
+      <HomeAlliances />
       <Reveal>
         <CliclexBanner />
       </Reveal>

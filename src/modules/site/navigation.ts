@@ -90,6 +90,11 @@ export const menuGroups: MenuGroup[] = [
         href: '/certificados',
         description: 'Comprobá un certificado con su código.',
       },
+      {
+        label: 'Contacto',
+        href: '/contacto',
+        description: 'Correo, teléfonos e Instagram.',
+      },
     ],
   },
   {
@@ -135,6 +140,7 @@ export const footerColumns: NavigationColumn[] = [
       { label: 'Autoridades académicas', href: '/autoridades' },
       { label: 'Convenios y certificaciones', href: '/convenios-y-certificaciones' },
       { label: 'Validar un certificado', href: '/certificados' },
+      { label: 'Contacto', href: '/contacto' },
     ],
   },
   {
