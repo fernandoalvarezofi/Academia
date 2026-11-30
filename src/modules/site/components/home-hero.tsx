@@ -122,7 +122,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
 
       <Container className="pb-14">
         <h2 className="sr-only">Tipos de programa</h2>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {programTypeOrder.map((type, index) => {
             const art = programTypeArt[type]
             return (
