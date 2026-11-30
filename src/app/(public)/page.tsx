@@ -4,12 +4,7 @@ import { Reveal } from '@/shared/ui/reveal'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
 import { HomePathSection } from '@/modules/site/components/home-path'
-import { GoalsSection, LearningPathSection } from '@/modules/site/components/home-sections'
-import {
-  CertificateHighlight,
-  MissionBand,
-  ProgramsMosaic,
-} from '@/modules/site/components/home-showcase'
+import { CertificateHighlight, MissionBand } from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
 import { NewsBand } from '@/modules/site/components/news-band'
 import { CliclexBanner } from '@/modules/site/components/cliclex-banner'
@@ -40,22 +35,13 @@ export default async function HomePage() {
         <HomePathSection />
       </Reveal>
       <Reveal>
-        <LearningPathSection />
-      </Reveal>
-      <Reveal>
         <CertificateHighlight />
-      </Reveal>
-      <Reveal>
-        <ProgramsMosaic />
-      </Reveal>
-      <Reveal>
-        <CliclexBanner />
       </Reveal>
       <Reveal>
         <MissionBand />
       </Reveal>
       <Reveal>
-        <GoalsSection registrationEnabled={env.REGISTRATION_ENABLED} />
+        <CliclexBanner />
       </Reveal>
       <Reveal>
         <NewsBand />

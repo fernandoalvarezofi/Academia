@@ -2,7 +2,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Route } from 'next'
 import type { ReactNode } from 'react'
-import { ArrowRight, Award, BookOpen, GraduationCap, Mic, type LucideIcon } from 'lucide-react'
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  FileCheck2,
+  GraduationCap,
+  Mic,
+  Radio,
+  ShieldCheck,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import { programTypeLabels, programTypeOrder, type ProgramType } from '@/modules/portal/labels'
 import { Container } from '@/shared/ui/container'
 
@@ -29,6 +40,13 @@ const programTypeArt: Record<ProgramType, { photo: string; icon: LucideIcon; tex
   },
 }
 
+const guarantees: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Radio, title: 'Clases en vivo', text: 'Con tus docentes, en horario fijo' },
+  { icon: Users, title: 'Docentes en actividad', text: 'Profesionales del área' },
+  { icon: FileCheck2, title: 'Actas y analítico', text: 'Registro académico formal' },
+  { icon: ShieldCheck, title: 'Certificados verificables', text: 'Con código único de validación' },
+]
+
 type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 
 export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
@@ -41,7 +59,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
           fill
           priority
           sizes="100vw"
-          className="-z-20 scale-105 object-cover"
+          className="-z-20 animate-pan object-cover will-change-transform"
         />
         <div
           aria-hidden="true"
@@ -106,6 +124,19 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
               </Link>
             </p>
           </div>
+          <ul
+            aria-label="Lo que garantiza la academia"
+            className="mt-12 grid max-w-4xl animate-rise grid-cols-2 gap-y-5 border-t border-white/15 pt-6 text-white sm:grid-cols-4 sm:divide-x sm:divide-white/15"
+            style={{ animationDelay: '420ms' }}
+          >
+            {guarantees.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex flex-col gap-1 pr-4 sm:px-5 sm:first:pl-0">
+                <Icon aria-hidden="true" className="size-5 text-accent-300" />
+                <span className="mt-1 text-label">{title}</span>
+                <span className="text-caption text-brand-100">{text}</span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </div>
 

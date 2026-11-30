@@ -205,6 +205,12 @@
   --animate-sheen: sheen 7s ease-in-out infinite;
   --animate-light-sweep: light-sweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pan: pan 28s ease-in-out infinite alternate;
+
+  @keyframes pan {
+    from { transform: scale(1.08) translate3d(0, 0, 0); }
+    to { transform: scale(1.2) translate3d(-3%, -2%, 0); }
+  }
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
