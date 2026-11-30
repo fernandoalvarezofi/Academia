@@ -43,10 +43,14 @@ export function SiteFooter({ columns }: { columns: NavigationColumn[] }) {
           </p>
           <ul className="flex gap-6 text-caption">
             <li>
-              <Link href="/privacidad" className="text-white/70 hover:text-white hover:underline">Política de privacidad</Link>
+              <Link href="/privacidad" className="text-white/70 hover:text-white hover:underline">
+                Política de privacidad
+              </Link>
             </li>
             <li>
-              <Link href="/terminos" className="text-white/70 hover:text-white hover:underline">Términos de uso</Link>
+              <Link href="/terminos" className="text-white/70 hover:text-white hover:underline">
+                Términos de uso
+              </Link>
             </li>
           </ul>
         </Container>

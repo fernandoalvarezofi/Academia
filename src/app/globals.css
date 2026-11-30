@@ -343,6 +343,43 @@
     color: var(--color-fg);
   }
 
+  [data-spotlight] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-spotlight]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-quint);
+    background: radial-gradient(
+      380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(143 211 217 / 0.22),
+      transparent 65%
+    );
+  }
+
+  [data-spotlight]:hover::after {
+    opacity: 1;
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-parallax] {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes parallax {
+      from { transform: scale(1.14) translateY(-5%); }
+      to { transform: scale(1.14) translateY(5%); }
+    }
+  }
+
   [data-reveal] {
     transition:
       opacity 0.9s var(--ease-out-quint),
@@ -367,6 +404,14 @@
     [data-reveal='hidden'] {
       opacity: 1;
       transform: none;
+    }
+
+    [data-parallax] {
+      animation: none;
+    }
+
+    [data-spotlight]::after {
+      display: none;
     }
   }
 }

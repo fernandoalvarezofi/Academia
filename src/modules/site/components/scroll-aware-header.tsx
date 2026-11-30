@@ -2,7 +2,13 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 
-export function ScrollAwareHeader({ children, className }: { children: ReactNode; className: string }) {
+export function ScrollAwareHeader({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className: string
+}) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {

@@ -71,6 +71,7 @@ export function HomeProgramsGallery() {
               >
                 <Link
                   href={`/programas?tipo=${programTypeLabels[type].slug}` as Route}
+                  data-spotlight
                   className="group relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl ring-1 ring-white/15"
                 >
                   <Image

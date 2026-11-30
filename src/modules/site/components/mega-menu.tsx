@@ -42,7 +42,13 @@ export function MegaMenu({ groups }: { groups: MenuGroup[] }) {
   useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
   return (
-    <nav ref={navRef} aria-label="Principal" className="hidden lg:block" onMouseLeave={scheduleClose} onMouseEnter={cancelClose}>
+    <nav
+      ref={navRef}
+      aria-label="Principal"
+      className="hidden lg:block"
+      onMouseLeave={scheduleClose}
+      onMouseEnter={cancelClose}
+    >
       <ul className="flex items-center gap-1">
         {groups.map((group) => {
           const isOpen = openId === group.id
@@ -55,7 +61,7 @@ export function MegaMenu({ groups }: { groups: MenuGroup[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : group.id)}
-                className="inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-label text-white transition-colors duration-150 hover:bg-white/10 aria-expanded:bg-white/12 group-data-[scrolled=true]:text-fg group-data-[scrolled=true]:hover:bg-sunken group-data-[scrolled=true]:aria-expanded:bg-sunken"
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg px-3 text-label text-white transition-colors duration-150 group-data-[scrolled=true]:text-fg hover:bg-white/10 group-data-[scrolled=true]:hover:bg-sunken aria-expanded:bg-white/12 group-data-[scrolled=true]:aria-expanded:bg-sunken"
               >
                 {group.label}
                 <ChevronDown
@@ -79,14 +85,19 @@ export function MegaMenu({ groups }: { groups: MenuGroup[] }) {
                   </div>
                   <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
                     {group.links.map((link) => (
-                      <li key={link.href} className="border-t border-white/15 group-data-[scrolled=true]:border-line">
+                      <li
+                        key={link.href}
+                        className="border-t border-white/15 group-data-[scrolled=true]:border-line"
+                      >
                         <Link
                           href={link.href}
                           onClick={() => setOpenId(null)}
                           className="-mx-3 flex flex-col gap-1 rounded-lg px-3 py-4 transition-colors duration-150 hover:bg-white/8 group-data-[scrolled=true]:hover:bg-sunken"
                         >
                           <span className="text-label">{link.label}</span>
-                          <span className="text-body-sm text-white/65 group-data-[scrolled=true]:text-fg-secondary">{link.description}</span>
+                          <span className="text-body-sm text-white/65 group-data-[scrolled=true]:text-fg-secondary">
+                            {link.description}
+                          </span>
                         </Link>
                       </li>
                     ))}

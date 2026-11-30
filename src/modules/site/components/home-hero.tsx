@@ -97,6 +97,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
                 alt=""
                 fill
                 priority
+                data-parallax
                 sizes="(min-width: 1024px) 45vw, 90vw"
                 className="object-cover"
               />

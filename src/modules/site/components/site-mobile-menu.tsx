@@ -52,16 +52,26 @@ export function SiteMobileMenu({ groups, extraLinks }: SiteMobileMenuProps) {
             Cerrar
           </button>
         </div>
-        <nav aria-label="Principal" className="flex flex-col gap-8 overflow-y-auto px-4 pt-2 pb-10 md:px-8">
+        <nav
+          aria-label="Principal"
+          className="flex flex-col gap-8 overflow-y-auto px-4 pt-2 pb-10 md:px-8"
+        >
           {groups.map((group) => (
             <section key={group.id} aria-labelledby={`movil-${group.id}`}>
-              <h2 id={`movil-${group.id}`} className="font-mono text-overline tracking-widest text-fg-muted uppercase">
+              <h2
+                id={`movil-${group.id}`}
+                className="font-mono text-overline tracking-widest text-fg-muted uppercase"
+              >
                 {group.overline}
               </h2>
               <ul className="mt-2">
                 {group.links.map((link) => (
                   <li key={link.href} className="border-b border-line">
-                    <Link href={link.href} onClick={closeMenu} className="flex flex-col gap-0.5 py-3">
+                    <Link
+                      href={link.href}
+                      onClick={closeMenu}
+                      className="flex flex-col gap-0.5 py-3"
+                    >
                       <span className="text-body text-fg">{link.label}</span>
                       <span className="text-body-sm text-fg-secondary">{link.description}</span>
                     </Link>

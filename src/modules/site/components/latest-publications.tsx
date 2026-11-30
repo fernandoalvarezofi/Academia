@@ -18,14 +18,20 @@ export function LatestPublications({ publications, isDemo }: LatestPublicationsP
   if (publications.length === 0) return null
 
   return (
-    <section id={homeSectionIds.news} aria-labelledby="novedades-titulo" className="bg-subtle py-16 md:py-24">
+    <section
+      id={homeSectionIds.news}
+      aria-labelledby="novedades-titulo"
+      className="bg-subtle py-16 md:py-24"
+    >
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="novedades-titulo" className="text-h2-mobile text-fg md:text-h2">
               Noticias
             </h2>
-            <p className="mt-3 text-body-lg text-fg-secondary">Novedades e investigaciones de la academia</p>
+            <p className="mt-3 text-body-lg text-fg-secondary">
+              Novedades e investigaciones de la academia
+            </p>
           </div>
           {isDemo && <DemoBadge />}
         </div>
@@ -42,17 +48,25 @@ export function LatestPublications({ publications, isDemo }: LatestPublicationsP
                       className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <span aria-hidden="true" className="flex size-full items-center justify-center text-brand-100">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-full items-center justify-center text-brand-100"
+                    >
                       <Newspaper className="size-14" strokeWidth={1.5} />
                     </span>
                   )}
                 </span>
                 <span className="flex flex-col gap-2">
                   <span className="text-caption text-fg-muted">
-                    {publication.typeLabel} · <time dateTime={publication.publishedAt}>{formatDate(publication.publishedAt)}</time>
+                    {publication.typeLabel} ·{' '}
+                    <time dateTime={publication.publishedAt}>
+                      {formatDate(publication.publishedAt)}
+                    </time>
                   </span>
                   <span className="text-h4 text-fg group-hover:underline">{publication.title}</span>
-                  <span className="line-clamp-4 text-body-sm text-fg-secondary">{publication.summary}</span>
+                  <span className="line-clamp-4 text-body-sm text-fg-secondary">
+                    {publication.summary}
+                  </span>
                 </span>
               </Link>
             </li>

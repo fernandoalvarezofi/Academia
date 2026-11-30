@@ -32,8 +32,15 @@ const nodes = [
 
 export function CircuitBackground() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full text-ink-500">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white"
+    >
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 size-full text-ink-500"
+      >
         <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.1">
           {traces.map((d) => (
             <path key={d} d={d} />
@@ -47,7 +54,10 @@ export function CircuitBackground() {
               pathLength={200}
               strokeDasharray="10 190"
               className="animate-circuit-flow"
-              style={{ animationDelay: `${index * -1.3}s`, animationDuration: `${7 + (index % 4) * 1.7}s` }}
+              style={{
+                animationDelay: `${index * -1.3}s`,
+                animationDuration: `${7 + (index % 4) * 1.7}s`,
+              }}
             />
           ))}
         </g>
@@ -58,13 +68,13 @@ export function CircuitBackground() {
               cx={cx}
               cy={cy}
               r="3.5"
-              className="animate-node-pulse [transform-box:fill-box] [transform-origin:center]"
+              className="[transform-origin:center] animate-node-pulse [transform-box:fill-box]"
               style={{ animationDelay: `${index * 0.6}s`, animationDuration: '4.2s' }}
             />
           ))}
         </g>
       </svg>
-      <div className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-sheen [animation-duration:14s]" />
+      <div className="absolute inset-y-0 left-0 w-1/4 animate-sheen bg-gradient-to-r from-transparent via-white/60 to-transparent [animation-duration:14s]" />
       <div className="absolute inset-0 bg-white/45 backdrop-blur-[1.5px]" />
     </div>
   )

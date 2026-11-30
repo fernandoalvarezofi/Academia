@@ -22,13 +22,13 @@ export function SiteHeader({ groups }: { groups: MenuGroup[] }) {
         <div className="flex items-center gap-3">
           <Link
             href={enrollmentLink.href}
-            className="hidden min-h-10 items-center rounded-full px-4 text-label text-white ring-1 ring-white/40 ring-inset transition-colors duration-150 hover:bg-white/10 md:inline-flex group-data-[scrolled=true]:text-fg group-data-[scrolled=true]:ring-line-strong group-data-[scrolled=true]:hover:bg-sunken"
+            className="hidden min-h-10 items-center rounded-full px-4 text-label text-white ring-1 ring-white/40 transition-colors duration-150 ring-inset group-data-[scrolled=true]:text-fg group-data-[scrolled=true]:ring-line-strong hover:bg-white/10 group-data-[scrolled=true]:hover:bg-sunken md:inline-flex"
           >
             {enrollmentLink.label}
           </Link>
           <Link
             href={signInLink.href}
-            className="hidden min-h-10 items-center rounded-full bg-white px-4 text-label text-brand-900 transition-colors duration-150 hover:bg-brand-50 sm:inline-flex group-data-[scrolled=true]:bg-action group-data-[scrolled=true]:text-fg-on-action group-data-[scrolled=true]:hover:bg-action-hover"
+            className="hidden min-h-10 items-center rounded-full bg-white px-4 text-label text-brand-900 transition-colors duration-150 group-data-[scrolled=true]:bg-action group-data-[scrolled=true]:text-fg-on-action hover:bg-brand-50 group-data-[scrolled=true]:hover:bg-action-hover sm:inline-flex"
           >
             {signInLink.label}
           </Link>

@@ -3,6 +3,7 @@ import { CircuitBackground } from '@/modules/site/components/circuit-background'
 import { SiteFooter } from '@/modules/site/components/site-footer'
 import { SiteHeader } from '@/modules/site/components/site-header'
 import { footerColumns, menuGroups } from '@/modules/site/navigation'
+import { SpotlightTracker } from '@/shared/ui/spotlight-tracker'
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
@@ -17,7 +18,11 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         <SiteHeader groups={menuGroups} />
       </div>
       <CircuitBackground />
-      <main id="contenido" className="[--color-canvas:transparent] [--color-subtle:rgb(246_249_248/0.72)]">
+      <SpotlightTracker />
+      <main
+        id="contenido"
+        className="[--color-canvas:transparent] [--color-subtle:rgb(246_249_248/0.72)]"
+      >
         {children}
       </main>
       <div className="contents print:hidden">
