@@ -107,7 +107,7 @@ type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
   return (
     <section aria-labelledby="inicio-titulo" className="relative bg-canvas">
-      <div className="relative isolate overflow-hidden bg-brand-900 pt-14 pb-36 text-white md:pt-20 md:pb-44">
+      <div className="relative isolate overflow-hidden bg-brand-900 pt-10 pb-36 text-white md:pt-14 md:pb-44">
         <div
           aria-hidden="true"
           className="absolute -top-40 -left-32 -z-10 size-[36rem] rounded-full bg-brand-600/40 blur-3xl"
@@ -132,7 +132,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
             </p>
             <h1
               id="inicio-titulo"
-              className="mt-7 animate-rise font-display text-display-mobile font-extrabold tracking-tight uppercase md:text-display"
+              className="mt-5 animate-rise font-display text-display-mobile font-extrabold tracking-tight uppercase md:text-display"
               style={{ animationDelay: '100ms' }}
             >
               Ciberseguridad para la era de la{' '}
@@ -142,14 +142,14 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
               </span>
             </h1>
             <p
-              className="mt-8 max-w-xl animate-rise text-body-lg text-brand-100"
+              className="mt-6 max-w-xl animate-rise text-body-lg text-brand-100"
               style={{ animationDelay: '200ms' }}
             >
               Diplomaturas, especializaciones, cursos y seminarios dictados por docentes en
               actividad, con clases en vivo, evaluaciones con actas y certificados verificables.
             </p>
             <div
-              className="mt-10 flex animate-rise flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+              className="mt-8 flex animate-rise flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
               style={{ animationDelay: '300ms' }}
             >
               <Link
