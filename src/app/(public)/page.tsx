@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getServerEnv } from '@/shared/config/server-env'
+import { Reveal } from '@/shared/ui/reveal'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
 import { GoalsSection, LearningPathSection } from '@/modules/site/components/home-sections'
@@ -34,15 +35,33 @@ export default async function HomePage() {
           ) : undefined
         }
       />
-      <LearningPathSection />
-      <CertificateHighlight />
-      <ProgramsMosaic />
-      <CliclexBanner />
-      <MissionBand />
-      <GoalsSection registrationEnabled={env.REGISTRATION_ENABLED} />
-      <NewsBand />
-      <LatestPublications publications={content.publications} isDemo={content.isDemo} />
-      <NewsletterSection />
+      <Reveal>
+        <LearningPathSection />
+      </Reveal>
+      <Reveal>
+        <CertificateHighlight />
+      </Reveal>
+      <Reveal>
+        <ProgramsMosaic />
+      </Reveal>
+      <Reveal>
+        <CliclexBanner />
+      </Reveal>
+      <Reveal>
+        <MissionBand />
+      </Reveal>
+      <Reveal>
+        <GoalsSection registrationEnabled={env.REGISTRATION_ENABLED} />
+      </Reveal>
+      <Reveal>
+        <NewsBand />
+      </Reveal>
+      <Reveal>
+        <LatestPublications publications={content.publications} isDemo={content.isDemo} />
+      </Reveal>
+      <Reveal>
+        <NewsletterSection />
+      </Reveal>
     </>
   )
 }
