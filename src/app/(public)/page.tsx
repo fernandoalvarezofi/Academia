@@ -4,6 +4,7 @@ import { Reveal } from '@/shared/ui/reveal'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
 import { HomePathSection } from '@/modules/site/components/home-path'
+import { HomeProgramsGallery } from '@/modules/site/components/home-programs-gallery'
 import { CertificateHighlight, MissionBand } from '@/modules/site/components/home-showcase'
 import { LatestPublications } from '@/modules/site/components/latest-publications'
 import { NewsBand } from '@/modules/site/components/news-band'
@@ -31,6 +32,9 @@ export default async function HomePage() {
           ) : undefined
         }
       />
+      <Reveal>
+        <HomeProgramsGallery />
+      </Reveal>
       <Reveal>
         <HomePathSection />
       </Reveal>
