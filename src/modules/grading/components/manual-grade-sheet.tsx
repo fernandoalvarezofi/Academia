@@ -25,6 +25,8 @@ type ManualGradeSheetProps = {
   students: SheetStudent[]
 }
 
+type RowValues = { grade: string; feedback: string }
+
 const input =
   'min-h-10 rounded-md border border-line-control bg-surface px-3 text-body-sm text-fg focus-visible:border-focus focus-visible:outline-none'
 
@@ -37,10 +39,31 @@ export function ManualGradeSheet({
   decimals,
   students,
 }: ManualGradeSheetProps) {
-  const [state, formAction] = useActionState(action, initialFormState)
+  const [values, setValues] = useState<Record<string, RowValues>>(() =>
+    Object.fromEntries(
+      students.map((student) => [
+        student.studentId,
+        {
+          grade: student.grade === null ? '' : formatGrade(student.grade, decimals),
+          feedback: student.feedback ?? '',
+        },
+      ]),
+    ),
+  )
   const [changed, setChanged] = useState<ReadonlySet<string>>(new Set())
-  const markChanged = (studentId: string) =>
+  const [state, formAction] = useActionState(async (previous: FormState, formData: FormData) => {
+    const result = await action(previous, formData)
+    if (result.status === 'success') setChanged(new Set())
+    return result
+  }, initialFormState)
+
+  const update = (studentId: string, field: keyof RowValues, value: string) => {
+    setValues((current) => ({
+      ...current,
+      [studentId]: { ...(current[studentId] ?? { grade: '', feedback: '' }), [field]: value },
+    }))
     setChanged((current) => (current.has(studentId) ? current : new Set(current).add(studentId)))
+  }
 
   return (
     <form action={formAction} className="flex flex-col gap-4" noValidate>
@@ -51,7 +74,9 @@ export function ManualGradeSheet({
       <FormMessage status={state.status} message={state.message} />
       <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
         {students.map((student) => {
-          const error = state.fieldErrors?.[`grade_${student.studentId}`]
+          const error =
+            state.status === 'error' ? state.fieldErrors?.[`grade_${student.studentId}`] : undefined
+          const row = values[student.studentId] ?? { grade: '', feedback: '' }
           return (
             <li
               key={student.studentId}
@@ -84,8 +109,8 @@ export function ManualGradeSheet({
                   name={`grade_${student.studentId}`}
                   inputMode="decimal"
                   disabled={student.closed}
-                  defaultValue={student.grade === null ? '' : formatGrade(student.grade, decimals)}
-                  onChange={() => markChanged(student.studentId)}
+                  value={row.grade}
+                  onChange={(event) => update(student.studentId, 'grade', event.target.value)}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={error ? `grade-error-${student.studentId}` : undefined}
                   className={`${input} w-full`}
@@ -112,8 +137,8 @@ export function ManualGradeSheet({
                   rows={2}
                   maxLength={2000}
                   disabled={student.closed}
-                  defaultValue={student.feedback ?? ''}
-                  onChange={() => markChanged(student.studentId)}
+                  value={row.feedback}
+                  onChange={(event) => update(student.studentId, 'feedback', event.target.value)}
                   className={`${input} w-full py-2`}
                 />
               </div>

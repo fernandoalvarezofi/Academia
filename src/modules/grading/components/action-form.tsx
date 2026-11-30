@@ -1,7 +1,6 @@
 'use client'
 
-import { useActionState, type ReactNode } from 'react'
-import { useFormStatus } from 'react-dom'
+import { useActionState, useEffect, useRef, startTransition, type ReactNode } from 'react'
 import { FormMessage } from '@/shared/ui/form-message'
 import { initialFormState, type FormState } from '@/modules/auth/form-state'
 
@@ -20,28 +19,6 @@ const tones = {
   danger: 'text-status-danger-fg ring-1 ring-line ring-inset hover:bg-status-danger-bg',
 } as const
 
-function Submit({
-  label,
-  pendingLabel,
-  tone,
-}: {
-  label: string
-  pendingLabel: string
-  tone: keyof typeof tones
-}) {
-  const { pending } = useFormStatus()
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      aria-disabled={pending}
-      className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-label transition-colors duration-120 ease-standard disabled:cursor-not-allowed disabled:opacity-60 ${tones[tone]}`}
-    >
-      {pending ? pendingLabel : label}
-    </button>
-  )
-}
-
 export function ActionForm({
   action,
   children,
@@ -50,14 +27,35 @@ export function ActionForm({
   tone = 'secondary',
   className = 'flex flex-wrap items-end gap-2',
 }: ActionFormProps) {
-  const [state, formAction] = useActionState(action, initialFormState)
+  const [state, formAction, pending] = useActionState(action, initialFormState)
+  const formRef = useRef<HTMLFormElement>(null)
   const fieldErrors = Object.values(state.fieldErrors ?? {}).filter(Boolean)
+
+  useEffect(() => {
+    if (state.status === 'success') formRef.current?.reset()
+  }, [state])
 
   return (
     <div className="flex flex-col gap-2">
-      <form action={formAction} className={className} noValidate>
+      <form
+        ref={formRef}
+        noValidate
+        className={className}
+        onSubmit={(event) => {
+          event.preventDefault()
+          const formData = new FormData(event.currentTarget)
+          startTransition(() => formAction(formData))
+        }}
+      >
         {children}
-        <Submit label={submitLabel} pendingLabel={pendingLabel} tone={tone} />
+        <button
+          type="submit"
+          disabled={pending}
+          aria-disabled={pending}
+          className={`inline-flex min-h-10 items-center justify-center rounded-full px-4 text-label transition-colors duration-120 ease-standard disabled:cursor-not-allowed disabled:opacity-60 ${tones[tone]}`}
+        >
+          {pending ? pendingLabel : submitLabel}
+        </button>
       </form>
       <FormMessage
         status={state.status}
