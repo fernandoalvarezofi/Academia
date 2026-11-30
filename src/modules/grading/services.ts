@@ -434,6 +434,41 @@ export async function getMissingPrerequisites(
     .map((id) => titles.get(id) ?? 'Curso correlativo')
 }
 
+export async function getLockedCourses(
+  courseIds: string[],
+  studentId: string,
+): Promise<Map<string, string[]>> {
+  const locked = new Map<string, string[]>()
+  if (courseIds.length === 0) return locked
+  const supabase = await createSupabaseServerClient()
+  const { data: links, error } = await supabase
+    .from('course_prerequisites')
+    .select('course_id, required_course_id')
+    .in('course_id', courseIds)
+  if (error) throw new Error(LOAD_ERROR)
+  if (!links || links.length === 0) return locked
+
+  const requiredIds = [...new Set(links.map((row) => row.required_course_id))]
+  const [certificates, courses] = await Promise.all([
+    supabase
+      .from('certificates')
+      .select('course_id')
+      .eq('student_id', studentId)
+      .in('course_id', requiredIds),
+    supabase.from('courses').select('id, title').in('id', requiredIds),
+  ])
+  if (certificates.error || courses.error) throw new Error(LOAD_ERROR)
+  const passed = new Set((certificates.data ?? []).map((row) => row.course_id))
+  const titles = new Map((courses.data ?? []).map((row) => [row.id, row.title]))
+  for (const link of links) {
+    if (passed.has(link.required_course_id)) continue
+    const missing = locked.get(link.course_id) ?? []
+    missing.push(titles.get(link.required_course_id) ?? 'Curso correlativo')
+    locked.set(link.course_id, missing)
+  }
+  return locked
+}
+
 export const transcriptCodeSchema = z
   .string()
   .trim()
