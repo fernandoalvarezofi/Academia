@@ -41,7 +41,11 @@ export async function getStudentDashboard(studentId: string): Promise<StudentDas
   if (courseIds.length === 0) return { courses: [], resume: null }
 
   const [{ data: lessons }, { data: progress }] = await Promise.all([
-    supabase.from('lessons').select('id, course_id, title').in('course_id', courseIds).eq('status', 'published'),
+    supabase
+      .from('lessons')
+      .select('id, course_id, title')
+      .in('course_id', courseIds)
+      .eq('status', 'published'),
     supabase
       .from('lesson_progress')
       .select('lesson_id, course_id, completed_at, last_viewed_at')
@@ -54,7 +58,10 @@ export async function getStudentDashboard(studentId: string): Promise<StudentDas
   const courses = visible.map((row) => {
     const published = (lessons ?? []).filter((lesson) => lesson.course_id === row.course_id).length
     const completed = (progress ?? []).filter(
-      (item) => item.course_id === row.course_id && item.completed_at && publishedLessonIds.has(item.lesson_id),
+      (item) =>
+        item.course_id === row.course_id &&
+        item.completed_at &&
+        publishedLessonIds.has(item.lesson_id),
     ).length
     return {
       courseId: row.course_id,
@@ -69,8 +76,12 @@ export async function getStudentDashboard(studentId: string): Promise<StudentDas
   })
 
   const latest = (progress ?? []).find((item) => publishedLessonIds.has(item.lesson_id))
-  const latestLesson = latest ? (lessons ?? []).find((lesson) => lesson.id === latest.lesson_id) : undefined
-  const latestCourse = latest ? courses.find((course) => course.courseId === latest.course_id) : undefined
+  const latestLesson = latest
+    ? (lessons ?? []).find((lesson) => lesson.id === latest.lesson_id)
+    : undefined
+  const latestCourse = latest
+    ? courses.find((course) => course.courseId === latest.course_id)
+    : undefined
 
   return {
     courses,

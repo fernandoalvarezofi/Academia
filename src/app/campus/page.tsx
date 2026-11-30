@@ -22,7 +22,7 @@ export default async function CampusDashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <header>
-        <p className="font-mono text-overline uppercase text-fg-muted">Campus</p>
+        <p className="font-mono text-overline text-fg-muted uppercase">Campus</p>
         <h1 className="mt-2 text-h1-mobile sm:text-h1">Hola, {firstName}</h1>
       </header>
 
@@ -33,7 +33,10 @@ export default async function CampusDashboardPage() {
             className="group flex flex-wrap items-center justify-between gap-4 rounded-lg border border-line bg-surface p-5 hover:border-line-strong"
           >
             <span>
-              <span id="resume-title" className="block font-mono text-overline uppercase text-fg-muted">
+              <span
+                id="resume-title"
+                className="block font-mono text-overline text-fg-muted uppercase"
+              >
                 Seguí donde dejaste
               </span>
               <span className="mt-2 block text-h4 text-fg">{resume.lessonTitle}</span>
@@ -68,12 +71,20 @@ export default async function CampusDashboardPage() {
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
             {courses.map((course) => (
-              <li key={course.courseId} className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5">
+              <li
+                key={course.courseId}
+                className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5"
+              >
                 <div>
-                  <Link href={`/campus/cursos/${course.courseId}` as Route} className="text-h4 text-fg hover:text-link">
+                  <Link
+                    href={`/campus/cursos/${course.courseId}` as Route}
+                    className="text-h4 text-fg hover:text-link"
+                  >
                     {course.title}
                   </Link>
-                  {course.summary ? <p className="mt-1 text-body-sm text-fg-secondary">{course.summary}</p> : null}
+                  {course.summary ? (
+                    <p className="mt-1 text-body-sm text-fg-secondary">{course.summary}</p>
+                  ) : null}
                 </div>
                 <div>
                   <div
@@ -84,7 +95,10 @@ export default async function CampusDashboardPage() {
                     aria-valuemax={100}
                     aria-valuenow={course.percent}
                   >
-                    <div className="h-full rounded-full bg-action" style={{ width: `${course.percent}%` }} />
+                    <div
+                      className="h-full rounded-full bg-action"
+                      style={{ width: `${course.percent}%` }}
+                    />
                   </div>
                   <p className="mt-2 text-caption text-fg-muted">
                     {course.completedAt

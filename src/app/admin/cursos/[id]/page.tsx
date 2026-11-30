@@ -19,6 +19,9 @@ import { isoToLocalInput } from '@/shared/time/academy-time'
 import { CourseForm } from '@/modules/courses/components/course-form'
 import { MaterialUploader } from '@/modules/courses/components/material-uploader'
 import { isLiveRoomEnabled } from '@/modules/live-classes/room'
+import { getCourseGrading, getPrerequisites } from '@/modules/grading/services'
+import { addPrerequisiteAction, removePrerequisiteAction } from '@/modules/grading/actions'
+import { ActionForm } from '@/modules/grading/components/action-form'
 
 export const metadata: Metadata = { title: 'Editar curso' }
 
@@ -36,23 +39,34 @@ export default async function EditCoursePage({ params }: Props) {
   if (!outline) notFound()
   const isAdmin = session.profile.role === 'admin'
   const liveRoomEnabled = isLiveRoomEnabled()
-  const [quizzes, [teacherOptions, programOptions]] = await Promise.all([
+  const [quizzes, grading, prerequisites, [teacherOptions, programOptions]] = await Promise.all([
     listCourseQuizzes(id),
+    getCourseGrading(id),
+    getPrerequisites(id),
     isAdmin
       ? Promise.all([listTeacherOptions(), listProgramOptions()])
       : Promise.resolve([[], []] as const),
   ])
+  const hasGrading = Boolean(grading?.scheme)
 
   return (
     <div className="flex flex-col gap-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-h1-mobile sm:text-h1">{outline.course.title}</h1>
-        <Link
-          href={`/admin/cursos/${id}/alumnos` as Route}
-          className="inline-flex min-h-11 items-center rounded-full px-5 text-label text-fg ring-1 ring-line ring-inset hover:bg-raised"
-        >
-          Alumnos y avance
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href={`/admin/cursos/${id}/notas` as Route}
+            className="inline-flex min-h-11 items-center rounded-full bg-action px-5 text-label text-fg-on-action hover:bg-action-hover"
+          >
+            Calificaciones
+          </Link>
+          <Link
+            href={`/admin/cursos/${id}/alumnos` as Route}
+            className="inline-flex min-h-11 items-center rounded-full px-5 text-label text-fg ring-1 ring-line ring-inset hover:bg-raised"
+          >
+            Alumnos y avance
+          </Link>
+        </div>
       </header>
 
       <section aria-labelledby="datos" className="flex flex-col gap-4">
@@ -86,6 +100,14 @@ export default async function EditCoursePage({ params }: Props) {
                         className="ml-3 text-label text-link hover:text-link-hover"
                       >
                         Abrir aula virtual
+                      </Link>
+                    ) : null}
+                    {lesson.type === 'live_session' ? (
+                      <Link
+                        href={`/admin/cursos/${id}/asistencia/${lesson.id}` as Route}
+                        className="ml-3 text-label text-link hover:text-link-hover"
+                      >
+                        Tomar asistencia
                       </Link>
                     ) : null}
                   </span>
@@ -204,8 +226,9 @@ export default async function EditCoursePage({ params }: Props) {
             Evaluaciones
           </h2>
           <p className="mt-1 text-body-sm text-fg-secondary">
-            El certificado se emite al aprobar todas las evaluaciones publicadas. Si el curso no
-            tiene evaluaciones, al completar todas las lecciones.
+            {hasGrading
+              ? 'El curso usa el sistema de notas: el certificado se emite al cerrar el acta con el alumno aprobado.'
+              : 'El certificado se emite al aprobar todas las evaluaciones publicadas. Si el curso no tiene evaluaciones, al completar todas las lecciones. Para usar notas finales y actas, activá el sistema de notas en Calificaciones.'}
           </p>
         </div>
         {quizzes.length > 0 ? (
@@ -240,6 +263,63 @@ export default async function EditCoursePage({ params }: Props) {
             Crear evaluación
           </button>
         </form>
+      </section>
+
+      <section aria-labelledby="correlativas" className="flex flex-col gap-3">
+        <div>
+          <h2 id="correlativas" className="text-h3">
+            Correlativas
+          </h2>
+          <p className="mt-1 max-w-prose text-body-sm text-fg-secondary">
+            El alumno ve el contenido de este curso recién cuando aprobó sus correlativas, es decir,
+            cuando tiene el certificado de cada una.
+          </p>
+        </div>
+        {prerequisites.required.length === 0 ? (
+          <p className="text-body-sm text-fg-muted">Este curso no tiene correlativas.</p>
+        ) : (
+          <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+            {prerequisites.required.map((course) => (
+              <li
+                key={course.id}
+                className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-body-sm"
+              >
+                <span className="text-fg">{course.title}</span>
+                {isAdmin ? (
+                  <ActionForm
+                    action={removePrerequisiteAction}
+                    submitLabel="Quitar"
+                    pendingLabel="Quitando…"
+                    tone="danger"
+                  >
+                    <input type="hidden" name="courseId" value={id} />
+                    <input type="hidden" name="requiredCourseId" value={course.id} />
+                  </ActionForm>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+        {isAdmin && prerequisites.options.length > 0 ? (
+          <ActionForm
+            action={addPrerequisiteAction}
+            submitLabel="Agregar correlativa"
+            pendingLabel="Agregando…"
+          >
+            <input type="hidden" name="courseId" value={id} />
+            <select
+              name="requiredCourseId"
+              aria-label="Curso correlativo"
+              className={`${input} flex-1`}
+            >
+              {prerequisites.options.map((course) => (
+                <option key={course.id} value={course.id}>
+                  {course.title}
+                </option>
+              ))}
+            </select>
+          </ActionForm>
+        ) : null}
       </section>
 
       {isAdmin ? (

@@ -9,6 +9,7 @@ type LiveRoomLobbyProps = {
   lessonTitle: string
   moderator: boolean
   status: LiveStatus
+  onJoin?: () => Promise<{ recorded: boolean }>
 }
 
 const checklist = [
@@ -26,12 +27,36 @@ const statusMessages: Record<LiveStatus, string> = {
   ended: 'El horario de esta clase ya pasó. Si el docente sigue en la sala, podés entrar igual.',
 }
 
-export function LiveRoomLobby({ embedUrl, lessonTitle, moderator, status }: LiveRoomLobbyProps) {
+export function LiveRoomLobby({
+  embedUrl,
+  lessonTitle,
+  moderator,
+  status,
+  onJoin,
+}: LiveRoomLobbyProps) {
   const [joined, setJoined] = useState(false)
+  const [attendanceFailed, setAttendanceFailed] = useState(false)
+
+  const join = () => {
+    setJoined(true)
+    if (!onJoin) return
+    onJoin()
+      .then((result) => setAttendanceFailed(!result.recorded))
+      .catch(() => setAttendanceFailed(true))
+  }
 
   if (joined) {
     return (
       <div className="flex flex-col gap-3">
+        {attendanceFailed ? (
+          <p
+            role="status"
+            className="rounded-md bg-status-warning-bg px-3 py-2.5 text-body-sm text-status-warning-fg"
+          >
+            No pudimos registrar tu asistencia automáticamente. Avisale al docente para que la
+            confirme.
+          </p>
+        ) : null}
         <div className="h-[75dvh] min-h-[28rem] overflow-hidden rounded-2xl bg-ink-900 shadow-raised">
           <iframe
             src={embedUrl}
@@ -78,7 +103,7 @@ export function LiveRoomLobby({ embedUrl, lessonTitle, moderator, status }: Live
         </p>
         <button
           type="button"
-          onClick={() => setJoined(true)}
+          onClick={join}
           className="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-action px-6 text-label text-fg-on-action hover:bg-action-hover"
         >
           <Video aria-hidden="true" className="size-4" />

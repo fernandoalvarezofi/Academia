@@ -18,6 +18,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           ? [
               { href: '/admin', label: 'Panel' },
               { href: '/admin/solicitudes', label: 'Solicitudes' },
+              { href: '/admin/correcciones', label: 'Correcciones' },
               { href: '/admin/mensajes', label: 'Consultas', badge: unread.size },
               { href: '/admin/programas', label: 'Programas' },
               { href: '/admin/cursos', label: 'Cursos' },

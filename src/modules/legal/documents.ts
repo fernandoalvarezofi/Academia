@@ -14,15 +14,16 @@ export const privacyPolicy: LegalDocument = {
   title: 'Política de privacidad',
   summary:
     'Cómo la academia trata tus datos personales cuando usás la plataforma, conforme a la Ley 25.326 de Protección de Datos Personales.',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-11-30',
   sections: [
     {
       title: 'Qué datos tratamos',
       items: [
         'Datos de cuenta: nombre y apellido, correo electrónico, contraseña (guardada de forma cifrada e irreversible) y, si lo activás, tu segundo factor de autenticación.',
-        'Datos académicos: solicitudes de inscripción, cursos y programas, avance por lección, intentos y notas de evaluaciones, certificados emitidos e historial académico.',
+        'Datos académicos: solicitudes de inscripción, cursos y programas, avance por lección, intentos y notas de evaluaciones, notas cargadas por los docentes con sus devoluciones, actas de calificaciones y sus correcciones, asistencia a las clases en vivo, certificados y analíticos emitidos e historial académico.',
         'Comunicaciones: los mensajes que intercambiás con el equipo docente dentro de la plataforma.',
         'Datos técnicos mínimos para la seguridad: registros de acciones administrativas y de acceso necesarios para prevenir abusos.',
+        'Suscripción a novedades: si te suscribís desde el sitio, tu correo electrónico, la fecha y la versión de esta política que aceptaste. No hace falta tener cuenta.',
       ],
     },
     {
@@ -32,6 +33,7 @@ export const privacyPolicy: LegalDocument = {
         'Gestionar inscripciones, dictar los cursos, corregir evaluaciones y emitir certificados.',
         'Permitir la comunicación con tus docentes y avisarte por correo de novedades de tu cursada.',
         'Proteger la plataforma, auditar acciones sensibles y cumplir obligaciones legales.',
+        'Enviarte novedades de la academia y de sus capacitaciones, solo si te suscribiste. Podés pedir la baja en cualquier momento.',
       ],
       paragraphs: ['No vendemos tus datos ni los usamos con fines publicitarios.'],
     },
@@ -67,7 +69,7 @@ export const privacyPolicy: LegalDocument = {
     {
       title: 'Cuánto tiempo los conservamos',
       paragraphs: [
-        'Conservamos los datos de cuenta mientras la cuenta esté activa. El historial académico y los certificados se conservan para poder acreditar tu formación y validar los certificados emitidos. Los registros de seguridad se conservan el tiempo necesario para la trazabilidad.',
+        'Conservamos los datos de cuenta mientras la cuenta esté activa. El historial académico y los certificados se conservan para poder acreditar tu formación y validar los certificados emitidos. Los registros de seguridad se conservan el tiempo necesario para la trazabilidad. La suscripción a novedades se conserva hasta que pidas la baja.',
       ],
     },
     {

@@ -1,27 +1,5 @@
-import { ArrowRight } from 'lucide-react'
 import { Container } from '@/shared/ui/container'
-
-function NewsletterComingSoon() {
-  return (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      <div aria-disabled="true" className="flex rounded-xl bg-white/90 p-1.5 opacity-70">
-        <span className="flex min-w-0 flex-1 items-center px-3 text-body text-ink-500">
-          Tu correo
-        </span>
-        <span className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-action px-5 text-label text-fg-on-action">
-          <ArrowRight aria-hidden="true" className="size-4" />
-          Suscribirme
-        </span>
-      </div>
-      <p className="flex items-center gap-2 text-body-sm text-brand-100">
-        <span className="rounded-full bg-gold-400 px-2.5 py-0.5 text-caption font-semibold text-ink-900">
-          Próximamente
-        </span>
-        Muy pronto vas a poder suscribirte desde acá.
-      </p>
-    </div>
-  )
-}
+import { NewsletterForm } from './newsletter-form'
 
 const mailRows = [117, 129, 141, 153]
 const dotGrid = [180, 195, 210, 225].flatMap((cy) =>
@@ -101,7 +79,7 @@ function NewsletterCluster() {
         <h2 id="boletin-titulo" className="max-w-md font-display text-h3 md:text-h2-mobile">
           ¿Querés recibir novedades y actualizaciones de las capacitaciones?
         </h2>
-        <NewsletterComingSoon />
+        <NewsletterForm />
       </div>
       <div className="flex items-center justify-center bg-cream-50 px-6 py-10 md:px-10">
         <MailIllustration />

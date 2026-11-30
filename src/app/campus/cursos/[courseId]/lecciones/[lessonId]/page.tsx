@@ -15,7 +15,6 @@ import { SubmitButton } from '@/shared/ui/submit-button'
 
 export const metadata: Metadata = { title: 'Lección' }
 
-
 type Props = { params: Promise<{ courseId: string; lessonId: string }> }
 
 export default async function LessonPage({ params }: Props) {

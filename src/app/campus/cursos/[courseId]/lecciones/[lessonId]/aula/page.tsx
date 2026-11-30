@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { requireRole } from '@/shared/auth/session'
 import { LiveRoomFrame } from '@/modules/live-classes/components/live-room-frame'
 import { getLiveRoom } from '@/modules/live-classes/room'
+import { recordLiveAttendanceAction } from '@/modules/grading/actions'
 
 export const metadata: Metadata = { title: 'Aula virtual' }
 
@@ -19,6 +20,11 @@ export default async function StudentLiveRoomPage({ params }: Props) {
   if (!room) notFound()
 
   return (
-    <LiveRoomFrame room={room} backHref={lessonPath as Route} backLabel="Volver a la lección" />
+    <LiveRoomFrame
+      room={room}
+      backHref={lessonPath as Route}
+      backLabel="Volver a la lección"
+      onJoin={recordLiveAttendanceAction.bind(null, lessonId)}
+    />
   )
 }

@@ -6,9 +6,14 @@ import { liveStatus } from '../status'
 import { LiveRoomLobby } from './live-room-lobby'
 import { LiveStatusBadge } from './live-status-badge'
 
-type LiveRoomFrameProps = { room: LiveRoom; backHref: Route; backLabel: string }
+type LiveRoomFrameProps = {
+  room: LiveRoom
+  backHref: Route
+  backLabel: string
+  onJoin?: () => Promise<{ recorded: boolean }>
+}
 
-export function LiveRoomFrame({ room, backHref, backLabel }: LiveRoomFrameProps) {
+export function LiveRoomFrame({ room, backHref, backLabel, onJoin }: LiveRoomFrameProps) {
   const status = liveStatus(room.scheduledAt, new Date())
   return (
     <section aria-labelledby="aula-titulo" className="flex flex-col gap-6">
@@ -32,6 +37,7 @@ export function LiveRoomFrame({ room, backHref, backLabel }: LiveRoomFrameProps)
         lessonTitle={room.lessonTitle}
         moderator={room.moderator}
         status={status}
+        onJoin={onJoin}
       />
     </section>
   )

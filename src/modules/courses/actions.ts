@@ -9,10 +9,18 @@ import { createSupabaseServerClient } from '@/shared/supabase/server'
 import { localInputToIso } from '@/shared/time/academy-time'
 import { invalidFormState, type FormState } from '@/modules/auth/form-state'
 
-const optionalText = (max: number) => z.string().trim().max(max).transform((value) => (value === '' ? null : value))
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .transform((value) => (value === '' ? null : value))
 
 const courseSchema = z.object({
-  id: z.uuid().optional().or(z.literal('').transform(() => undefined)),
+  id: z
+    .uuid()
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
   title: z.string().trim().min(1, { error: 'Ingresá el título.' }).max(200),
   slug: z
     .string()
@@ -33,7 +41,10 @@ const courseSchema = z.object({
   status: z.enum(['draft', 'published']),
 })
 
-export async function saveCourseAction(_previous: FormState, formData: FormData): Promise<FormState> {
+export async function saveCourseAction(
+  _previous: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const parsed = courseSchema.safeParse(Object.fromEntries(formData))
   if (!parsed.success) return invalidFormState(parsed.error)
   const { id, ...values } = parsed.data
@@ -51,8 +62,12 @@ export async function saveCourseAction(_previous: FormState, formData: FormData)
     : await supabase.from('courses').insert(values).select('id').single()
 
   if (result.error) {
-    if (result.error.code === '23505') return { status: 'error', fieldErrors: { slug: 'Ya existe un curso con esa dirección.' } }
-    return { status: 'error', message: 'No se pudo guardar el curso. Verificá que tengas permiso sobre él.' }
+    if (result.error.code === '23505')
+      return { status: 'error', fieldErrors: { slug: 'Ya existe un curso con esa dirección.' } }
+    return {
+      status: 'error',
+      message: 'No se pudo guardar el curso. Verificá que tengas permiso sobre él.',
+    }
   }
 
   revalidatePath('/admin/cursos')
@@ -72,7 +87,10 @@ function refresh(courseId: string) {
 export async function addModuleAction(formData: FormData): Promise<void> {
   const { courseId, supabase } = await managedCourse(formData)
   const title = z.string().trim().min(1).max(200).parse(formData.get('title'))
-  const { count } = await supabase.from('course_modules').select('id', { count: 'exact', head: true }).eq('course_id', courseId)
+  const { count } = await supabase
+    .from('course_modules')
+    .select('id', { count: 'exact', head: true })
+    .eq('course_id', courseId)
   await supabase.from('course_modules').insert({ course_id: courseId, title, position: count ?? 0 })
   refresh(courseId)
 }
@@ -93,7 +111,10 @@ export async function addLessonAction(formData: FormData): Promise<void> {
   const { moduleId, title, type, videoId, url, scheduledAt } = parsed.data
   if (type === 'live_session' && url && !url.startsWith('https://')) return
 
-  const { count } = await supabase.from('lessons').select('id', { count: 'exact', head: true }).eq('module_id', moduleId)
+  const { count } = await supabase
+    .from('lessons')
+    .select('id', { count: 'exact', head: true })
+    .eq('module_id', moduleId)
   await supabase.from('lessons').insert({
     module_id: moduleId,
     course_id: courseId,
@@ -110,7 +131,11 @@ export async function addLessonAction(formData: FormData): Promise<void> {
 export async function setLessonScheduleAction(formData: FormData): Promise<void> {
   const { courseId, supabase } = await managedCourse(formData)
   const lessonId = z.uuid().parse(formData.get('lessonId'))
-  const value = z.string().trim().max(16).parse(formData.get('scheduledAt') ?? '')
+  const value = z
+    .string()
+    .trim()
+    .max(16)
+    .parse(formData.get('scheduledAt') ?? '')
   await supabase
     .from('lessons')
     .update({ scheduled_at: localInputToIso(value) })
@@ -142,8 +167,13 @@ export async function linkProgramAction(formData: FormData): Promise<void> {
   const programId = z.uuid().parse(formData.get('programId'))
   await assertRole(['admin'])
   const supabase = await createSupabaseServerClient()
-  const { count } = await supabase.from('program_courses').select('course_id', { count: 'exact', head: true }).eq('program_id', programId)
-  await supabase.from('program_courses').insert({ program_id: programId, course_id: courseId, position: count ?? 0 })
+  const { count } = await supabase
+    .from('program_courses')
+    .select('course_id', { count: 'exact', head: true })
+    .eq('program_id', programId)
+  await supabase
+    .from('program_courses')
+    .insert({ program_id: programId, course_id: courseId, position: count ?? 0 })
   refresh(courseId)
 }
 
@@ -163,10 +193,14 @@ export async function addMaterialAction(formData: FormData): Promise<{ ok: boole
   if (!parsed.success) return { ok: false }
   const { lessonId, title, kind, storagePath, mimeType, sizeBytes, url } = parsed.data
 
-  if (kind === 'file' && !storagePath?.startsWith(`courses/${courseId}/${lessonId}/`)) return { ok: false }
+  if (kind === 'file' && !storagePath?.startsWith(`courses/${courseId}/${lessonId}/`))
+    return { ok: false }
   if (kind === 'link' && !url?.startsWith('https://')) return { ok: false }
 
-  const { count } = await supabase.from('lesson_materials').select('id', { count: 'exact', head: true }).eq('lesson_id', lessonId)
+  const { count } = await supabase
+    .from('lesson_materials')
+    .select('id', { count: 'exact', head: true })
+    .eq('lesson_id', lessonId)
   const { error } = await supabase.from('lesson_materials').insert({
     lesson_id: lessonId,
     course_id: courseId,

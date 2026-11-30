@@ -236,6 +236,106 @@ export type Database = {
           },
         ]
       }
+      component_grades: {
+        Row: {
+          component_id: string
+          course_id: string
+          feedback: string | null
+          graded_at: string
+          graded_by: string | null
+          percent: number
+          student_id: string
+        }
+        Insert: {
+          component_id: string
+          course_id: string
+          feedback?: string | null
+          graded_at?: string
+          graded_by?: string | null
+          percent: number
+          student_id: string
+        }
+        Update: {
+          component_id?: string
+          course_id?: string
+          feedback?: string | null
+          graded_at?: string
+          graded_by?: string | null
+          percent?: number
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "component_grades_component_id_course_id_fkey"
+            columns: ["component_id", "course_id"]
+            isOneToOne: false
+            referencedRelation: "grade_components"
+            referencedColumns: ["id", "course_id"]
+          },
+          {
+            foreignKeyName: "component_grades_graded_by_fkey"
+            columns: ["graded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "component_grades_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_grading: {
+        Row: {
+          course_id: string
+          decimals: number
+          min_attendance_percent: number | null
+          passing_grade: number
+          scale_max: number
+          scale_min: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          course_id: string
+          decimals?: number
+          min_attendance_percent?: number | null
+          passing_grade?: number
+          scale_max?: number
+          scale_min?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          course_id?: string
+          decimals?: number
+          min_attendance_percent?: number | null
+          passing_grade?: number
+          scale_max?: number
+          scale_min?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_grading_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: true
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_grading_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_modules: {
         Row: {
           course_id: string
@@ -265,6 +365,39 @@ export type Database = {
           {
             foreignKeyName: "course_modules_course_id_fkey"
             columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_prerequisites: {
+        Row: {
+          course_id: string
+          created_at: string
+          required_course_id: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          required_course_id: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          required_course_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_prerequisites_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_prerequisites_required_course_id_fkey"
+            columns: ["required_course_id"]
             isOneToOne: false
             referencedRelation: "courses"
             referencedColumns: ["id"]
@@ -526,6 +659,290 @@ export type Database = {
           },
         ]
       }
+      grade_components: {
+        Row: {
+          course_id: string
+          created_at: string
+          id: string
+          kind: Database["public"]["Enums"]["grade_component_kind"]
+          position: number
+          published_at: string | null
+          quiz_id: string | null
+          required: boolean
+          title: string
+          updated_at: string
+          weight: number
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          id?: string
+          kind: Database["public"]["Enums"]["grade_component_kind"]
+          position?: number
+          published_at?: string | null
+          quiz_id?: string | null
+          required?: boolean
+          title: string
+          updated_at?: string
+          weight: number
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["grade_component_kind"]
+          position?: number
+          published_at?: string | null
+          quiz_id?: string | null
+          required?: boolean
+          title?: string
+          updated_at?: string
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_components_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "course_grading"
+            referencedColumns: ["course_id"]
+          },
+          {
+            foreignKeyName: "grade_components_quiz_id_course_id_fkey"
+            columns: ["quiz_id", "course_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id", "course_id"]
+          },
+        ]
+      }
+      grade_corrections: {
+        Row: {
+          course_id: string
+          id: string
+          new_condition: Database["public"]["Enums"]["grade_condition"]
+          new_grade: number | null
+          previous_condition: Database["public"]["Enums"]["grade_condition"]
+          previous_grade: number | null
+          reason: string
+          record_id: string
+          requested_at: string
+          requested_by: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["request_status"]
+          student_id: string
+        }
+        Insert: {
+          course_id: string
+          id?: string
+          new_condition: Database["public"]["Enums"]["grade_condition"]
+          new_grade?: number | null
+          previous_condition: Database["public"]["Enums"]["grade_condition"]
+          previous_grade?: number | null
+          reason: string
+          record_id: string
+          requested_at?: string
+          requested_by: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["request_status"]
+          student_id: string
+        }
+        Update: {
+          course_id?: string
+          id?: string
+          new_condition?: Database["public"]["Enums"]["grade_condition"]
+          new_grade?: number | null
+          previous_condition?: Database["public"]["Enums"]["grade_condition"]
+          previous_grade?: number | null
+          reason?: string
+          record_id?: string
+          requested_at?: string
+          requested_by?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["request_status"]
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_corrections_record_id_student_id_fkey"
+            columns: ["record_id", "student_id"]
+            isOneToOne: false
+            referencedRelation: "grade_record_lines"
+            referencedColumns: ["record_id", "student_id"]
+          },
+          {
+            foreignKeyName: "grade_corrections_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "grade_corrections_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_record_lines: {
+        Row: {
+          attendance_percent: number | null
+          condition: Database["public"]["Enums"]["grade_condition"]
+          corrected_at: string | null
+          course_id: string
+          detail: Json
+          final_grade: number | null
+          record_id: string
+          student_id: string
+        }
+        Insert: {
+          attendance_percent?: number | null
+          condition: Database["public"]["Enums"]["grade_condition"]
+          corrected_at?: string | null
+          course_id: string
+          detail?: Json
+          final_grade?: number | null
+          record_id: string
+          student_id: string
+        }
+        Update: {
+          attendance_percent?: number | null
+          condition?: Database["public"]["Enums"]["grade_condition"]
+          corrected_at?: string | null
+          course_id?: string
+          detail?: Json
+          final_grade?: number | null
+          record_id?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_record_lines_record_id_course_id_fkey"
+            columns: ["record_id", "course_id"]
+            isOneToOne: false
+            referencedRelation: "grade_records"
+            referencedColumns: ["id", "course_id"]
+          },
+          {
+            foreignKeyName: "grade_record_lines_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      grade_records: {
+        Row: {
+          closed_at: string
+          closed_by: string | null
+          course_id: string
+          decimals: number
+          id: string
+          number: number
+          passing_grade: number
+          scale_max: number
+          scale_min: number
+        }
+        Insert: {
+          closed_at?: string
+          closed_by?: string | null
+          course_id: string
+          decimals: number
+          id?: string
+          number: number
+          passing_grade: number
+          scale_max: number
+          scale_min: number
+        }
+        Update: {
+          closed_at?: string
+          closed_by?: string | null
+          course_id?: string
+          decimals?: number
+          id?: string
+          number?: number
+          passing_grade?: number
+          scale_max?: number
+          scale_min?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grade_records_closed_by_fkey"
+            columns: ["closed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "grade_records_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lesson_attendance: {
+        Row: {
+          course_id: string
+          joined_at: string | null
+          lesson_id: string
+          recorded_by: string | null
+          status: Database["public"]["Enums"]["attendance_status"]
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          joined_at?: string | null
+          lesson_id: string
+          recorded_by?: string | null
+          status: Database["public"]["Enums"]["attendance_status"]
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          joined_at?: string | null
+          lesson_id?: string
+          recorded_by?: string | null
+          status?: Database["public"]["Enums"]["attendance_status"]
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_attendance_lesson_id_course_id_fkey"
+            columns: ["lesson_id", "course_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id", "course_id"]
+          },
+          {
+            foreignKeyName: "lesson_attendance_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_attendance_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lesson_materials: {
         Row: {
           course_id: string
@@ -764,6 +1181,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      newsletter_subscriptions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          privacy_version: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          privacy_version: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          privacy_version?: string
+        }
+        Relationships: []
       }
       posts: {
         Row: {
@@ -1267,39 +1705,6 @@ export type Database = {
         }
         Relationships: []
       }
-      thread_reads: {
-        Row: {
-          last_read_at: string
-          thread_id: string
-          user_id: string
-        }
-        Insert: {
-          last_read_at?: string
-          thread_id: string
-          user_id: string
-        }
-        Update: {
-          last_read_at?: string
-          thread_id?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "thread_reads_thread_id_fkey"
-            columns: ["thread_id"]
-            isOneToOne: false
-            referencedRelation: "message_threads"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "thread_reads_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       teacher_profiles: {
         Row: {
           bio: string | null
@@ -1344,6 +1749,74 @@ export type Database = {
           },
         ]
       }
+      thread_reads: {
+        Row: {
+          last_read_at: string
+          thread_id: string
+          user_id: string
+        }
+        Insert: {
+          last_read_at?: string
+          thread_id: string
+          user_id: string
+        }
+        Update: {
+          last_read_at?: string
+          thread_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "thread_reads_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "message_threads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "thread_reads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transcripts: {
+        Row: {
+          code: string
+          content: Json
+          id: string
+          issued_at: string
+          student_id: string
+          student_name: string
+        }
+        Insert: {
+          code: string
+          content: Json
+          id?: string
+          issued_at?: string
+          student_id: string
+          student_name: string
+        }
+        Update: {
+          code?: string
+          content?: Json
+          id?: string
+          issued_at?: string
+          student_id?: string
+          student_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transcripts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1362,6 +1835,10 @@ export type Database = {
         Args: { p_program_enrollment_id: string }
         Returns: undefined
       }
+      admin_delete_newsletter_subscription: {
+        Args: { p_subscription_id: string }
+        Returns: undefined
+      }
       admin_enroll_student: {
         Args: { p_course_id: string; p_student_id: string }
         Returns: string
@@ -1372,6 +1849,10 @@ export type Database = {
       }
       admin_reject_enrollment_request: {
         Args: { p_note?: string; p_request_id: string }
+        Returns: undefined
+      }
+      admin_review_grade_correction: {
+        Args: { p_approve: boolean; p_correction_id: string; p_note?: string }
         Returns: undefined
       }
       admin_set_user_active: {
@@ -1385,26 +1866,16 @@ export type Database = {
         }
         Returns: undefined
       }
-      assert_active_student: {
-        Args: { p_student_id: string }
-        Returns: undefined
-      }
-      assert_admin_aal2: { Args: never; Returns: undefined }
-      can_access_thread: { Args: { p_thread_id: string }; Returns: boolean }
-      can_manage_course: { Args: { p_course_id: string }; Returns: boolean }
       can_post_in_thread: { Args: { p_thread_id: string }; Returns: boolean }
-      can_view_course_content: {
-        Args: { p_course_id: string }
-        Returns: boolean
-      }
       cancel_enrollment_request: {
         Args: { p_request_id: string }
         Returns: undefined
       }
-      current_user_role: {
-        Args: never
-        Returns: Database["public"]["Enums"]["user_role"]
+      cancel_grade_correction: {
+        Args: { p_correction_id: string }
+        Returns: undefined
       }
+      close_grade_record: { Args: { p_course_id: string }; Returns: number }
       enroll_program_internal: {
         Args: { p_program_id: string; p_student_id: string }
         Returns: string
@@ -1414,34 +1885,70 @@ export type Database = {
         Returns: string
       }
       get_attempt_questions: { Args: { p_attempt_id: string }; Returns: Json }
-      has_aal2: { Args: never; Returns: boolean }
-      has_program_enrollment: {
-        Args: { p_program_id: string }
-        Returns: boolean
+      get_gradebook: {
+        Args: { p_course_id: string }
+        Returns: {
+          attendance_percent: number
+          closed_condition: Database["public"]["Enums"]["grade_condition"]
+          closed_grade: number
+          components: Json
+          condition: Database["public"]["Enums"]["grade_condition"]
+          email: string
+          final_grade: number
+          full_name: string
+          record_number: number
+          student_id: string
+        }[]
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_admin_aal2: { Args: never; Returns: boolean }
-      is_course_published: { Args: { p_course_id: string }; Returns: boolean }
-      is_enrolled: { Args: { p_course_id: string }; Returns: boolean }
-      is_program_published: { Args: { p_program_id: string }; Returns: boolean }
-      is_student_of_current_teacher: {
-        Args: { p_student_id: string }
-        Returns: boolean
+      get_my_course_grades: {
+        Args: never
+        Returns: {
+          attendance_percent: number
+          closed_at: string
+          components: Json
+          course_id: string
+          course_title: string
+          final_condition: Database["public"]["Enums"]["grade_condition"]
+          final_grade: number
+          min_attendance_percent: number
+          passing_grade: number
+          provisional_condition: Database["public"]["Enums"]["grade_condition"]
+          provisional_grade: number
+          record_number: number
+          scale_max: number
+          scale_min: number
+        }[]
       }
-      is_teacher_of: { Args: { p_course_id: string }; Returns: boolean }
       issue_certificate_if_eligible: {
         Args: { p_course_id: string; p_student_id: string }
         Returns: undefined
       }
-      quiz_course_id: { Args: { p_quiz_id: string }; Returns: string }
+      issue_transcript: { Args: never; Returns: string }
       mark_thread_read: { Args: { p_thread_id: string }; Returns: undefined }
-      post_message: { Args: { p_body: string; p_thread_id: string }; Returns: string }
+      post_message: {
+        Args: { p_body: string; p_thread_id: string }
+        Returns: string
+      }
       record_lesson_progress: {
         Args: { p_completed?: boolean; p_lesson_id: string }
         Returns: undefined
       }
+      record_live_attendance: {
+        Args: { p_lesson_id: string }
+        Returns: undefined
+      }
       request_enrollment: {
         Args: { p_course_id?: string; p_program_id?: string }
+        Returns: string
+      }
+      request_grade_correction: {
+        Args: {
+          p_new_condition: Database["public"]["Enums"]["grade_condition"]
+          p_new_grade: number
+          p_reason: string
+          p_record_id: string
+          p_student_id: string
+        }
         Returns: string
       }
       save_attempt_answer: {
@@ -1452,13 +1959,33 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_attendance: {
+        Args: {
+          p_lesson_id: string
+          p_status: Database["public"]["Enums"]["attendance_status"]
+          p_student_id: string
+        }
+        Returns: undefined
+      }
+      set_manual_grade: {
+        Args: {
+          p_component_id: string
+          p_feedback?: string
+          p_grade: number
+          p_student_id: string
+        }
+        Returns: undefined
+      }
       start_course_thread: { Args: { p_course_id: string }; Returns: string }
       start_quiz_attempt: { Args: { p_quiz_id: string }; Returns: string }
-      storage_course_id: { Args: { p_name: string }; Returns: string }
       submit_quiz_attempt: { Args: { p_attempt_id: string }; Returns: Json }
-      teaches_in_program: { Args: { p_program_id: string }; Returns: boolean }
+      subscribe_newsletter: {
+        Args: { p_email: string; p_privacy_version: string }
+        Returns: undefined
+      }
       unread_thread_ids: { Args: never; Returns: string[] }
       validate_certificate: { Args: { p_code: string }; Returns: Json }
+      validate_transcript: { Args: { p_code: string }; Returns: Json }
       write_audit: {
         Args: {
           p_action: string
@@ -1472,7 +1999,10 @@ export type Database = {
     Enums: {
       affiliation_kind: "agreement" | "certification"
       attempt_status: "in_progress" | "submitted" | "expired"
+      attendance_status: "present" | "absent" | "excused"
       enrollment_status: "active" | "cancelled"
+      grade_component_kind: "quiz" | "manual" | "attendance"
+      grade_condition: "approved" | "failed" | "absent"
       lesson_type: "video" | "resource" | "live_session"
       material_kind: "file" | "link"
       post_kind: "news" | "research"
@@ -1611,7 +2141,10 @@ export const Constants = {
     Enums: {
       affiliation_kind: ["agreement", "certification"],
       attempt_status: ["in_progress", "submitted", "expired"],
+      attendance_status: ["present", "absent", "excused"],
       enrollment_status: ["active", "cancelled"],
+      grade_component_kind: ["quiz", "manual", "attendance"],
+      grade_condition: ["approved", "failed", "absent"],
       lesson_type: ["video", "resource", "live_session"],
       material_kind: ["file", "link"],
       post_kind: ["news", "research"],
@@ -1619,7 +2152,11 @@ export const Constants = {
       publication_status: ["draft", "published"],
       question_type: ["multiple_choice", "true_false"],
       request_status: ["pending", "approved", "rejected", "cancelled"],
-      signup_source: ["self_registration", "admin_invite", "oauth_registration"],
+      signup_source: [
+        "self_registration",
+        "admin_invite",
+        "oauth_registration",
+      ],
       user_role: ["admin", "teacher", "student"],
     },
   },
