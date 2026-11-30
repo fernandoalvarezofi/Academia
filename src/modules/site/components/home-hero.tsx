@@ -34,7 +34,7 @@ type HomeHeroProps = { registrationEnabled: boolean; signInSlot?: ReactNode }
 export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
   return (
     <section aria-labelledby="inicio-titulo" className="relative bg-canvas">
-      <div className="relative isolate flex min-h-[78svh] items-center overflow-hidden bg-brand-900 pt-16 pb-40 md:pb-48">
+      <div className="relative isolate flex min-h-[70svh] items-center overflow-hidden bg-brand-900 pt-14 pb-36 md:pb-44">
         <Image
           src="/images/programas/diplomaturas.webp"
           alt=""
@@ -53,7 +53,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
         />
 
         <Container>
-          <div className="max-w-2xl text-white">
+          <div className="max-w-3xl text-white">
             <p
               className="flex animate-rise items-center gap-3 font-mono text-overline text-accent-300 uppercase"
               style={{ animationDelay: '0ms' }}
@@ -63,7 +63,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
             </p>
             <h1
               id="inicio-titulo"
-              className="mt-6 animate-rise text-display-mobile md:text-display"
+              className="mt-5 animate-rise text-h1-mobile sm:text-display-mobile lg:text-h1"
               style={{ animationDelay: '100ms' }}
             >
               Ciberseguridad para la era de la inteligencia artificial
