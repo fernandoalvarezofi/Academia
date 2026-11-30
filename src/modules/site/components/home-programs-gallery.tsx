@@ -86,12 +86,12 @@ export function HomeProgramsGallery() {
                   />
                   <span className="flex items-end justify-between gap-3 p-6">
                     <span>
-                      <span className="block font-display text-h3 font-extrabold uppercase">
+                      <span className="block font-display text-h4 font-extrabold break-words uppercase">
                         {programTypeLabels[type].plural}
                       </span>
                       <span className="mt-1 block text-body-sm text-white/75">{panel.text}</span>
                     </span>
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-ink-900 transition-transform duration-300 group-hover:rotate-45">
+                    <span className="absolute top-5 right-5 inline-flex size-10 items-center justify-center rounded-full bg-white text-ink-900 transition-transform duration-300 group-hover:rotate-45">
                       <ArrowUpRight aria-hidden="true" className="size-5" />
                     </span>
                   </span>
