@@ -32,7 +32,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
             </p>
             <h1
               id="inicio-titulo"
-              className="mt-6 animate-rise font-display text-h1-mobile font-bold tracking-tight sm:text-display-mobile xl:text-display"
+              className="mt-6 animate-rise font-display text-h1-mobile font-bold tracking-tight sm:text-display-mobile"
               style={{ animationDelay: '100ms' }}
             >
               Ciberseguridad para la era de la{' '}
