@@ -1929,6 +1929,28 @@ export type Database = {
         Args: { p_body: string; p_thread_id: string }
         Returns: string
       }
+      public_program_outline: {
+        Args: { p_program_id: string }
+        Returns: {
+          course_id: string
+          duration_seconds: number
+          lesson_position: number
+          lesson_title: string
+          lesson_type: Database["public"]["Enums"]["lesson_type"]
+          module_id: string
+          module_position: number
+          module_title: string
+        }[]
+      }
+      public_program_teachers: {
+        Args: { p_program_id: string }
+        Returns: {
+          display_name: string
+          headline: string
+          photo_path: string
+          slug: string
+        }[]
+      }
       record_lesson_progress: {
         Args: { p_completed?: boolean; p_lesson_id: string }
         Returns: undefined

@@ -7,19 +7,19 @@ import { Container } from '@/shared/ui/container'
 
 const panels: Record<ProgramType, { photo: string; text: string }> = {
   diploma: {
-    photo: '/images/programas/diplomaturas.webp',
+    photo: '/images/home/aula-magna.jpg',
     text: 'Trayectos completos con evaluación y acreditación.',
   },
   specialization: {
-    photo: '/images/programas/especializaciones.webp',
+    photo: '/images/home/centro-operaciones.jpg',
     text: 'Profundización en áreas específicas de la seguridad.',
   },
   course: {
-    photo: '/images/programas/cursos.webp',
+    photo: '/images/home/profesional.jpg',
     text: 'Formación breve para actualizarte en un tema.',
   },
   seminar: {
-    photo: '/images/programas/seminarios.webp',
+    photo: '/images/home/seminario.jpg',
     text: 'Encuentros con especialistas en actividad.',
   },
 }

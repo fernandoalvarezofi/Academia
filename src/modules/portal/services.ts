@@ -13,10 +13,26 @@ export type ProgramSummary = {
   coverUrl: string | null
 }
 
+export type OutlineLesson = {
+  title: string
+  type: 'video' | 'resource' | 'live_session'
+  durationSeconds: number | null
+}
+
+export type ProgramCourse = {
+  id: string
+  title: string
+  summary: string | null
+  hours: number | null
+  modules: { id: string; title: string; lessons: OutlineLesson[] }[]
+  lessonCount: number
+}
+
 export type ProgramDetail = ProgramSummary & {
   description: string | null
-  courses: { id: string; title: string; summary: string | null; hours: number | null }[]
+  courses: ProgramCourse[]
   areas: string[]
+  teachers: { slug: string; name: string; headline: string | null; photoUrl: string | null }[]
 }
 
 function fail(what: string): never {
@@ -59,7 +75,7 @@ export async function getPublishedProgram(slug: string): Promise<ProgramDetail |
   if (error) fail('el programa')
   if (!program) return null
 
-  const [{ data: links }, { data: areaLinks }] = await Promise.all([
+  const [{ data: links }, { data: areaLinks }, outline, teachers] = await Promise.all([
     supabase
       .from('program_courses')
       .select('position, courses ( id, title, summary, hours, status )')
@@ -69,7 +85,26 @@ export async function getPublishedProgram(slug: string): Promise<ProgramDetail |
       .from('program_subject_areas')
       .select('subject_areas ( name )')
       .eq('program_id', program.id),
+    supabase.rpc('public_program_outline', { p_program_id: program.id }),
+    supabase.rpc('public_program_teachers', { p_program_id: program.id }),
   ])
+  if (outline.error || teachers.error) fail('el programa')
+
+  const modulesByCourse = new Map<string, ProgramCourse['modules']>()
+  for (const row of outline.data ?? []) {
+    const modules = modulesByCourse.get(row.course_id) ?? []
+    let courseModule = modules.find((item) => item.id === row.module_id)
+    if (!courseModule) {
+      courseModule = { id: row.module_id, title: row.module_title, lessons: [] }
+      modules.push(courseModule)
+    }
+    courseModule.lessons.push({
+      title: row.lesson_title,
+      type: row.lesson_type,
+      durationSeconds: row.duration_seconds ?? null,
+    })
+    modulesByCourse.set(row.course_id, modules)
+  }
 
   return {
     id: program.id,
@@ -84,14 +119,25 @@ export async function getPublishedProgram(slug: string): Promise<ProgramDetail |
       .flatMap((link) =>
         link.courses && link.courses.status === 'published' ? [link.courses] : [],
       )
-      .map((course) => ({
-        id: course.id,
-        title: course.title,
-        summary: course.summary,
-        hours: course.hours,
-      })),
+      .map((course) => {
+        const modules = modulesByCourse.get(course.id) ?? []
+        return {
+          id: course.id,
+          title: course.title,
+          summary: course.summary,
+          hours: course.hours,
+          modules,
+          lessonCount: modules.reduce((sum, item) => sum + item.lessons.length, 0),
+        }
+      }),
     areas: (areaLinks ?? []).flatMap((link) =>
       link.subject_areas ? [link.subject_areas.name] : [],
     ),
+    teachers: (teachers.data ?? []).map((row) => ({
+      slug: row.slug,
+      name: row.display_name,
+      headline: row.headline,
+      photoUrl: publicAssetUrl(row.photo_path),
+    })),
   }
 }
