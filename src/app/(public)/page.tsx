@@ -3,6 +3,7 @@ import { getServerEnv } from '@/shared/config/server-env'
 import { Reveal } from '@/shared/ui/reveal'
 import { GoogleSignIn } from '@/modules/auth/components/google-sign-in'
 import { HomeHero } from '@/modules/site/components/home-hero'
+import { HomePathSection } from '@/modules/site/components/home-path'
 import { GoalsSection, LearningPathSection } from '@/modules/site/components/home-sections'
 import {
   CertificateHighlight,
@@ -35,6 +36,9 @@ export default async function HomePage() {
           ) : undefined
         }
       />
+      <Reveal>
+        <HomePathSection />
+      </Reveal>
       <Reveal>
         <LearningPathSection />
       </Reveal>
