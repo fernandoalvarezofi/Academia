@@ -19,10 +19,10 @@ export function HomePathSection() {
     <section aria-labelledby="camino-titulo" className="bg-canvas py-16 md:py-24">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-raised">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-raised">
             <Image
-              src="/images/metas/institucion.webp"
-              alt="Egresados con toga y birrete en una ceremonia de graduación"
+              src="/images/home/estudiante.jpg"
+              alt="Alumna sonriendo mientras estudia con su computadora"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"

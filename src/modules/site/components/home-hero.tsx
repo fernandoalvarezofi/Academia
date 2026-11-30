@@ -89,7 +89,7 @@ export function HomeHero({ registrationEnabled, signInSlot }: HomeHeroProps) {
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
               <Image
-                src="/images/home/analista.jpg"
+                src="/images/home/equipo-seguridad.jpg"
                 alt=""
                 fill
                 priority
