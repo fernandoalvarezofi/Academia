@@ -355,9 +355,12 @@ export default async function CourseGradesPage({ params }: Props) {
                   Cerrar acta
                 </h2>
                 <p className="mt-1 max-w-prose text-body-sm text-fg-secondary">
-                  Se van a incluir {pending.length} alumnos con la nota y la condición que muestra
-                  la planilla. Los aprobados reciben su certificado. Después del cierre, cualquier
-                  cambio se pide como corrección y lo tiene que aprobar un administrador.
+                  {pending.length === 1
+                    ? 'Se va a incluir 1 alumno'
+                    : `Se van a incluir ${pending.length} alumnos`}{' '}
+                  con la nota y la condición que muestra la planilla. Los aprobados reciben su
+                  certificado. Después del cierre, cualquier cambio se pide como corrección y lo
+                  tiene que aprobar un administrador.
                 </p>
               </div>
               <ActionForm
